@@ -7,6 +7,9 @@ import AppTopbar from './AppTopbar.vue';
 
 const { layoutConfig, layoutState, isSidebarActive } = useLayout();
 
+/**
+ * Used to see whether there's a event listener and saves event handler function
+ */
 const outsideClickListener = ref(null);
 
 watch(isSidebarActive, (newVal) => {
@@ -17,6 +20,9 @@ watch(isSidebarActive, (newVal) => {
     }
 });
 
+/**
+ * Used to determine currently set layout type in ./composables/layout.js
+ */
 const containerClass = computed(() => {
     return {
         'layout-overlay': layoutConfig.menuMode === 'overlay',
@@ -27,8 +33,12 @@ const containerClass = computed(() => {
     };
 });
 
+/**
+ * If sidebar OVERLAY is active, event listener is added to listen, whether user clicks outside and if so, layout gets hidden
+ */
 function bindOutsideClickListener() {
     if (!outsideClickListener.value) {
+        //Event handler function
         outsideClickListener.value = (event) => {
             if (isOutsideClicked(event)) {
                 layoutState.overlayMenuActive = false;
@@ -39,7 +49,9 @@ function bindOutsideClickListener() {
         document.addEventListener('click', outsideClickListener.value);
     }
 }
-
+/**
+ * If user clicked outside of sidebar overlay, eventlistener gets unbinded
+ */
 function unbindOutsideClickListener() {
     if (outsideClickListener.value) {
         document.removeEventListener('click', outsideClickListener);
@@ -47,6 +59,11 @@ function unbindOutsideClickListener() {
     }
 }
 
+/**
+ * Checks whether a click occurred outside the sidebar
+ * @param event
+ * @returns {boolean}
+ */
 function isOutsideClicked(event) {
     const sidebarEl = document.querySelector('.layout-sidebar');
     const topbarEl = document.querySelector('.layout-menu-button');
