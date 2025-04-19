@@ -7,6 +7,7 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
 
 <template>
     <div class="layout-topbar">
+        <!--TOPBAR LOGO AREA START-->
         <div class="layout-topbar-logo-container">
             <button class="layout-menu-button layout-topbar-action" @click="toggleMenu">
                 <i class="pi pi-bars"></i>
@@ -33,8 +34,11 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
                 <span>GEDCOM Webviewer</span>
             </router-link>
         </div>
+        <!--TOPBAR LOGO AREA END-->
 
+        <!--TOPBAR BUTTONS AREA START-->
         <div class="layout-topbar-actions">
+            <!--TOPBAR APP CONFIGURATOR AREA START-->
             <div class="layout-config-menu">
                 <button type="button" class="layout-topbar-action" @click="toggleDarkMode">
                     <i :class="['pi', { 'pi-moon': isDarkTheme, 'pi-sun': !isDarkTheme }]"></i>
@@ -50,14 +54,14 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
                     <AppConfigurator />
                 </div>
             </div>
-
+            <!--Button for mobile layout to make other content buttons visible-->
             <button
                 class="layout-topbar-menu-button layout-topbar-action"
                 v-styleclass="{ selector: '@next', enterFromClass: 'hidden', enterActiveClass: 'animate-scalein', leaveToClass: 'hidden', leaveActiveClass: 'animate-fadeout', hideOnOutsideClick: true }"
             >
                 <i class="pi pi-ellipsis-v"></i>
             </button>
-
+            <!--TOPBAR CONTENT BUTTONS START, NOTE ONLY VISIBLE WITH BUTTON ABOVE FOR MOBILE DEVICES-->
             <div class="layout-topbar-menu hidden lg:block">
                 <div class="layout-topbar-menu-content">
                     <button type="button" class="layout-topbar-action">
@@ -74,6 +78,8 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
                     </button>
                 </div>
             </div>
+            <!--TOPBAR CONTENT BUTTONS END-->
         </div>
+        <!--TOPBAR BUTTONS AREA END-->
     </div>
 </template>

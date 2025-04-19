@@ -8,6 +8,7 @@ import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 
 import '@/assets/styles.scss';
+import { StyleClass } from 'primevue';
 
 const app = createApp(App);
 
@@ -22,5 +23,7 @@ app.use(PrimeVue, {
 });
 app.use(ToastService);
 app.use(ConfirmationService);
+app.directive('styleclass', StyleClass);
+
 
 app.mount('#app');
