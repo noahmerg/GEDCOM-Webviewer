@@ -3,6 +3,9 @@ import { ref } from 'vue';
 
 import AppMenuItem from './AppMenuItem.vue';
 
+/**
+ * Model defines the complete layput of the Menu/Sidebar. Further changes should only be made in the model here.
+ */
 const model = ref([
     {
         label: 'Home',
