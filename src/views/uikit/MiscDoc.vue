@@ -33,7 +33,9 @@ onBeforeUnmount(() => {
         <div class="font-semibold text-xl mb-4">ProgressBar</div>
         <div class="flex flex-col md:flex-row gap-4">
             <div class="md:w-1/2">
+                <!--BEGIN PROGRESS BAR-->
                 <ProgressBar :value="value"></ProgressBar>
+                <!--END PROGRESS BAR-->
             </div>
             <div class="md:w-1/2">
                 <ProgressBar :value="50" :showValue="false"></ProgressBar>

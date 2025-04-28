@@ -424,6 +424,8 @@ function onContextRightClick(event) {
 <template>
     <div class="card">
         <div class="font-semibold text-xl mb-4">Menubar</div>
+        <!--BEGIN MENUBAR-->
+        <!--Menubar with nested items and searchbar-->
         <Menubar :model="nestedMenuitems">
             <template #end>
                 <IconField iconPosition="left">
@@ -432,17 +434,22 @@ function onContextRightClick(event) {
                 </IconField>
             </template>
         </Menubar>
+        <!--END MENUBAR-->
     </div>
 
     <div class="card">
         <div class="font-semibold text-xl mb-4">Breadcrumb</div>
+        <!--BEGIN BREADCRUMB-->
         <Breadcrumb :home="breadcrumbHome" :model="breadcrumbItems" />
+        <!--END BREADCRUMB-->
     </div>
 
     <div class="flex flex-col md:flex-row gap-8">
         <div class="md:w-1/2">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Steps</div>
+                <!--BEGIN STEPS-->
+                <!--wont be needed-->
                 <Stepper value="1">
                     <StepList>
                         <Step value="1">Header I</Step>
@@ -450,18 +457,31 @@ function onContextRightClick(event) {
                         <Step value="3">Header III</Step>
                     </StepList>
                 </Stepper>
+                <!--END STEPS-->
             </div>
         </div>
         <div class="md:w-1/2">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">TabMenu</div>
+                <!--BEGIN TABMENU-->
+                <!--menubar with different tabs for switching-->
                 <Tabs value="0">
                     <TabList>
-                        <Tab value="0">Header I</Tab>
+                        <Tab value="0">Header Is</Tab>
                         <Tab value="1">Header II</Tab>
                         <Tab value="2">Header III</Tab>
                     </TabList>
+                    <TabPanel value="0">
+                        <p>Content for Tab 1</p>
+                    </TabPanel>
+                    <TabPanel value="1">
+                        <p>Content for Tab 2</p>
+                    </TabPanel>
+                    <TabPanel value="2">
+                        <p>Content for Tab 3</p>
+                    </TabPanel>
                 </Tabs>
+                <!--END TABMENU-->
             </div>
         </div>
     </div>
@@ -470,27 +490,38 @@ function onContextRightClick(event) {
         <div class="md:w-1/3">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Tiered Menu</div>
+                <!--BEGIN TIERED MENU-->
+                <!--basically like the menubar with hierarchiel items but they go out to the right?-->
                 <TieredMenu :model="tieredMenuItems" />
+                <!--END TIERED MENU-->
             </div>
         </div>
         <div class="md:w-1/3">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Plain Menu</div>
+                <!--BEGIN PLAIN MENU-->
                 <Menu :model="menuitems" />
+                <!--END PLAIN MENU-->
             </div>
         </div>
         <div class="md:w-1/3">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Overlay Menu</div>
+                <!--BEGIN OVERLAY MENU-->
+                <!--basically a dropdown menu-->
                 <Menu ref="menu" :model="overlayMenuItems" :popup="true" />
                 <Button type="button" label="Options" icon="pi pi-angle-down" @click="toggleMenu" style="width: auto" />
+                <!--END OVERLAY MENU-->
             </div>
 
+            <!--BEGIN CONTEXT MENU-->
+            <!--small menu that opens on right click on specified item-->
             <div class="card" @contextmenu="onContextRightClick">
                 <div class="font-semibold text-xl mb-4">Context Menu</div>
                 Right click to display.
                 <ContextMenu ref="contextMenu" :model="contextMenuItems" />
             </div>
+            <!--END CONTEXT MENU-->
         </div>
     </div>
 
@@ -498,7 +529,10 @@ function onContextRightClick(event) {
         <div class="md:w-1/2">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">MegaMenu | Horizontal</div>
+                <!--BEGIN MEGAMENU-->
+                <!--Shopping online store like menu with many options-->
                 <MegaMenu :model="megamenuItems" />
+                <!--END MEGAMENU-->
 
                 <div class="font-semibold text-xl mb-4 mt-8">MegaMenu | Vertical</div>
                 <MegaMenu :model="megamenuItems" orientation="vertical" />
@@ -507,7 +541,10 @@ function onContextRightClick(event) {
         <div class="md:w-1/2">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">PanelMenu</div>
+                <!--BEGIN PANELMENU-->
+                <!--accordion menu with hierarchiel options-->
                 <PanelMenu :model="panelMenuitems" />
+                <!--END PANELMENU-->
             </div>
         </div>
     </div>

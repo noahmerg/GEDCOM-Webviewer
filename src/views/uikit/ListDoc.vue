@@ -36,6 +36,8 @@ function getSeverity(product) {
 <template>
     <div class="flex flex-col">
         <div class="card">
+            <!--BEGIN DATAVIEW-->
+            <!--Displays data in either list or grid format with toggle button to switch between layouts-->
             <div class="font-semibold text-xl">DataView</div>
             <DataView :value="products" :layout="layout">
                 <template #header>
@@ -134,28 +136,35 @@ function getSeverity(product) {
                     </div>
                 </template>
             </DataView>
+            <!--END DATAVIEW-->
         </div>
 
         <div class="flex flex-col lg:flex-row gap-8">
             <div class="lg:w-2/3">
                 <div class="card">
+                    <!--BEGIN PICKLIST-->
+                    <!--Dual list component for transferring items between two lists with controls in the middle-->
                     <div class="font-semibold text-xl mb-4">PickList</div>
                     <PickList v-model="picklistProducts" breakpoint="1400px" dataKey="id">
                         <template #option="{ option }">
                             {{ option.name }}
                         </template>
                     </PickList>
+                    <!--END PICKLIST-->
                 </div>
             </div>
 
             <div class="lg:w-1/3">
                 <div class="card">
+                    <!--BEGIN ORDERLIST-->
+                    <!--Sortable list with drag and drop functionality for reordering items-->
                     <div class="font-semibold text-xl mb-4">OrderList</div>
                     <OrderList v-model="orderlistProducts" breakpoint="1400px" dataKey="id" pt:pcList:root="w-full">
                         <template #option="{ option }">
                             {{ option.name }}
                         </template>
                     </OrderList>
+                    <!--END ORDERLIST-->
                 </div>
             </div>
         </div>

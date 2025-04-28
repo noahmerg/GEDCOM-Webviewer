@@ -5,6 +5,9 @@ import { onMounted, ref } from 'vue';
 
 const products = ref([]);
 const images = ref([]);
+
+// responsive configuration for galeria component
+// defines how many thumbnails are visible at different screen breakpoints
 const galleriaResponsiveOptions = ref([
     {
         breakpoint: '1024px',
@@ -23,6 +26,9 @@ const galleriaResponsiveOptions = ref([
         numVisible: 1
     }
 ]);
+
+// responsive configuration for Carousel component
+// defines how many items are visible and scrolled at different screen breakpoints
 const carouselResponsiveOptions = ref([
     {
         breakpoint: '1024px',
@@ -41,11 +47,15 @@ const carouselResponsiveOptions = ref([
     }
 ]);
 
+// lifecycle hook that fetches data when component is mounted
+// retrieves product data for the Carousel and image data for the Galleria
 onMounted(() => {
     ProductService.getProductsSmall().then((data) => (products.value = data));
     PhotoService.getImages().then((data) => (images.value = data));
 });
 
+// returns the appropriate severity class for visual indication based on product inventory status
+// used to style status tags with different colors (success, warning, danger)
 function getSeverity(status) {
     switch (status) {
         case 'INSTOCK':
@@ -65,6 +75,8 @@ function getSeverity(status) {
 
 <template>
     <div class="card">
+        <!--BEGIN CAROUSEL-->
+        <!--Slideshow component for cycling through product cards with responsive layout-->
         <div class="font-semibold text-xl mb-4">Carousel</div>
         <Carousel :value="products" :numVisible="3" :numScroll="3" :responsiveOptions="carouselResponsiveOptions">
             <template #item="slotProps">
@@ -88,14 +100,20 @@ function getSeverity(status) {
                 </div>
             </template>
         </Carousel>
+        <!--END CAROUSEL-->
     </div>
 
     <div class="card">
+        <!--BEGIN IMAGE-->
+        <!--Enhanced image component with preview functionality on click-->
         <div class="font-semibold text-xl mb-4">Image</div>
         <Image src="https://primefaces.org/cdn/primevue/images/galleria/galleria10.jpg" alt="Image" width="250" />
+        <!--END IMAGE-->
     </div>
 
     <div class="card">
+        <!--BEGIN GALLERIA-->
+        <!--Advanced image viewer with thumbnails and a main display area for showcasing images with navigation-->
         <div class="font-semibold text-xl mb-4">Galleria</div>
         <Galleria :value="images" :responsiveOptions="galleriaResponsiveOptions" :numVisible="5" containerStyle="max-width: 640px">
             <template #item="slotProps">
@@ -105,5 +123,6 @@ function getSeverity(status) {
                 <img :src="slotProps.item.thumbnailImageSrc" :alt="slotProps.item.alt" />
             </template>
         </Galleria>
+        <!--END GALLERIA-->
     </div>
 </template>

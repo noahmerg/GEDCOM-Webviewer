@@ -12,6 +12,10 @@ const { layoutConfig, layoutState, isSidebarActive } = useLayout();
  */
 const outsideClickListener = ref(null);
 
+/**
+ * Used to determine whether sidebar is active or not
+ * If sidebar is active, event listener is added to listen, whether user clicks outside and if so, layout gets hidden
+ */
 watch(isSidebarActive, (newVal) => {
     if (newVal) {
         bindOutsideClickListener();
@@ -72,16 +76,21 @@ function isOutsideClicked(event) {
 }
 </script>
 
+<!--Grundlegende Struktur der Anwendung-->
 <template>
+    <!--layout wrapper ist äußerster Container und bindet die dynamisch berechneten CSS-Klassen-->
     <div class="layout-wrapper" :class="containerClass">
         <app-topbar></app-topbar>
         <app-sidebar></app-sidebar>
         <div class="layout-main-container">
             <div class="layout-main">
+                <!--Hier werdend die eigentlichen Seitenkomponenten basierend auf der URL angezeigt-->
                 <router-view></router-view>
             </div>
             <app-footer></app-footer>
         </div>
+        <!--Dunkelt den Hintegrund in der mobilen Anwendung ab, wenn die Sidebar geöffnet ist-->
+        <!--992px oder breiter ist layout-mask display: none, 991px oder schmaler wirds abgedunkelt-->
         <div class="layout-mask animate-fadein"></div>
     </div>
     <Toast />
