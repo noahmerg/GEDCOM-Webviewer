@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 
+// Dropdown items
 const dropdownItems = ref([
     { name: 'Option 1', code: 'Option 1' },
     { name: 'Option 2', code: 'Option 2' },
@@ -12,8 +13,12 @@ const dropdownItem = ref(null);
 
 <template>
     <Fluid>
+        <!--flex column bei bildschirmen kleiner 768px-->
+        <!--flex row bei bildschirmen 768px oder größer-->
         <div class="flex flex-col md:flex-row gap-8">
+            <!--md:w-1/2 bedeutet ab 768px oder größer (md) 50% breit (w-1/2)-->
             <div class="md:w-1/2">
+                <!--BEGIN VERTICAL FORM-->
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Vertical</div>
                     <div class="flex flex-col gap-2">
@@ -29,7 +34,9 @@ const dropdownItem = ref(null);
                         <InputText id="age1" type="text" />
                     </div>
                 </div>
+                <!--END VERTICAL FORM-->
 
+                <!--BEGIN VERTICAL GRID FORM-->
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Vertical Grid</div>
                     <div class="flex flex-wrap gap-4">
@@ -43,8 +50,10 @@ const dropdownItem = ref(null);
                         </div>
                     </div>
                 </div>
+                <!--END VERTICAL GRID FORM-->
             </div>
             <div class="md:w-1/2">
+                <!--BEGIN HORIZONTAL FORM-->
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Horizontal</div>
                     <div class="grid grid-cols-12 gap-2">
@@ -60,7 +69,9 @@ const dropdownItem = ref(null);
                         </div>
                     </div>
                 </div>
+                <!--END HORIZONTAL FORM-->
 
+                <!--BEGIN INLINE FORM-->
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Inline</div>
                     <div class="flex flex-wrap items-start gap-4">
@@ -75,6 +86,9 @@ const dropdownItem = ref(null);
                         <Button label="Submit" :fluid="false"></Button>
                     </div>
                 </div>
+                <!--END INLINE FORM-->
+
+                <!--BEGIN HELP TEXT FORM-->
                 <div class="card flex flex-col gap-4">
                     <div class="font-semibold text-xl">Help Text</div>
                     <div class="flex flex-wrap gap-2">
@@ -83,6 +97,7 @@ const dropdownItem = ref(null);
                         <small>Enter your username to reset your password.</small>
                     </div>
                 </div>
+                <!--END HELP TEXT FORM-->
             </div>
         </div>
 
@@ -100,11 +115,15 @@ const dropdownItem = ref(null);
                     </div>
                 </div>
 
+                <!--BEGIN ADDRESS FIELD-->
                 <div class="flex flex-wrap">
                     <label for="address">Address</label>
+                    <!--TEXT FIELD WITH 4 ROWS but is expandable-->
                     <Textarea id="address" rows="4" />
                 </div>
+                <!--END ADDRESS FIELD-->
 
+                <!--BEGIN STATE AND ZIP-->
                 <div class="flex flex-col md:flex-row gap-4">
                     <div class="flex flex-wrap gap-2 w-full">
                         <label for="state">State</label>
@@ -115,6 +134,7 @@ const dropdownItem = ref(null);
                         <InputText id="zip" type="text" />
                     </div>
                 </div>
+                <!--END STATE AND ZIP-->
             </div>
         </div>
     </Fluid>

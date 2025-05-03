@@ -1,6 +1,7 @@
 <script setup>
 import { useLayout } from '@/layout/composables/layout';
 import { onMounted, ref, watch } from 'vue';
+import Empty from '@/views/pages/Empty.vue';
 
 const { getPrimary, getSurface, isDarkTheme } = useLayout();
 const lineData = ref(null);
@@ -232,37 +233,49 @@ watch(
         <div class="col-span-12 xl:col-span-6">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Linear</div>
+                <!--BEGIN LINEAR CHART-->
                 <Chart type="line" :data="lineData" :options="lineOptions"></Chart>
+                <!--END LINEAR CHART-->
             </div>
         </div>
         <div class="col-span-12 xl:col-span-6">
             <div class="card">
                 <div class="font-semibold text-xl mb-4">Bar</div>
+                <!--BEGIN BAR CHART-->
                 <Chart type="bar" :data="barData" :options="barOptions"></Chart>
+                <!--END BAR CHART-->
             </div>
         </div>
         <div class="col-span-12 xl:col-span-6">
             <div class="card flex flex-col items-center">
                 <div class="font-semibold text-xl mb-4">Pie</div>
+                <!--BEGIN PIE CHART-->
                 <Chart type="pie" :data="pieData" :options="pieOptions"></Chart>
+                <!--END PIE CHART-->
             </div>
         </div>
         <div class="col-span-12 xl:col-span-6">
             <div class="card flex flex-col items-center">
                 <div class="font-semibold text-xl mb-4">Doughnut</div>
+                <!--BEGIN PIE CHART-->
                 <Chart type="doughnut" :data="pieData" :options="pieOptions"></Chart>
+                <!--END PIE CHART-->
             </div>
         </div>
         <div class="col-span-12 xl:col-span-6">
             <div class="card flex flex-col items-center">
                 <div class="font-semibold text-xl mb-4">Polar Area</div>
+                <!--BEGIN POLAR CHART-->
                 <Chart type="polarArea" :data="polarData" :options="polarOptions"></Chart>
+                <!--END POLAR CHART-->
             </div>
         </div>
         <div class="col-span-12 xl:col-span-6">
             <div class="card flex flex-col items-center">
                 <div class="font-semibold text-xl mb-4">Radar</div>
+                <!--BEGIN RADAR CHART-->
                 <Chart type="radar" :data="radarData" :options="radarOptions"></Chart>
+                <!--END RADAR CHART-->
             </div>
         </div>
     </Fluid>

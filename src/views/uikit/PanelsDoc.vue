@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue';
 
+// split button items
 const items = ref([
     {
         label: 'Save',
@@ -34,6 +35,8 @@ function toggle() {
 <template>
     <div class="flex flex-col">
         <div class="card">
+            <!--BEGIN TOOLBAR-->
+            <!--Container with three sections (start, center, end) for organizing buttons and inputs in a horizontal bar-->
             <div class="font-semibold text-xl mb-4">Toolbar</div>
             <Toolbar>
                 <template #start>
@@ -53,11 +56,14 @@ function toggle() {
 
                 <template #end> <SplitButton label="Save" :model="items"></SplitButton></template>
             </Toolbar>
+            <!--END TOOLBAR-->
         </div>
 
         <div class="flex flex-col md:flex-row gap-8">
             <div class="md:w-1/2">
                 <div class="card">
+                    <!--BEGIN ACCORDION-->
+                    <!--Stacked collapsible panels with headers that can be clicked to expand or collapse content-->
                     <div class="font-semibold text-xl mb-4">Accordion</div>
                     <Accordion value="0">
                         <AccordionPanel value="0">
@@ -91,8 +97,11 @@ function toggle() {
                             </AccordionContent>
                         </AccordionPanel>
                     </Accordion>
+                    <!--END ACCORDION-->
                 </div>
                 <div class="card">
+                    <!--BEGIN TABS-->
+                    <!--Tabbed interface for organizing content into multiple pages accessible via tab headers-->
                     <div class="font-semibold text-xl mb-4">Tabs</div>
                     <Tabs value="0">
                         <TabList>
@@ -124,10 +133,13 @@ function toggle() {
                             </TabPanel>
                         </TabPanels>
                     </Tabs>
+                    <!--END TABS-->
                 </div>
             </div>
             <div class="md:w-1/2 mt-6 md:mt-0">
                 <div class="card">
+                    <!--BEGIN PANEL-->
+                    <!--Single container with a header and content area that can be toggled open or closed-->
                     <div class="font-semibold text-xl mb-4">Panel</div>
                     <Panel header="Header" :toggleable="true">
                         <p class="leading-normal m-0">
@@ -136,8 +148,11 @@ function toggle() {
                             laborum.
                         </p>
                     </Panel>
+                    <!--END PANEL-->
                 </div>
                 <div class="card">
+                    <!--BEGIN FIELDSET-->
+                    <!--Form grouping element with a legend and toggleable content, similar to HTML fieldset but with added functionality-->
                     <div class="font-semibold text-xl mb-4">Fieldset</div>
                     <Fieldset legend="Legend" :toggleable="true">
                         <p class="leading-normal m-0">
@@ -146,8 +161,11 @@ function toggle() {
                             laborum.
                         </p>
                     </Fieldset>
+                    <!--END FIELDSET-->
                 </div>
 
+                <!--BEGIN CARD-->
+                <!--Container with header, content, and footer sections, enhanced with a popup menu for additional actions-->
                 <Card>
                     <template v-slot:title>
                         <div class="flex items-center justify-between mb-0">
@@ -165,10 +183,13 @@ function toggle() {
                         </p>
                     </template>
                 </Card>
+                <!--END CARD-->
             </div>
         </div>
 
         <div class="card mt-8">
+            <!--BEGIN DIVIDER-->
+            <!--Separator line with optional content in the middle, can be horizontal or vertical based on layout-->
             <div class="font-semibold text-xl mb-4">Divider</div>
             <div class="flex flex-col md:flex-row">
                 <div class="w-full md:w-5/12 flex flex-col items-center justify-center gap-3 py-5">
@@ -192,9 +213,12 @@ function toggle() {
                     <Button label="Sign Up" icon="pi pi-user-plus" severity="success" class="w-full max-w-[17.35rem] mx-auto"></Button>
                 </div>
             </div>
+            <!--END DIVIDER-->
         </div>
 
         <div class="card">
+            <!--BEGIN SPLITTER-->
+            <!--Resizable panels that can be oriented horizontally or vertically with nested layout support-->
             <div class="font-semibold text-xl mb-4">Splitter</div>
             <Splitter style="height: 300px" class="mb-8">
                 <SplitterPanel :size="30" :minSize="10">
@@ -211,6 +235,7 @@ function toggle() {
                     </Splitter>
                 </SplitterPanel>
             </Splitter>
+            <!--END SPLITTER-->
         </div>
     </div>
 </template>

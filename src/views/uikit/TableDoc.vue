@@ -26,6 +26,7 @@ const representatives = reactive([
     { name: 'XuXue Feng', image: 'xuxuefeng.png' }
 ]);
 
+// returns the appropriate severity class based on order status for styling
 function getOrderSeverity(order) {
     switch (order.status) {
         case 'DELIVERED':
@@ -45,6 +46,7 @@ function getOrderSeverity(order) {
     }
 }
 
+// returns the appropriate severity class based on customer status for styling
 function getSeverity(status) {
     switch (status) {
         case 'unqualified':
@@ -64,6 +66,7 @@ function getSeverity(status) {
     }
 }
 
+// returns the appropriate severity class based on product inventory status for styling
 function getStockSeverity(product) {
     switch (product.inventoryStatus) {
         case 'INSTOCK':
@@ -80,6 +83,7 @@ function getStockSeverity(product) {
     }
 }
 
+// onBeforeMount is a Vue lifecycle hook that loads data before the component is mounted
 onBeforeMount(() => {
     ProductService.getProductsWithOrdersSmall().then((data) => (products.value = data));
     CustomerService.getCustomersLarge().then((data) => {
@@ -93,6 +97,7 @@ onBeforeMount(() => {
     initFilters1();
 });
 
+// initializes the filter configuration for the filtering table
 function initFilters1() {
     filters1.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -107,18 +112,22 @@ function initFilters1() {
     };
 }
 
+// expands all rows in the expandable table example
 function expandAll() {
     expandedRows.value = products.value.reduce((acc, p) => (acc[p.id] = true) && acc, {});
 }
 
+// collapses all rows in the expandable table example
 function collapseAll() {
     expandedRows.value = null;
 }
 
+// formats a numeric value as US currency with dollar sign
 function formatCurrency(value) {
     return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 }
 
+// formats a date object as a localized date string in MM/DD/YYYY format
 function formatDate(value) {
     return value.toLocaleDateString('en-US', {
         day: '2-digit',
@@ -127,6 +136,7 @@ function formatDate(value) {
     });
 }
 
+// counts the total number of customers assigned to a specific representative
 function calculateCustomerTotal(name) {
     let total = 0;
     if (customers3.value) {
@@ -139,10 +149,17 @@ function calculateCustomerTotal(name) {
 
     return total;
 }
+
+// resets all filters in the filtering table to their default state
+function clearFilter() {
+    initFilters1();
+}
 </script>
 
 <template>
     <div class="card">
+        <!--BEGIN FILTERING TABLE-->
+        <!--Advanced table with various filter types including text, dropdown, date, slider, and checkbox filters-->
         <div class="font-semibold text-xl mb-4">Filtering</div>
         <DataTable
             :value="customers1"
@@ -263,9 +280,12 @@ function calculateCustomerTotal(name) {
                 </template>
             </Column>
         </DataTable>
+        <!--END FILTERING TABLE-->
     </div>
 
     <div class="card">
+        <!--BEGIN FROZEN COLUMNS-->
+        <!--Table with fixed columns and he der Row that remain visible while horizontally scrolling, certain columns can be locked/unlocked-->
         <div class="font-semibold text-xl mb-4">Frozen Columns</div>
         <ToggleButton v-model="balanceFrozen" onIcon="pi pi-lock" offIcon="pi pi-lock-open" onLabel="Balance" offLabel="Balance" />
 
@@ -285,9 +305,12 @@ function calculateCustomerTotal(name) {
                 </template>
             </Column>
         </DataTable>
+        <!--END FROZEN COLUMNS-->
     </div>
 
     <div class="card">
+        <!--BEGIN ROW EXPANSION-->
+        <!--Table with expandable rows that show additional detail data in a nested table-->
         <div class="font-semibold text-xl mb-4">Row Expansion</div>
         <DataTable v-model:expandedRows="expandedRows" :value="products" dataKey="id" tableStyle="min-width: 60rem">
             <template #header>
@@ -345,9 +368,12 @@ function calculateCustomerTotal(name) {
                 </div>
             </template>
         </DataTable>
+        <!--END ROW EXPANSION-->
     </div>
 
     <div class="card">
+        <!--BEGIN ROW GROUPING-->
+        <!--Table with rows grouped by a common field with custom headers and footers for each group-->
         <div class="font-semibold text-xl mb-4">Grouping</div>
         <DataTable :value="customers3" rowGroupMode="subheader" groupRowsBy="representative.name" sortMode="single" sortField="representative.name" :sortOrder="1" scrollable scrollHeight="400px" tableStyle="min-width: 50rem">
             <template #groupheader="slotProps">
@@ -377,6 +403,7 @@ function calculateCustomerTotal(name) {
                 <div class="flex justify-end font-bold w-full">Total Customers: {{ calculateCustomerTotal(slotProps.data.representative.name) }}</div>
             </template>
         </DataTable>
+        <!--END ROW GROUPING-->
     </div>
 </template>
 
