@@ -23,9 +23,12 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
         <div class="layout-topbar-actions">
             <!--TOPBAR APP CONFIGURATOR AREA START-->
             <div class="layout-config-menu">
+                <!--DARK MODE BUTTON START-->
                 <button type="button" class="layout-topbar-action" @click="toggleDarkMode">
                     <i :class="['pi', { 'pi-moon': isDarkTheme, 'pi-sun': !isDarkTheme }]"></i>
                 </button>
+                <!--DARK MODE BUTTON END-->
+                <!--APPCONFIGURATOR BUTTON (DROPDOWN) START-->
                 <div class="relative">
                     <button
                         v-styleclass="{ selector: '@next', enterFromClass: 'hidden', enterActiveClass: 'animate-scalein', leaveToClass: 'hidden', leaveActiveClass: 'animate-fadeout', hideOnOutsideClick: true }"
@@ -36,6 +39,7 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
                     </button>
                     <AppConfigurator />
                 </div>
+                <!--APPCONFIGURATOR BUTTON END-->
             </div>
         </div>
         <!--TOPBAR BUTTONS AREA END-->
