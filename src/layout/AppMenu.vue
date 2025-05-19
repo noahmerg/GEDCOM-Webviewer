@@ -8,7 +8,7 @@ import AppMenuItem from './AppMenuItem.vue';
  */
 const model = ref([
     {
-        items: [{ label: 'Empty', icon: 'pi pi-fw pi-expand', to: '/' }]
+        items: [{ label: 'Home', icon: 'pi pi-fw pi-home', to: '/' }]
     },
     {
         label: 'Template',

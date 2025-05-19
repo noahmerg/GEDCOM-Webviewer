@@ -22,8 +22,8 @@ const router = createRouter({
             children: [
                 {
                     path: '/',
-                    name: 'empty',
-                    component: () => import('@/views/pages/Empty.vue')
+                    name: 'Home',
+                    component: () => import('@/views/pages/Home.vue')
                 },
                 // FORMLAYOUT
                 // Probably won't be used in the future since the WEBVIEWER is a viewer and
