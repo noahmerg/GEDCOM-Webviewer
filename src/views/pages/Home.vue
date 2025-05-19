@@ -1,293 +1,196 @@
 <script setup>
-import { CustomerService } from '@/service/CustomerService';
-import { ProductService } from '@/service/ProductService';
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
-import { onBeforeMount, reactive, ref } from 'vue';
+import { ref, computed, onMounted } from 'vue';
+import { useGedcomStore } from '@/utils/gedcom-store.js'; // Passe den Pfad an!
 
-const customers1 = ref(null);
-const customers2 = ref(null);
-const customers3 = ref(null);
-const filters1 = ref(null);
-const loading1 = ref(null);
-const products = ref(null);
-const expandedRows = ref([]);
-const statuses = reactive(['unqualified', 'qualified', 'new', 'negotiation', 'renewal', 'proposal']);
-const representatives = reactive([
-    { name: 'Amy Elsner', image: 'amyelsner.png' },
-    { name: 'Anna Fali', image: 'annafali.png' },
-    { name: 'Asiya Javayant', image: 'asiyajavayant.png' },
-    { name: 'Bernardo Dominic', image: 'bernardodominic.png' },
-    { name: 'Elwin Sharvill', image: 'elwinsharvill.png' },
-    { name: 'Ioni Bowcher', image: 'ionibowcher.png' },
-    { name: 'Ivan Magalhaes', image: 'ivanmagalhaes.png' },
-    { name: 'Onyama Limba', image: 'onyamalimba.png' },
-    { name: 'Stephen Shaw', image: 'stephenshaw.png' },
-    { name: 'XuXue Feng', image: 'xuxuefeng.png' }
-]);
+// PrimeVue Komponenten importieren (wenn nicht global registriert)
+import DataTable from 'primevue/datatable';
+import Column from 'primevue/column';
+import Tag from 'primevue/tag';
+import ProgressSpinner from 'primevue/progressspinner';
+import Message from 'primevue/message';
+import Button from 'primevue/button';
 
-function getOrderSeverity(order) {
-    switch (order.status) {
-        case 'DELIVERED':
-            return 'success';
+// Pinia Store Instanz
+const gedcomStore = useGedcomStore();
 
-        case 'CANCELLED':
-            return 'danger';
 
-        case 'PENDING':
-            return 'warn';
+const individualsList = computed(() => gedcomStore.allIndividualsArray);
 
-        case 'RETURNED':
-            return 'info';
-
-        default:
-            return null;
+/**
+ * Formatiert den Namen eines Individuums.
+ * Geht davon aus, dass 'name' ein String oder ein Objekt { given: '...', surname: '...' } sein kann.
+ * Passt dies an die tatsächliche Struktur deines 'name'-Feldes an.
+ */
+function formatName(individual) {
+    if (!individual || !individual.name) return 'N/A';
+    if (typeof individual.name === 'string') {
+        return individual.name.replace(/\//g, ''); // Entferne Slashes falls vorhanden
     }
-}
-
-// returns the appropriate severity class based on customer status for styling
-function getSeverity(status) {
-    switch (status) {
-        case 'unqualified':
-            return 'danger';
-
-        case 'qualified':
-            return 'success';
-
-        case 'new':
-            return 'info';
-
-        case 'negotiation':
-            return 'warn';
-
-        case 'renewal':
-            return null;
+    if (typeof individual.name === 'object' && individual.name !== null) {
+        const given = individual.name.given || '';
+        const surname = (individual.name.surname || '').toUpperCase(); // Nachname oft groß
+        return `${given} ${surname}`.trim();
     }
+    return 'Unbekannter Name';
 }
 
-// returns the appropriate severity class based on product inventory status for styling
-function getStockSeverity(product) {
-    switch (product.inventoryStatus) {
-        case 'INSTOCK':
-            return 'success';
-
-        case 'LOWSTOCK':
-            return 'warn';
-
-        case 'OUTOFSTOCK':
-            return 'danger';
-
-        default:
-            return null;
-    }
-}
-
-// onBeforeMount is a Vue lifecycle hook that loads data before the component is mounted
-onBeforeMount(() => {
-    ProductService.getProductsWithOrdersSmall().then((data) => (products.value = data));
-    CustomerService.getCustomersLarge().then((data) => {
-        customers1.value = data;
-        loading1.value = false;
-        customers1.value.forEach((customer) => (customer.date = new Date(customer.date)));
-    });
-    CustomerService.getCustomersLarge().then((data) => (customers2.value = data));
-    CustomerService.getCustomersMedium().then((data) => (customers3.value = data));
-
-    initFilters1();
-});
-
-// initializes the filter configuration for the filtering table
-function initFilters1() {
-    filters1.value = {
-        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
-        name: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-        'country.name': { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
-        representative: { value: null, matchMode: FilterMatchMode.IN },
-        date: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] },
-        balance: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
-        status: { operator: FilterOperator.OR, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
-        activity: { value: [0, 100], matchMode: FilterMatchMode.BETWEEN },
-        verified: { value: null, matchMode: FilterMatchMode.EQUALS }
-    };
-}
-
-// expands all rows in the expandable table example
-function expandAll() {
-    expandedRows.value = products.value.reduce((acc, p) => (acc[p.id] = true) && acc, {});
-}
-
-// collapses all rows in the expandable table example
-function collapseAll() {
-    expandedRows.value = null;
-}
-
-// formats a numeric value as US currency with dollar sign
-function formatCurrency(value) {
-    return value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-}
-
-// formats a date object as a localized date string in MM/DD/YYYY format
-function formatDate(value) {
-    return value.toLocaleDateString('en-US', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric'
-    });
-}
-
-// counts the total number of customers assigned to a specific representative
-function calculateCustomerTotal(name) {
-    let total = 0;
-    if (customers3.value) {
-        for (let customer of customers3.value) {
-            if (customer.representative.name === name) {
-                total++;
+/**
+ * Formatiert ein Datum (vereinfacht).
+ * Geht davon aus, dass das Datum als String (z.B. "YYYY-MM-DD" oder komplexer GEDCOM-Datumsstring)
+ * oder als Objekt mit einer 'dateString'-Eigenschaft vorliegt.
+ * Passt dies an die tatsächliche Struktur deiner Datumsfelder an.
+ */
+function formatDate(dateValue) {
+    if (!dateValue) return '–'; // Oder leerer String ''
+    if (typeof dateValue === 'string') {
+        // Einfache Annahme: Versuche, es als Datum zu parsen und lokalisiert darzustellen
+        try {
+            const date = new Date(dateValue);
+            if (!isNaN(date)) {
+                return date.toLocaleDateString(); // Lokales Format
             }
-        }
+        } catch (e) { /* Ignoriere Parserfehler */ }
+        return dateValue; // Fallback: Gib den String so zurück, wie er ist
     }
-
-    return total;
+    if (typeof dateValue === 'object' && dateValue !== null && dateValue.dateString) {
+        return dateValue.dateString; // Wenn es eine dateString Eigenschaft gibt
+    }
+    return 'Ungültiges Datum';
 }
 
-// resets all filters in the filtering table to their default state
-function clearFilter() {
-    initFilters1();
+/**
+ * Gibt die Severity für das Geschlecht-Tag zurück, basierend auf `isMale`.
+ * @param {object} individual Das Individual-Objekt.
+ * @returns {string} PrimeVue Severity ('info', 'danger', 'secondary').
+ */
+function getSexSeverity(individual) {
+    // Prüfen, ob das Objekt und die Eigenschaft existieren und ein Boolean sind
+    if (individual && typeof individual.isMale === 'boolean') {
+        return individual.isMale ? 'info' : 'danger'; // Männlich: info, Weiblich: danger
+    }
+    return 'secondary'; // Unbekannt oder ungültige Daten
 }
+
+/**
+ * Gibt den Text für das Geschlecht-Tag zurück, basierend auf `isMale`.
+ * @param {object} individual Das Individual-Objekt.
+ * @returns {string} Anzuzeigender Text ('Männlich', 'Weiblich', 'Unbekannt').
+ */
+function getSexText(individual) {
+    if (individual && typeof individual.isMale === 'boolean') {
+        return individual.isMale ? 'Männlich' : 'Weiblich';
+    }
+    return 'Unbekannt'; // Fallback
+}
+
+function viewIndividualDetails(individual) {
+    console.log("Details anzeigen für:", individual.id, individual);
+}
+
+onMounted(() => {console.log(gedcomStore)});
+
 </script>
 
 <template>
     <div class="card">
-        <!--BEGIN FILTERING TABLE-->
-        <!--Advanced table with various filter types including text, dropdown, date, slider, and checkbox filters-->
-        <div class="font-semibold text-xl mb-4">Filtering</div>
+        <h2 class="text-xl font-semibold mb-4">Individuenliste</h2>
+
         <DataTable
-            :value="customers1"
+            :value="individualsList"
             :paginator="true"
-            :rows="10"
+            :rows="15"
+            :rowsPerPageOptions="[10, 15, 25, 50, 100]"
             dataKey="id"
             :rowHover="true"
-            v-model:filters="filters1"
-            filterDisplay="menu"
-            :loading="loading1"
-            :filters="filters1"
-            :globalFilterFields="['name', 'country.name', 'representative.name', 'balance', 'status']"
+            paginatorTemplate="FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink CurrentPageReport RowsPerPageDropdown"
+            currentPageReportTemplate="{first} bis {last} von {totalRecords} Individuen"
+            responsiveLayout="scroll"
             showGridlines
+            stripedRows
+            sortMode="multiple"
+            removableSort
+            class="p-datatable-sm"
         >
             <template #header>
-                <div class="flex justify-between">
-                    <Button type="button" icon="pi pi-filter-slash" label="Clear" outlined @click="clearFilter()" />
-                    <IconField>
-                        <InputIcon>
-                            <i class="pi pi-search" />
-                        </InputIcon>
-                        <InputText v-model="filters1['global'].value" placeholder="Keyword Search" />
-                    </IconField>
+                <div class="flex justify-between items-center">
+                    <span class="text-lg font-medium">Personen</span>
+                    <!-- Optional: Suchfeld oder andere Header-Elemente -->
+                    <Button
+                        icon="pi pi-refresh"
+                        class="p-button-text p-button-sm"
+                        v-tooltip.left="'Liste neu laden'"
+                    />
                 </div>
             </template>
-            <template #empty> No customers found. </template>
-            <template #loading> Loading customers data. Please wait. </template>
-            <Column field="name" header="Name" style="min-width: 12rem">
+
+            <template #empty>
+                <div class="text-center p-5">Keine Individuen gefunden.</div>
+            </template>
+
+            <!-- Spalten Definitionen -->
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+
+            <Column field="name" header="Name" :sortable="true" style="min-width: 15rem;">
                 <template #body="{ data }">
-                    {{ data.name }}
+                    {{ formatName(data) }}
                 </template>
-                <template #filter="{ filterModel }">
-                    <InputText v-model="filterModel.value" type="text" placeholder="Search by name" />
+                <!-- Optional: Filter für Name -->
+                <!--
+                <template #filter="{filterModel,filterCallback}">
+                    <InputText type="text" v-model="filterModel.value" @keydown.enter="filterCallback()" placeholder="Suche nach Name"/>
+                </template>
+                -->
+            </Column>
+
+            <Column field="isMale" header="Geschlecht" :sortable="true" style="min-width: 8rem; width: 10rem;">
+                <template #body="{ data }">
+                    <Tag :value="getSexText(data)" :severity="getSexSeverity(data)" rounded></Tag>
                 </template>
             </Column>
-            <Column header="Country" filterField="country.name" style="min-width: 12rem">
+
+            <Column field="birthDate" header="Geburtsdatum" :sortable="true" style="min-width: 10rem; width: 12rem;">
                 <template #body="{ data }">
-                    <div class="flex items-center gap-2">
-                        <img alt="flag" src="https://primefaces.org/cdn/primevue/images/flag/flag_placeholder.png" :class="`flag flag-${data.country.code}`" style="width: 24px" />
-                        <span>{{ data.country.name }}</span>
-                    </div>
+                    {{ formatDate(data.birthDate) }}
                 </template>
-                <template #filter="{ filterModel }">
-                    <InputText v-model="filterModel.value" type="text" placeholder="Search by country" />
+                <!-- Optional: Datumsfilter -->
+            </Column>
+
+            <Column field="deathDate" header="Sterbedatum" :sortable="true" style="min-width: 10rem; width: 12rem;">
+                <template #body="{ data }">
+                    <!-- Annahme: deathDate ist direkt verfügbar ODER in einem death-Objekt -->
+                    {{ formatDate(data.deathDate || data.death?.dateString) }}
                 </template>
-                <template #filterclear="{ filterCallback }">
-                    <Button type="button" icon="pi pi-times" @click="filterCallback()" severity="secondary"></Button>
-                </template>
-                <template #filterapply="{ filterCallback }">
-                    <Button type="button" icon="pi pi-check" @click="filterCallback()" severity="success"></Button>
+                <!-- Optional: Datumsfilter -->
+            </Column>
+
+            <!-- Optional: Spalte für Aktionen -->
+            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewIndividualDetails(data)"
+                        v-tooltip.top="'Details anzeigen'"
+                    />
+                    <!-- Weitere Buttons hier -->
                 </template>
             </Column>
-            <Column header="Agent" filterField="representative" :showFilterMatchModes="false" :filterMenuStyle="{ width: '14rem' }" style="min-width: 14rem">
-                <template #body="{ data }">
-                    <div class="flex items-center gap-2">
-                        <img :alt="data.representative.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${data.representative.image}`" style="width: 32px" />
-                        <span>{{ data.representative.name }}</span>
-                    </div>
-                </template>
-                <template #filter="{ filterModel }">
-                    <MultiSelect v-model="filterModel.value" :options="representatives" optionLabel="name" placeholder="Any">
-                        <template #option="slotProps">
-                            <div class="flex items-center gap-2">
-                                <img :alt="slotProps.option.name" :src="`https://primefaces.org/cdn/primevue/images/avatar/${slotProps.option.image}`" style="width: 32px" />
-                                <span>{{ slotProps.option.name }}</span>
-                            </div>
-                        </template>
-                    </MultiSelect>
-                </template>
-            </Column>
-            <Column header="Date" filterField="date" dataType="date" style="min-width: 10rem">
-                <template #body="{ data }">
-                    {{ formatDate(data.date) }}
-                </template>
-                <template #filter="{ filterModel }">
-                    <DatePicker v-model="filterModel.value" dateFormat="mm/dd/yy" placeholder="mm/dd/yyyy" />
-                </template>
-            </Column>
-            <Column header="Balance" filterField="balance" dataType="numeric" style="min-width: 10rem">
-                <template #body="{ data }">
-                    {{ formatCurrency(data.balance) }}
-                </template>
-                <template #filter="{ filterModel }">
-                    <InputNumber v-model="filterModel.value" mode="currency" currency="USD" locale="en-US" />
-                </template>
-            </Column>
-            <Column header="Status" field="status" :filterMenuStyle="{ width: '14rem' }" style="min-width: 12rem">
-                <template #body="{ data }">
-                    <Tag :value="data.status" :severity="getSeverity(data.status)" />
-                </template>
-                <template #filter="{ filterModel }">
-                    <Select v-model="filterModel.value" :options="statuses" placeholder="Select One" showClear>
-                        <template #option="slotProps">
-                            <Tag :value="slotProps.option" :severity="getSeverity(slotProps.option)" />
-                        </template>
-                    </Select>
-                </template>
-            </Column>
-            <Column field="activity" header="Activity" :showFilterMatchModes="false" style="min-width: 12rem">
-                <template #body="{ data }">
-                    <ProgressBar :value="data.activity" :showValue="false" style="height: 6px"></ProgressBar>
-                </template>
-                <template #filter="{ filterModel }">
-                    <Slider v-model="filterModel.value" range class="m-4"></Slider>
-                    <div class="flex items-center justify-between px-2">
-                        <span>{{ filterModel.value ? filterModel.value[0] : 0 }}</span>
-                        <span>{{ filterModel.value ? filterModel.value[1] : 100 }}</span>
-                    </div>
-                </template>
-            </Column>
-            <Column field="verified" header="Verified" dataType="boolean" bodyClass="text-center" style="min-width: 8rem">
-                <template #body="{ data }">
-                    <i class="pi" :class="{ 'pi-check-circle text-green-500 ': data.verified, 'pi-times-circle text-red-500': !data.verified }"></i>
-                </template>
-                <template #filter="{ filterModel }">
-                    <label for="verified-filter" class="font-bold"> Verified </label>
-                    <Checkbox v-model="filterModel.value" :indeterminate="filterModel.value === null" binary inputId="verified-filter" />
-                </template>
-            </Column>
+
         </DataTable>
-        <!--END FILTERING TABLE-->
     </div>
 </template>
 
-<style scoped lang="scss">
-:deep(.p-datatable-frozen-tbody) {
-    font-weight: bold;
+<style scoped>
+/* Kleinere Anpassungen, falls nötig */
+:deep(.p-tag) {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.4rem;
 }
 
-:deep(.p-datatable-scrollable .p-frozen-column) {
-    font-weight: bold;
+/* Stelle sicher, dass der Ladespinner zentriert ist, wenn die Tabelle lädt */
+:deep(.p-datatable-loading-overlay) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 </style>
