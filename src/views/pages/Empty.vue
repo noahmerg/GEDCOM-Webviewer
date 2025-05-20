@@ -5,14 +5,6 @@ const gedcom = ref(null);
 const firstName = ref('');
 
 onMounted(async () => {
-    // lädt public/gedcom.json
-    const res = await fetch('/data/gedcom.json');
-    gedcom.value = await res.json();
-
-    // wenn die Daten da sind, nimm den Namen des ersten Eintrags
-    if (gedcom.value?.individuals?.length) {
-        firstName.value = gedcom.value.individuals[0].name;
-    }
 });
 </script>
 

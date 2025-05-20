@@ -6,8 +6,6 @@ import { useGedcomStore } from '@/utils/gedcom-store.js'; // Passe den Pfad an!
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Tag from 'primevue/tag';
-import ProgressSpinner from 'primevue/progressspinner';
-import Message from 'primevue/message';
 import Button from 'primevue/button';
 
 // Pinia Store Instanz
@@ -87,7 +85,7 @@ function viewIndividualDetails(individual) {
     console.log("Details anzeigen für:", individual.id, individual);
 }
 
-onMounted(() => {console.log(gedcomStore)});
+onMounted(() => {console.log(gedcomStore.getMediaForIndividual("I1"))});
 
 </script>
 
@@ -181,7 +179,6 @@ onMounted(() => {console.log(gedcomStore)});
 </template>
 
 <style scoped>
-/* Kleinere Anpassungen, falls nötig */
 :deep(.p-tag) {
     font-size: 0.8rem;
     padding: 0.2rem 0.4rem;
