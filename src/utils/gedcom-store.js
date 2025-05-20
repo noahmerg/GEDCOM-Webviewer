@@ -275,6 +275,25 @@ export const useGedcomStore = defineStore('gedcom', {
                 return [];
             };
         },
+        getAssociationsForIndividual(state) {
+            return (individualId) => {
+                const individual = this.getIndividualById(individualId);
+
+                if (individual && individual.associations && Array.isArray(individual.associations)) {
+                    return individual.associations.map(assoc => {
+                        const targetIndividual = this.getIndividualById(assoc.target);
+                        return {
+                            id: assoc.id,
+                            sourceIndividualId: assoc.source,
+                            relation: assoc.relation,
+                            targetId: assoc.target,
+                            targetObject: targetIndividual,
+                        };
+                    }).filter(assoc => assoc.targetObject);
+                }
+                return [];
+            };
+        },
 
         // --- Family-Getter ---
         getHusbandOfFamily(state) {
@@ -535,9 +554,9 @@ function resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc) {
     if (!entry || !Array.isArray(entry) || entry.length < 5) return null;
     return {
         kekuleOrNumber: entry[0],
-        individual: getIndividualByIdFunc(entry[1]), // Objekt statt nur ID
-        familyContext: getFamilyByIdFunc(entry[2]), // Objekt statt nur ID
-        relatedIndividual: getIndividualByIdFunc(entry[3]), // Objekt statt nur ID
+        individual: getIndividualByIdFunc(entry[1]),
+        familyContext: getFamilyByIdFunc(entry[2]),
+        relatedIndividual: getIndividualByIdFunc(entry[3]),
         generation: entry[4]
     };
 }
@@ -546,7 +565,7 @@ function resolveLineageList(lineageListArray, getIndividualByIdFunc, getFamilyBy
     if (lineageListArray && Array.isArray(lineageListArray)) {
         return lineageListArray.map(entry =>
             resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc)
-        ).filter(Boolean); // Entfernt null-Einträge, falls Auflösung fehlschlägt
+        ).filter(Boolean);
     }
     return [];
 }

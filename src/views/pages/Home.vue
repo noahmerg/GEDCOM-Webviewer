@@ -2,7 +2,6 @@
 import { ref, computed, onMounted } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js'; // Passe den Pfad an!
 
-// PrimeVue Komponenten importieren (wenn nicht global registriert)
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Tag from 'primevue/tag';
@@ -41,7 +40,6 @@ function formatName(individual) {
 function formatDate(dateValue) {
     if (!dateValue) return '–'; // Oder leerer String ''
     if (typeof dateValue === 'string') {
-        // Einfache Annahme: Versuche, es als Datum zu parsen und lokalisiert darzustellen
         try {
             const date = new Date(dateValue);
             if (!isNaN(date)) {
@@ -85,7 +83,7 @@ function viewIndividualDetails(individual) {
     console.log("Details anzeigen für:", individual.id, individual);
 }
 
-onMounted(() => {console.log(gedcomStore.getMediaForIndividual("I1"))});
+onMounted(() => {console.log(gedcomStore.getAncestorsListOfIndividual("I9"))});
 
 </script>
 
