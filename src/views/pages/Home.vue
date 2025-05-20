@@ -2,12 +2,9 @@
 import { ref, computed, onMounted } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js'; // Passe den Pfad an!
 
-// PrimeVue Komponenten importieren (wenn nicht global registriert)
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Tag from 'primevue/tag';
-import ProgressSpinner from 'primevue/progressspinner';
-import Message from 'primevue/message';
 import Button from 'primevue/button';
 
 // Pinia Store Instanz
@@ -43,7 +40,6 @@ function formatName(individual) {
 function formatDate(dateValue) {
     if (!dateValue) return '–'; // Oder leerer String ''
     if (typeof dateValue === 'string') {
-        // Einfache Annahme: Versuche, es als Datum zu parsen und lokalisiert darzustellen
         try {
             const date = new Date(dateValue);
             if (!isNaN(date)) {
@@ -87,7 +83,7 @@ function viewIndividualDetails(individual) {
     console.log("Details anzeigen für:", individual.id, individual);
 }
 
-onMounted(() => {console.log(gedcomStore)});
+onMounted(() => {console.log(gedcomStore.getAncestorsListOfIndividual("I9"))});
 
 </script>
 
@@ -181,7 +177,6 @@ onMounted(() => {console.log(gedcomStore)});
 </template>
 
 <style scoped>
-/* Kleinere Anpassungen, falls nötig */
 :deep(.p-tag) {
     font-size: 0.8rem;
     padding: 0.2rem 0.4rem;
