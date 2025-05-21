@@ -3,6 +3,7 @@ import { ref, defineProps, computed } from 'vue';
 import Breadcrumb from 'primevue/breadcrumb';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
+import AppBreadCrumb from "@/components/AppBreadCrumb.vue";
 
 const props = defineProps({
     person: {
@@ -11,35 +12,30 @@ const props = defineProps({
     }
 });
 
-// Reactive reference to the person prop
 const personData = computed(() => props.person);
 
-const breadcrumbHome = ref({
-    icon: 'pi pi-home',
-    route: '/'
-});
+const breadcrumbModel = computed(() => {
+    const items = [];
 
-const breadcrumbItems = computed(() => {
-    const baseRouteItems = [
-        {
-            label: 'Individuals',
-            route: '/individual'
-        }
-    ];
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        route: { name: 'IndividualsList' },
+        label: 'Individuen'
+    });
 
     const currentPerson = personData.value;
-
     if (currentPerson && (currentPerson.givenName || currentPerson.surname)) {
         const personName = `${currentPerson.givenName || ''} ${currentPerson.surname || ''}`.trim();
-        // Das letzte Item ist oft nicht routingfähig (repräsentiert die aktuelle Seite)
-        // und hat daher keine 'route'-Eigenschaft.
-        return [...baseRouteItems, { label: personName || 'Details' }];
+        items.push({ label: personName || 'Details' });
+    } else {
+        items.push({ label: 'Name Details' });
     }
-    // Fallback, falls keine Personendaten vorhanden sind
-    return [...baseRouteItems, { label: 'Name Details' }];
+    return items;
 });
 
-// --- Detail Fields Configuration ---
 const detailFields = [
     { label: 'Geschlecht', key: 'isMale' },
     {
@@ -57,7 +53,6 @@ const detailFields = [
     { label: 'Beruf, Bildung, Konfession...', key: '' }
 ];
 
-// --- Computed Display Values for Specific Fields ---
 const genderSymbol = computed(() => {
     if (personData.value.isMale === true) return '\u2642';
     if (personData.value.isMale === false) return '\u2640';
@@ -70,7 +65,6 @@ const genderTooltip = computed(() => {
     return 'nicht spezifiziert';
 });
 
-// --- Helper Functions ---
 const formatFieldValue = (value, transformFn) => {
     if (transformFn) {
         return transformFn(value);
@@ -80,11 +74,25 @@ const formatFieldValue = (value, transformFn) => {
     }
     return value;
 };
+
+const profileImageUrl = computed(() => {
+    if (personData.value && personData.value.primaryImage) {
+        // This is just placeholder logic. You'll need to adapt it to how you
+        // actually resolve image URLs from IDs like "O1".
+        if (personData.value.primaryImage === 'O1') {
+            // Example: return a publicly accessible image URL for testing
+            return 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg';
+        }
+        // A more realistic example might be:
+        // return `/api/media/${personData.value.primaryImage}`;
+    }
+    return null; // Or a path to a default placeholder image
+});
 </script>
 
 <template>
     <div class="card p-4 md:p-6">
-        <Breadcrumb :home="breadcrumbHome" :model="breadcrumbItems" class="mb-6" />
+        <AppBreadCrumb :model="breadcrumbModel" class="mb-6"/>
         <div class="flex flex-col md:flex-row gap-6">
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
