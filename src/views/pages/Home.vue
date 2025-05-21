@@ -10,7 +10,7 @@ import Button from 'primevue/button';
 // Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
-const individualsList = computed(() => gedcomStore.allIndividualsArray);
+const individualsList = computed(() => gedcomStore.allIndividualsArray).value;
 
 /**
  * Formatiert den Namen eines Individuums.
@@ -109,12 +109,6 @@ onMounted(() => {console.log(gedcomStore.getFactsForIndividual("I1"))});
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Personen</span>
-                    <!-- Optional: Suchfeld oder andere Header-Elemente -->
-                    <Button
-                        icon="pi pi-refresh"
-                        class="p-button-text p-button-sm"
-                        v-tooltip.left="'Liste neu laden'"
-                    />
                 </div>
             </template>
 
@@ -167,7 +161,6 @@ onMounted(() => {console.log(gedcomStore.getFactsForIndividual("I1"))});
                         @click="viewIndividualDetails(data)"
                         v-tooltip.top="'Details anzeigen'"
                     />
-                    <!-- Weitere Buttons hier -->
                 </template>
             </Column>
 

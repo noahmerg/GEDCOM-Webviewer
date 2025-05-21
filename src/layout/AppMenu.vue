@@ -8,7 +8,17 @@ import AppMenuItem from './AppMenuItem.vue';
  */
 const model = ref([
     {
-        items: [{ label: 'Home', icon: 'pi pi-fw pi-home', to: '/' }]
+        items: [
+            { label: 'Home', icon: 'pi pi-fw pi-home', to: '/' },
+            { label: "Individuals", icon: 'pi pi-fw pi-user', to: '/individuals' },
+            { label: 'Families', icon: 'pi pi-fw pi-users', to: '/families' },
+            { label: 'Locations', icon: 'pi pi-fw pi-map-marker', to: '/locations' },
+            { label: 'Media', icon: 'pi pi-fw pi-image', to: '/media' },
+            { label: 'Occupations', icon: 'pi pi-fw pi-briefcase', to: '/occupations' },
+            { label: 'Sources', icon: 'pi pi-fw pi-book', to: '/sources' },
+            { label: 'Repositories', icon: 'pi pi-fw pi-address-book', to: '/repositories' },
+            { label: 'Notes', icon: 'pi pi-fw pi-pencil', to: '/notes' },
+        ],
     },
     {
         label: 'Template',

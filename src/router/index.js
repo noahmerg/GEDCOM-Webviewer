@@ -25,6 +25,46 @@ const router = createRouter({
                     name: 'Home',
                     component: () => import('@/views/pages/Home.vue')
                 },
+                {
+                    path: '/individuals',
+                    name: 'Individuals',
+                    component: () => import('@/views/pages/Individuals.vue')
+                },
+                {
+                    path: '/families',
+                    name: 'Families',
+                    component: () => import('@/views/pages/Families.vue')
+                },
+                {
+                    path: '/locations',
+                    name: 'Locations',
+                    component: () => import('@/views/pages/Locations.vue')
+                },
+                {
+                    path: '/occupations',
+                    name: 'Occupations',
+                    component: () => import('@/views/pages/Occupations.vue')
+                },
+                {
+                    path: '/media',
+                    name: 'Media',
+                    component: () => import('@/views/pages/Media.vue')
+                },
+                {
+                    path: '/sources',
+                    name: 'Sources',
+                    component: () => import('@/views/pages/Sources.vue')
+                },
+                {
+                    path: '/repositories',
+                    name: 'Repositories',
+                    component: () => import('@/views/pages/Repositories.vue')
+                },
+                {
+                    path: '/notes',
+                    name: 'Notes',
+                    component: () => import('@/views/pages/Notes.vue')
+                },
                 // FORMLAYOUT
                 // Probably won't be used in the future since the WEBVIEWER is a viewer and
                 // won't be used to edit any data, so no forms needed probably.
