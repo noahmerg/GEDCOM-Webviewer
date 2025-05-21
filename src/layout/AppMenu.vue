@@ -10,7 +10,7 @@ const model = ref([
     {
         items: [
             { label: 'Home', icon: 'pi pi-fw pi-home', to: '/' },
-            { label: 'Individual', icon: 'pi pi-fw pi-user', to: '/individual' }
+            { label: 'Individuen', icon: 'pi pi-fw pi-user', to: '/individuals' }
         ]
     },
     {

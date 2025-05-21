@@ -23,12 +23,17 @@ const router = createRouter({
                 {
                     path: '/',
                     name: 'Home',
-                    component: () => import('@/views/pages/Home.vue'),
+                    component: () => import('@/views/pages/Home.vue')
                 },
                 {
-                    path: '/Individual/:id',
+                    path: '/individuals',
+                    name: 'IndividualsList',
+                    component: () => import('@/views/pages/IndividualsList.vue')
+                },
+                {
+                    path: '/individuals/:id',
                     name: 'IndividualDetail',
-                    component: () => import('@/views/pages/Individual.vue'),
+                    component: () => import('@/views/pages/IndividualDetail.vue')
                 },
                 // FORMLAYOUT
                 // Probably won't be used in the future since the WEBVIEWER is a viewer and
