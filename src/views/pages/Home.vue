@@ -9,6 +9,7 @@ import Tag from 'primevue/tag';
 import ProgressSpinner from 'primevue/progressspinner';
 import Message from 'primevue/message';
 import Button from 'primevue/button';
+import router from '@/router/index.js';
 
 // Pinia Store Instanz
 const gedcomStore = useGedcomStore();
@@ -85,6 +86,7 @@ function getSexText(individual) {
 
 function viewIndividualDetails(individual) {
     console.log("Details anzeigen für:", individual.id, individual);
+    router.push({ name: 'IndividualDetail', params: { id: individual.id } });
 }
 
 onMounted(() => {console.log(gedcomStore)});

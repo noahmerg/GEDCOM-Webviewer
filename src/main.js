@@ -15,7 +15,7 @@ import { createPinia } from 'pinia';
 import { useGedcomStore } from '@/utils/gedcom-store.js'; // Pfad zu deiner Store-Datei
 
 // 2. Importiere deine JSON-Datei
-import gedcomJsonDataFromFile from '@/public/data/gedcom_data.json'; // Pfad zu deiner JSON-Datei
+import gedcomJsonDataFromFile from '/public/data/gedcom_data.json'; // Pfad zu deiner JSON-Datei
 
 const app = createApp(App);
 
