@@ -10,7 +10,6 @@ import Button from 'primevue/button';
 // Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
-
 const individualsList = computed(() => gedcomStore.allIndividualsArray);
 
 /**
@@ -83,7 +82,7 @@ function viewIndividualDetails(individual) {
     console.log("Details anzeigen für:", individual.id, individual);
 }
 
-onMounted(() => {console.log(gedcomStore.getAncestorsListOfIndividual("I9"))});
+onMounted(() => {console.log(gedcomStore.getFactsForIndividual("I1"))});
 
 </script>
 
@@ -182,7 +181,6 @@ onMounted(() => {console.log(gedcomStore.getAncestorsListOfIndividual("I9"))});
     padding: 0.2rem 0.4rem;
 }
 
-/* Stelle sicher, dass der Ladespinner zentriert ist, wenn die Tabelle lädt */
 :deep(.p-datatable-loading-overlay) {
     display: flex;
     align-items: center;
