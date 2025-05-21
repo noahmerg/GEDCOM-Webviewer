@@ -294,6 +294,15 @@ export const useGedcomStore = defineStore('gedcom', {
                 return [];
             };
         },
+        getFactsForIndividual(state) {
+            return (individualId) => {
+                const individual = this.getIndividualById(individualId);
+                if (individual && individual.facts && Array.isArray(individual.facts)) {
+                    return individual.facts.map(fact => resolveFactObject(fact, this));
+                }
+                return [];
+            };
+        },
 
         // --- Family-Getter ---
         getHusbandOfFamily(state) {
@@ -364,6 +373,15 @@ export const useGedcomStore = defineStore('gedcom', {
                 const family = this.getFamilyById(familyId);
                 return this.getResolvedSourcesForEntity(family);
             }
+        },
+        getFactsForFamily(state) {
+            return (familyId) => {
+                const family = this.getFamilyById(familyId);
+                if (family && family.facts && Array.isArray(family.facts)) {
+                    return family.facts.map(fact => resolveFactObject(fact, this));
+                }
+                return [];
+            };
         },
 
         // --- Media-Getter
@@ -568,4 +586,33 @@ function resolveLineageList(lineageListArray, getIndividualByIdFunc, getFamilyBy
         ).filter(Boolean);
     }
     return [];
+}
+function resolveFactObject(fact, storeInstance) {
+    if (!fact) return null;
+    const resolvedFact = { ...fact };
+
+    if (fact.notes && Array.isArray(fact.notes)) {
+        resolvedFact.resolvedNotes = resolveIdArray(fact.notes, storeInstance.getNoteById);
+    } else {
+        resolvedFact.resolvedNotes = [];
+    }
+
+    if (fact.media && Array.isArray(fact.media)) {
+        resolvedFact.resolvedMedia = resolveIdArray(fact.media, storeInstance.getMediaById);
+    } else {
+        resolvedFact.resolvedMedia = [];
+    }
+
+    if (fact.sources && Array.isArray(fact.sources)) {
+        resolvedFact.resolvedSources = resolveSourceReferences(fact.sources, storeInstance.getSourceById);
+    } else {
+        resolvedFact.resolvedSources = [];
+    }
+
+    if (fact.locationId) {
+        resolvedFact.resolvedLocation = storeInstance.getLocationById(fact.locationId);
+    } else {
+        resolvedFact.resolvedLocation = undefined;
+    }
+    return resolvedFact;
 }
