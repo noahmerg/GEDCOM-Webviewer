@@ -25,13 +25,6 @@ const gedcomStore = useGedcomStore();
 
 gedcomStore.loadGedcomJson(gedcomJsonDataFromFile);
 
-if (gedcomStore.isDataLoaded) {
-    console.log(`GEDCOM-Daten aus "${gedcomStore.gedcomFileName || 'unbekannter Datei'}" erfolgreich in den Store geladen.`);
-    console.log(`Anzahl Individuen: ${gedcomStore.individuals.size}`);
-} else {
-    console.error("Fehler: GEDCOM-Daten konnten nicht in den Store geladen werden oder der Store ist nicht korrekt initialisiert.");
-}
-
 app.use(router);
 app.use(PrimeVue, {
     theme: {
