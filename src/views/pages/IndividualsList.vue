@@ -137,7 +137,7 @@ onMounted(() => {
             </template>
 
             <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 4rem; width: 4rem"></Column>
 
             <Column field="name" header="Name" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
@@ -151,20 +151,28 @@ onMounted(() => {
                 -->
             </Column>
 
-            <Column field="isMale" header="Geschlecht" :sortable="true" style="min-width: 8rem; width: 10rem">
+            <!--auskommentiert weil es so nicht im GEDCOM-Editor vorzufinden ist-->
+            <!--<Column field="isMale" header="Geschlecht" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
                     <Tag :value="getSexText(data)" :severity="getSexSeverity(data)" rounded></Tag>
                 </template>
-            </Column>
+            </Column>-->
 
-            <Column field="birthDate" header="Geburtsdatum" :sortable="true" style="min-width: 10rem; width: 12rem">
+            <Column field="birthDate" header="Geburtsdatum" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     {{ formatDate(data.birthDate) }}
                 </template>
                 <!-- Optional: Datumsfilter -->
             </Column>
 
-            <Column field="deathDate" header="Sterbedatum" :sortable="true" style="min-width: 10rem; width: 12rem">
+            <Column field="birthPlace" header="Geburtsort" :sortable="true" style="min-width: 10rem; width: 12rem">
+                <template #body="{ data }">
+                    {{ gedcomStore.getLocationById(data.birthLocation)?.name || '-' }}
+                </template>
+                <!-- Optional: Datumsfilter -->
+            </Column>
+
+            <Column field="deathDate" header="Todesdatum" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     <!-- Annahme: deathDate ist direkt verfügbar ODER in einem death-Objekt -->
                     {{ formatDate(data.deathDate || data.death?.dateString) }}
@@ -172,8 +180,23 @@ onMounted(() => {
                 <!-- Optional: Datumsfilter -->
             </Column>
 
+            <Column field="deathPlace" header="Todesort" :sortable="true" style="min-width: 10rem; width: 12rem">
+                <template #body="{ data }">
+                    {{ gedcomStore.getLocationById(data.deathLocation)?.name || '-' }}
+                </template>
+                <!-- Optional: Datumsfilter -->
+            </Column>
+
+            <Column field="lastChanged" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
+                <template #body="{ data }">
+                    <!-- Annahme: deathDate ist direkt verfügbar ODER in einem death-Objekt -->
+                    {{ formatDate(data.lastChange) }}
+                </template>
+                <!-- Optional: Datumsfilter -->
+            </Column>
+
             <!-- Optional: Spalte für Aktionen -->
-            <Column header="Aktionen" style="width: 8rem" bodyClass="text-center">
+            <Column header="Aktionen" style="width: 4rem" bodyClass="text-center">
                 <template #body="{ data }">
                     <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewIndividualDetails(data)" v-tooltip.top="'Details anzeigen'" />
                 </template>
