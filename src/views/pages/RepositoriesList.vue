@@ -6,10 +6,25 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const repositoriesList = computed(() => gedcomStore.allRepositoriesArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Archive'
+    });
+
+    return items;
+});
 
 function viewRepositoryDetails(repository) {
     console.log("Details anzeigen für Archiv:", repository.id, repository);
@@ -36,6 +51,7 @@ function getSourcesCount(repository) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel" />
         <h2 class="text-xl font-semibold mb-4">Archive und Aufbewahrungsorte</h2>
 
         <DataTable

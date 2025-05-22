@@ -1,6 +1,6 @@
 <script setup>
-import { ref, computed, onMounted } from 'vue';
-import { useGedcomStore } from '@/utils/gedcom-store.js';
+import { computed, onMounted } from 'vue';
+import { useGedcomStore } from '@/utils/gedcom-store.js'; // Passe den Pfad an!
 
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
@@ -9,10 +9,11 @@ import Button from 'primevue/button';
 import router from '@/router/index.js';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
+// Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
+const individualsList = computed(() => gedcomStore.allIndividualsArray).value;
 
-const individualsList = computed(() => gedcomStore.allIndividualsArray);
 const breadcrumbModel = computed(() => {
     const items = [];
 
@@ -54,13 +55,14 @@ function formatName(individual) {
 function formatDate(dateValue) {
     if (!dateValue) return '–'; // Oder leerer String ''
     if (typeof dateValue === 'string') {
-        // Einfache Annahme: Versuche, es als Datum zu parsen und lokalisiert darzustellen
         try {
             const date = new Date(dateValue);
             if (!isNaN(date)) {
                 return date.toLocaleDateString(); // Lokales Format
             }
-        } catch (e) { /* Ignoriere Parserfehler */ }
+        } catch (e) {
+            /* Ignoriere Parserfehler */
+        }
         return dateValue; // Fallback: Gib den String so zurück, wie er ist
     }
     if (typeof dateValue === 'object' && dateValue !== null && dateValue.dateString) {
@@ -95,20 +97,19 @@ function getSexText(individual) {
 }
 
 function viewIndividualDetails(individual) {
-    console.log("Details anzeigen für:", individual.id, individual);
+    console.log('Details anzeigen für:', individual.id, individual);
     router.push({ name: 'IndividualDetail', params: { id: individual.id } });
 }
 
-onMounted(() => {console.log(gedcomStore)});
-
+onMounted(() => {
+    console.log(gedcomStore.getFactsForIndividual('I1'));
+});
 </script>
 
 <template>
-    <div class="card p-4 md:p-6">
-        <AppBreadCrumb :model="breadcrumbModel" class="mb-6"/>
-
+    <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel"/>
         <h2 class="text-xl font-semibold mb-4">Individuenliste</h2>
-
         <DataTable
             :value="individualsList"
             :paginator="true"
@@ -128,12 +129,6 @@ onMounted(() => {console.log(gedcomStore)});
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Personen</span>
-                    <!-- Optional: Suchfeld oder andere Header-Elemente -->
-                    <Button
-                        icon="pi pi-refresh"
-                        class="p-button-text p-button-sm"
-                        v-tooltip.left="'Liste neu laden'"
-                    />
                 </div>
             </template>
 
@@ -142,9 +137,9 @@ onMounted(() => {console.log(gedcomStore)});
             </template>
 
             <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
-            <Column field="name" header="Name" :sortable="true" style="min-width: 15rem;">
+            <Column field="name" header="Name" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ formatName(data) }}
                 </template>
@@ -156,20 +151,20 @@ onMounted(() => {console.log(gedcomStore)});
                 -->
             </Column>
 
-            <Column field="isMale" header="Geschlecht" :sortable="true" style="min-width: 8rem; width: 10rem;">
+            <Column field="isMale" header="Geschlecht" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
                     <Tag :value="getSexText(data)" :severity="getSexSeverity(data)" rounded></Tag>
                 </template>
             </Column>
 
-            <Column field="birthDate" header="Geburtsdatum" :sortable="true" style="min-width: 10rem; width: 12rem;">
+            <Column field="birthDate" header="Geburtsdatum" :sortable="true" style="min-width: 10rem; width: 12rem">
                 <template #body="{ data }">
                     {{ formatDate(data.birthDate) }}
                 </template>
                 <!-- Optional: Datumsfilter -->
             </Column>
 
-            <Column field="deathDate" header="Sterbedatum" :sortable="true" style="min-width: 10rem; width: 12rem;">
+            <Column field="deathDate" header="Sterbedatum" :sortable="true" style="min-width: 10rem; width: 12rem">
                 <template #body="{ data }">
                     <!-- Annahme: deathDate ist direkt verfügbar ODER in einem death-Objekt -->
                     {{ formatDate(data.deathDate || data.death?.dateString) }}
@@ -178,30 +173,21 @@ onMounted(() => {console.log(gedcomStore)});
             </Column>
 
             <!-- Optional: Spalte für Aktionen -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
+            <Column header="Aktionen" style="width: 8rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewIndividualDetails(data)"
-                        v-tooltip.top="'Details anzeigen'"
-                    />
-                    <!-- Weitere Buttons hier -->
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewIndividualDetails(data)" v-tooltip.top="'Details anzeigen'" />
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
 <style scoped>
-/* Kleinere Anpassungen, falls nötig */
 :deep(.p-tag) {
     font-size: 0.8rem;
     padding: 0.2rem 0.4rem;
 }
 
-/* Stelle sicher, dass der Ladespinner zentriert ist, wenn die Tabelle lädt */
 :deep(.p-datatable-loading-overlay) {
     display: flex;
     align-items: center;

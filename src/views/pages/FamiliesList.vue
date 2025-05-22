@@ -9,11 +9,26 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 // Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
 const familiesList = computed(() => gedcomStore.allFamiliesArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Familien'
+    });
+
+    return items;
+});
 
 /**
  * Formatiert den Namen eines Individuums.
@@ -100,8 +115,8 @@ function viewFamilyDetails(family) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel"/>
         <h2 class="text-xl font-semibold mb-4">Familienliste</h2>
-
         <DataTable
             :value="familiesList"
             :paginator="true"

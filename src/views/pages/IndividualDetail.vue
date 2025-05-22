@@ -14,29 +14,41 @@ const isLoading = ref(true);
 const personIdFromRoute = computed(() => route.params.id);
 
 function fetchAndSetPerson(id) {
+    console.log(`[IndividualDetail] fetchAndSetPerson CALLED with ID: ${id}`);
     if (!id) {
+        console.log("[IndividualDetail] No ID provided, setting currentPerson to null.");
         currentPerson.value = null;
         isLoading.value = false;
         return;
     }
     isLoading.value = true;
+    console.log("[IndividualDetail] isLoading SET to true.");
+
     const personData = gedcomStore.getIndividualById(id);
+    console.log(`[IndividualDetail] Data from store for ID ${id}:`, JSON.parse(JSON.stringify(personData || {})));
     if (personData) {
         currentPerson.value = personData;
+        console.log("[IndividualDetail] currentPerson SET with new data.");
     } else {
         currentPerson.value = null;
         console.warn(`Person mit ID ${id} nicht gefunden.`);
+        console.warn(`[IndividualDetail] Person mit ID ${id} nicht gefunden.`);
     }
     isLoading.value = false;
+    console.log("[IndividualDetail] isLoading SET to false. currentPerson is now:", JSON.parse(JSON.stringify(currentPerson.value || {})));
 }
 
 onMounted(async () => {
+    console.log("[IndividualDetail] Component MOUNTED. Current route ID:", personIdFromRoute.value);
     fetchAndSetPerson(personIdFromRoute.value);
 });
 
-watch(personIdFromRoute, (newId) => {
-    if (newId) {
+watch(personIdFromRoute, (newId, oldId) => {
+    console.log(`[IndividualDetail] WATCHER: personIdFromRoute changed from ${oldId} to ${newId}`);
+    if (newId && newId !== oldId) { // Nur wenn sich die ID wirklich geändert hat
         fetchAndSetPerson(newId);
+    } else if (newId && !oldId) {
+        console.log(`[IndividualDetail] WATCHER: newId ${newId} present, oldId was falsy. Consider if onMounted handled this.`);
     }
 });
 </script>

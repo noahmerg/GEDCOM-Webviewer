@@ -6,10 +6,25 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const notesList = computed(() => gedcomStore.allNotesArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Notizen'
+    });
+
+    return items;
+});
 
 function viewNotesDetails(note) {
     console.log("Details anzeigen für Notizen:", note.id, note);
@@ -19,6 +34,7 @@ function viewNotesDetails(note) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel" />
         <h2 class="text-xl font-semibold mb-4">Notizen</h2>
 
         <DataTable

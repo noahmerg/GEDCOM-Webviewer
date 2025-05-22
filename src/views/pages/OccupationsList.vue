@@ -6,10 +6,25 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const occupationsList = computed(() => gedcomStore.allOccupationsArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Berufe'
+    });
+
+    return items;
+});
 
 function viewOccupationDetails(occupation) {
     console.log("Details anzeigen für Beruf:", occupation.id, occupation);
@@ -23,6 +38,7 @@ function getPersonCount(occupation) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel" />
         <h2 class="text-xl font-semibold mb-4">Berufe</h2>
 
         <DataTable

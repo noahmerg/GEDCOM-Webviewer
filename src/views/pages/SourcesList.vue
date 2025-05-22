@@ -6,10 +6,25 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const sourcesList = computed(() => gedcomStore.allSourcesArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Quellen'
+    });
+
+    return items;
+});
 
 function viewSourceDetails(source) {
     console.log("Details anzeigen für Quelle:", source.id, source);
@@ -41,6 +56,7 @@ function getRepositoryName(source) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel" />
         <h2 class="text-xl font-semibold mb-4">Quellen</h2>
 
         <DataTable

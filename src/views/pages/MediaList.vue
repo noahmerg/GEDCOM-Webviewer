@@ -7,10 +7,25 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import Image from 'primevue/image';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const mediaList = computed(() => gedcomStore.allMediaArray).value;
+
+const breadcrumbModel = computed(() => {
+    const items = [];
+
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Medien'
+    });
+
+    return items;
+});
 
 function viewMediaDetails(media) {
     console.log("Details anzeigen für Medium:", media.id, media);
@@ -50,6 +65,7 @@ function isImageFile(media) {
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel" />
         <h2 class="text-xl font-semibold mb-4">Medien</h2>
 
         <DataTable

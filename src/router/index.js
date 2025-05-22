@@ -27,7 +27,7 @@ const router = createRouter({
                 },
                 {
                     path: '/individuals',
-                    name: 'Individuals',
+                    name: 'IndividualsList',
                     component: () => import('@/views/pages/IndividualsList.vue')
                 },
                 {

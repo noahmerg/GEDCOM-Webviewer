@@ -1,24 +1,39 @@
 // LocationList.vue
 
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
 const locationsList = computed(() => gedcomStore.allLocationsArray).value;
 
-function viewLocationDetails(location) {
-    console.log("Details anzeigen für Ort:", location.id, location);
-}
+const breadcrumbModel = computed(() => {
+    const items = [];
 
+    items.push({
+        route: { name: 'Home' },
+        icon: 'pi pi-home'
+    });
+    items.push({
+        label: 'Orte'
+    });
+
+    return items;
+});
+
+function viewLocationDetails(location) {
+    console.log('Details anzeigen für Ort:', location.id, location);
+}
 </script>
 
 <template>
     <div class="card">
+        <AppBreadCrumb :model="breadcrumbModel"/>
         <h2 class="text-xl font-semibold mb-4">Ortsliste</h2>
 
         <DataTable
