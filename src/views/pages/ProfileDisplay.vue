@@ -140,10 +140,22 @@ const profileImageUrl = computed(() => {
 
             <!-- Right Column-->
             <div class="flex-1">
-                <div class="bg-surface-card p-4 rounded-lg border border-surface-border h-full">
-                    <p class="text-center font-semibold">Rechte Spalte</p>
-                    <p class="text-sm text-center">(Tabs mit Beziehungen, Timeline, Quellen)</p>
-                </div>
+                <Tabs value="0">
+                    <TabList>
+                        <Tab value="0">Header Is</Tab>
+                        <Tab value="1">Header II</Tab>
+                        <Tab value="2">Header III</Tab>
+                    </TabList>
+                    <TabPanel value="0">
+                        <p>Content for Tab 1</p>
+                    </TabPanel>
+                    <TabPanel value="1">
+                        <p>Content for Tab 2</p>
+                    </TabPanel>
+                    <TabPanel value="2">
+                        <p>Content for Tab 3</p>
+                    </TabPanel>
+                </Tabs>
             </div>
         </div>
     </div>
