@@ -1,7 +1,7 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import ProfileDisplay from '@/views/pages/ProfileDisplay.vue';
+import IndividualDisplay from '@/views/pages/detail/IndividualDisplay.vue';
 
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 
@@ -80,7 +80,7 @@ watch(personIdFromRoute, (newId, oldId) => {
                 </div>
             </div>
         </div>
-        <ProfileDisplay v-else-if="currentPerson" :person="currentPerson" />
+        <IndividualDisplay v-else-if="currentPerson" :person="currentPerson" />
         <div v-else class="text-center p-10">
             <p>Person not found.</p>
         </div>

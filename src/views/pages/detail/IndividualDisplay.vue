@@ -4,6 +4,7 @@ import Breadcrumb from 'primevue/breadcrumb';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import AppBreadCrumb from "@/components/AppBreadCrumb.vue";
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const props = defineProps({
     person: {
@@ -14,27 +15,7 @@ const props = defineProps({
 
 const personData = computed(() => props.person);
 
-const breadcrumbModel = computed(() => {
-    const items = [];
-
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
-    });
-    items.push({
-        route: { name: 'IndividualsList' },
-        label: 'Individuen'
-    });
-
-    const currentPerson = personData.value;
-    if (currentPerson && (currentPerson.givenName || currentPerson.surname)) {
-        const personName = `${currentPerson.givenName || ''} ${currentPerson.surname || ''}`.trim();
-        items.push({ label: personName || 'Details' });
-    } else {
-        items.push({ label: 'Name Details' });
-    }
-    return items;
-});
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 const detailFields = [
     { label: 'Geschlecht', key: 'isMale' },
@@ -91,8 +72,8 @@ const profileImageUrl = computed(() => {
 </script>
 
 <template>
-    <div class="card p-4 md:p-6">
-        <AppBreadCrumb :model="breadcrumbModel" class="mb-6"/>
+    <div class="card">
+        <AppBreadCrumb :model="breadcrumbs" class="mb-6"/>
         <div class="flex flex-col md:flex-row gap-6">
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">

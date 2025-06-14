@@ -16,59 +16,159 @@ const router = createRouter({
         {
             // Hauptroute mit verschachtelten Kindern
             path: '/',
-            // Hauptlayout-Komponente, diese hat selber "router-view" um die Kinder anzuzeigen
-            // /src/layout/AppLayout.vue
             component: AppLayout,
             children: [
                 {
                     path: '/',
                     name: 'Home',
-                    component: () => import('@/views/pages/Home.vue')
+                    component: () => import('@/views/pages/Home.vue'),
+                    meta: {
+                        breadcrumb: { icon: 'pi pi-home' }
+                    }
                 },
                 {
                     path: '/individuals',
                     name: 'IndividualsList',
-                    component: () => import('@/views/pages/IndividualsList.vue')
+                    component: () => import('@/views/pages/lists/IndividualsList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Individuen' },
+                        parentRoute: 'Home'
+                    }
                 },
                 {
                     path: '/individuals/:id',
                     name: 'IndividualDetail',
-                    component: () => import('@/views/pages/IndividualDetail.vue')
+                    component: () => import('@/views/pages/detail/IndividualDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Details' },
+                        parentRoute: 'IndividualsList'
+                    }
                 },
                 {
                     path: '/families',
                     name: 'Families',
-                    component: () => import('@/views/pages/FamiliesList.vue')
+                    component: () => import('@/views/pages/lists/FamiliesList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Familien' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/families/:id',
+                    name: 'FamilyDetail',
+                    component: () => import('@/views/pages/detail/FamilyDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Familie Details' },
+                        parentRoute: 'Families'
+                    }
                 },
                 {
                     path: '/locations',
                     name: 'Locations',
-                    component: () => import('@/views/pages/LocationsList.vue')
+                    component: () => import('@/views/pages/lists/LocationsList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Orte' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/locations/:id',
+                    name: 'LocationDetail',
+                    component: () => import('@/views/pages/detail/LocationDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Ort Details' },
+                        parentRoute: 'Locations'
+                    }
                 },
                 {
                     path: '/occupations',
                     name: 'Occupations',
-                    component: () => import('@/views/pages/OccupationsList.vue')
+                    component: () => import('@/views/pages/lists/OccupationsList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Berufe' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/occupations/:id',
+                    name: 'OccupationDetail',
+                    component: () => import('@/views/pages/detail/OccupationDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Beruf Details' },
+                        parentRoute: 'Occupations'
+                    }
                 },
                 {
                     path: '/media',
                     name: 'Media',
-                    component: () => import('@/views/pages/MediaList.vue')
+                    component: () => import('@/views/pages/lists/MediaList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Medien' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/media/:id',
+                    name: 'MediaDetail',
+                    component: () => import('@/views/pages/detail/MediaDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Medien Details' },
+                        parentRoute: 'Media'
+                    }
                 },
                 {
                     path: '/sources',
                     name: 'Sources',
-                    component: () => import('@/views/pages/SourcesList.vue')
+                    component: () => import('@/views/pages/lists/SourcesList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Quellen' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/sources/:id',
+                    name: 'SourceDetail',
+                    component: () => import('@/views/pages/detail/SourceDetail.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Quellen Details' },
+                        parentRoute: 'Sources'
+                    }
                 },
                 {
                     path: '/repositories',
                     name: 'Repositories',
-                    component: () => import('@/views/pages/RepositoriesList.vue')
+                    component: () => import('@/views/pages/lists/RepositoriesList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Repositorien' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/repositories/:id',
+                    name: 'RepositorDetail',
+                    component: () => import("@/views/pages/detail/RepositoryDetail.vue"),
+                    meta: {
+                        breadcrumb: { label: 'Repositorium Details' },
+                        parentRoute: 'Repositories'
+                    }
                 },
                 {
                     path: '/notes',
                     name: 'Notes',
-                    component: () => import('@/views/pages/NotesList.vue')
+                    component: () => import('@/views/pages/lists/NotesList.vue'),
+                    meta: {
+                        breadcrumb: { label: 'Notizen' },
+                        parentRoute: 'Home'
+                    }
+                },
+                {
+                    path: '/notes/:id',
+                    name: 'NoteDetail',
+                    component: () => import("@/views/pages/detail/NoteDetail.vue"),
+                    meta: {
+                        breadcrumb: { label: 'Notiz Details' },
+                        parentRoute: 'Notes'
+                    }
                 },
                 // FORMLAYOUT
                 // Probably won't be used in the future since the WEBVIEWER is a viewer and

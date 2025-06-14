@@ -8,27 +8,19 @@ import Column from 'primevue/column';
 import Button from 'primevue/button';
 import Image from 'primevue/image';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import router from '@/router/index.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
 
 const mediaList = computed(() => gedcomStore.allMediaArray).value;
 
-const breadcrumbModel = computed(() => {
-    const items = [];
-
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
-    });
-    items.push({
-        label: 'Medien'
-    });
-
-    return items;
-});
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewMediaDetails(media) {
     console.log("Details anzeigen für Medium:", media.id, media);
+    router.push({name: "MediaDetail", params: {id:media.id}})
 }
 
 // Hilfsfunktion zur Formatierung des Medientyps
@@ -65,9 +57,7 @@ function isImageFile(media) {
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbModel" />
-        <h2 class="text-xl font-semibold mb-4">Medien</h2>
-
+        <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="mediaList"
             :paginator="true"
@@ -93,6 +83,20 @@ function isImageFile(media) {
             <template #empty>
                 <div class="text-center p-5">Keine Medien gefunden.</div>
             </template>
+
+
+            <!-- Aktionen Spalte -->
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewMediaDetails(data)"
+                        v-tooltip.top="'Mediendetails anzeigen'"
+                    />
+                </template>
+            </Column>
+
 
             <!-- Vorschau Spalte -->
             <Column header="Vorschau" style="width: 100px;" bodyClass="text-center">
@@ -128,21 +132,17 @@ function isImageFile(media) {
             <Column field="format" header="Format" :sortable="true" style="width: 10rem;"></Column>
 
             <!-- Pfad Spalte -->
+            <!--
             <Column field="relativePath" header="Pfad" :sortable="true" style="min-width: 15rem;">
                 <template #body="{ data }">
                     <div class="truncate max-w-xs">{{ data.relativePath || 'Kein Pfad verfügbar' }}</div>
                 </template>
             </Column>
+            -->
 
-            <!-- Aktionen Spalte -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
+            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewMediaDetails(data)"
-                        v-tooltip.top="'Mediendetails anzeigen'"
-                    />
+                    {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
 
@@ -151,13 +151,6 @@ function isImageFile(media) {
 </template>
 
 <style scoped>
-.card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-}
 
 .truncate {
     white-space: nowrap;

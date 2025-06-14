@@ -7,36 +7,27 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import router from '@/router/index.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
 
 const notesList = computed(() => gedcomStore.allNotesArray).value;
 
-const breadcrumbModel = computed(() => {
-    const items = [];
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
-    });
-    items.push({
-        label: 'Notizen'
-    });
-
-    return items;
-});
 
 function viewNotesDetails(note) {
     console.log("Details anzeigen für Notizen:", note.id, note);
+    router.push({name: "NotizenDetail", params: {id:note.id}})
 }
 
 </script>
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbModel" />
-        <h2 class="text-xl font-semibold mb-4">Notizen</h2>
-
+        <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="notesList"
             :paginator="true"
@@ -63,13 +54,7 @@ function viewNotesDetails(note) {
                 <div class="text-center p-5">Keine Notizen gefunden.</div>
             </template>
 
-            <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
-
-            <Column field="text" header="Text" style="min-width: 15rem;">
-            </Column>
-
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
                 <template #body="{ data }">
                     <Button
                         icon="pi pi-eye"
@@ -80,16 +65,22 @@ function viewNotesDetails(note) {
                 </template>
             </Column>
 
+            <!-- Spalten Definitionen -->
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+
+            <Column field="text" header="Text" style="min-width: 15rem;">
+            </Column>
+
+            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
+                <template #body="{ data }">
+                    {{ getFormattedDate(data.lastChange) }}
+                </template>
+            </Column>
+
         </DataTable>
     </div>
 </template>
 
 <style scoped>
-.card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-}
+
 </style>
