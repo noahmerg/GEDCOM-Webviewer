@@ -7,27 +7,20 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import router from '@/router/index.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
 
 const repositoriesList = computed(() => gedcomStore.allRepositoriesArray).value;
 
-const breadcrumbModel = computed(() => {
-    const items = [];
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
-    });
-    items.push({
-        label: 'Archive'
-    });
-
-    return items;
-});
 
 function viewRepositoryDetails(repository) {
     console.log("Details anzeigen für Archiv:", repository.id, repository);
+    router.push({name: "RepositoriesDetail", params: {id:repository.id}})
 }
 
 // Hilfsfunktion zur Formatierung der Adresse
@@ -51,9 +44,7 @@ function getSourcesCount(repository) {
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbModel" />
-        <h2 class="text-xl font-semibold mb-4">Archive und Aufbewahrungsorte</h2>
-
+        <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="repositoriesList"
             :paginator="true"
@@ -79,6 +70,18 @@ function getSourcesCount(repository) {
             <template #empty>
                 <div class="text-center p-5">Keine Archive gefunden.</div>
             </template>
+
+            <!-- Aktionen Spalte -->
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewRepositoryDetails(data)"
+                        v-tooltip.top="'Archivdetails anzeigen'"
+                    />
+                </template>
+            </Column>
 
             <!-- ID Spalte -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
@@ -115,15 +118,9 @@ function getSourcesCount(repository) {
                 </template>
             </Column>
 
-            <!-- Aktionen Spalte -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
+            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewRepositoryDetails(data)"
-                        v-tooltip.top="'Archivdetails anzeigen'"
-                    />
+                    {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
 
@@ -132,13 +129,6 @@ function getSourcesCount(repository) {
 </template>
 
 <style scoped>
-.card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-}
 
 .address {
     white-space: pre-line;
