@@ -7,27 +7,19 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import router from '@/router/index.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
 
 const occupationsList = computed(() => gedcomStore.allOccupationsArray).value;
 
-const breadcrumbModel = computed(() => {
-    const items = [];
-
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
-    });
-    items.push({
-        label: 'Berufe'
-    });
-
-    return items;
-});
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewOccupationDetails(occupation) {
     console.log("Details anzeigen für Beruf:", occupation.id, occupation);
+    router.push({name: "OccupationDetail", params: {id:occupation.id}})
 }
 
 // Hilfsfunktion zur Berechnung der Personenanzahl mit diesem Beruf
@@ -38,7 +30,7 @@ function getPersonCount(occupation) {
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbModel" />
+        <AppBreadCrumb :model="breadcrumbs" />
         <h2 class="text-xl font-semibold mb-4">Berufe</h2>
 
         <DataTable
@@ -80,6 +72,12 @@ function getPersonCount(occupation) {
                 </template>
             </Column>
 
+            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
+                <template #body="{ data }">
+                    {{ getFormattedDate(data.lastChange) }}
+                </template>
+            </Column>
+
             <!-- Aktionen Spalte -->
             <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
                 <template #body="{ data }">
@@ -97,11 +95,4 @@ function getPersonCount(occupation) {
 </template>
 
 <style scoped>
-.card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-}
 </style>

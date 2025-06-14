@@ -10,25 +10,32 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
+import FamilyDetail from '@/views/pages/detail/FamilyDetail.vue';
+import router from '@/router/index.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 // Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
-const familiesList = computed(() => gedcomStore.allFamiliesArray).value;
+const familiesList = computed(() => {
+    return gedcomStore.allFamiliesArray.value.map(family => {
+        const mariageLocation = gedcomStore.getLocationById(family.marriageLocation);
+        const divorceLocation = gedcomStore.getLocationById(family.divorceLocation);
 
-const breadcrumbModel = computed(() => {
-    const items = [];
-
-    items.push({
-        route: { name: 'Home' },
-        icon: 'pi pi-home'
+        return {
+            ...family,
+            husband: formatName(gedcomStore.getIndividualById(family.husband)),
+            wife: formatName(gedcomStore.getIndividualById(family.wife)),
+            marriageDateSort: createSortableDate(family.marriageDate),
+            marriageLocation: mariageLocation?.name || family.marriagePlace || '-',
+            divorceLocation: divorceLocation?.name || family.divorcePlace || '-',
+            divorceDateSort: createSortableDate(family.divorceDate),
+        };
     });
-    items.push({
-        label: 'Familien'
-    });
-
-    return items;
 });
+
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 /**
  * Formatiert den Namen eines Individuums.
@@ -37,7 +44,6 @@ const breadcrumbModel = computed(() => {
  */
 function formatName(individual) {
     if (!individual) return 'N/A';
-    // Bevorzuge explizite givenName/surname Felder, falls vorhanden (wie in deinem Store/JSON)
     if (individual.givenName || individual.surname) {
         const given = individual.givenName || '';
         const surname = (individual.surname || '').toUpperCase();
@@ -55,67 +61,16 @@ function formatName(individual) {
     return 'Unbekannter Name';
 }
 
-
-/**
- * Ruft ein Individuum anhand seiner ID ab und formatiert seinen Namen.
- * @param {string} individualId Die ID des Individuums.
- * @returns {string} Der formatierte Name oder 'N/A'/'Unbekannt'.
- */
-function formatParticipantName(individualId) {
-    if (!individualId) return '–';
-    const individual = gedcomStore.getIndividualById(individualId);
-    if (!individual) return `Unbekannt (ID: ${individualId})`;
-    return formatName(individual);
-}
-
-/**
- * Formatiert ein Datum (vereinfacht).
- */
-function formatDate(dateValue) {
-    if (!dateValue) return '–';
-    if (typeof dateValue === 'string') {
-        try {
-            // Versuche, Datumsformate wie "DD.MM.YYYY" oder "YYYY-MM-DD" zu parsen
-            let parts;
-            if (dateValue.includes('.')) { // DD.MM.YYYY
-                parts = dateValue.split('.');
-                if (parts.length === 3) {
-                    const date = new Date(parts[2], parts[1] - 1, parts[0]);
-                    if (!isNaN(date)) return date.toLocaleDateString();
-                }
-            } else if (dateValue.includes('-')) { // YYYY-MM-DD
-                const date = new Date(dateValue);
-                if (!isNaN(date)) return date.toLocaleDateString();
-            }
-        } catch (e) { /* Ignoriere Parserfehler */ }
-        return dateValue; // Fallback
-    }
-    if (typeof dateValue === 'object' && dateValue !== null && dateValue.dateString) {
-        return dateValue.dateString;
-    }
-    return 'Ungültiges Datum';
-}
-
-/**
- * Formatiert den Namen eines Ortes anhand seiner ID.
- * @param {string} locationId Die ID des Ortes.
- * @returns {string} Der Name des Ortes oder '–'.
- */
-function formatLocationName(locationId) {
-    if (!locationId) return '–';
-    const location = gedcomStore.getLocationById(locationId);
-    return location ? location.name : 'Unbekannter Ort';
-}
-
 function viewFamilyDetails(family) {
     console.log("Details anzeigen für Familie:", family.id, family);
+    router.push({name: "FamilyDetail", params:{id: family.id}})
 }
 
 </script>
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbModel"/>
+        <AppBreadCrumb :model="breadcrumbs"/>
         <h2 class="text-xl font-semibold mb-4">Familienliste</h2>
         <DataTable
             :value="familiesList"
@@ -152,29 +107,32 @@ function viewFamilyDetails(family) {
             <!-- Spalten Definitionen -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 6rem; width: 8rem;"></Column>
 
-            <Column header="Ehemann" style="min-width: 12rem;">
+            <Column field="husband" header="Ehemann" :sortable="true" style="min-width: 12rem;">
                 <template #body="{ data }">
-                    {{ formatParticipantName(data.husband) }}
+                    {{ data.husband }}
                 </template>
             </Column>
 
-            <Column header="Ehefrau" :sortFunction="sortWifeByName" style="min-width: 12rem;">
+            <Column field="wife" header="Ehefrau" :sortable="true" style="min-width: 12rem;">
                 <template #body="{ data }">
-                    {{ formatParticipantName(data.wife) }}
+                    {{ data.wife }}
                 </template>
             </Column>
 
-            <Column field="marriageDate" header="Hochzeitsdatum" :sortable="true" style="min-width: 10rem; width: 11rem;">
+            <Column field="marriageDateSort" header="Hochzeitsdatum" :sortable="true" style="min-width: 10rem; width: 11rem;">
                 <template #body="{ data }">
-                    {{ formatDate(data.marriageDate) }}
+                    {{ getFormattedDate(data.marriageDate) }}
                 </template>
             </Column>
 
             <Column field="marriageLocation" header="Hochzeitsort" :sortable="true" style="min-width: 12rem;">
                 <template #body="{ data }">
-                    {{ formatLocationName(data.marriageLocation) }}
+                    {{ data.marriageLocation }}
                 </template>
             </Column>
+
+            <!--
+            Falls man das dazu haben will
 
             <Column header="Kinder" style="min-width: 6rem; width: 7rem;" bodyClass="text-center">
                 <template #body="{ data }">
@@ -187,7 +145,7 @@ function viewFamilyDetails(family) {
                     {{ formatDate(data.divorceDate) }}
                 </template>
             </Column>
-
+            -->
 
             <!-- Optional: Spalte für Aktionen -->
             <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
@@ -215,12 +173,5 @@ function viewFamilyDetails(family) {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-.card {
-    background: #ffffff;
-    padding: 2rem;
-    border-radius: 10px;
-    margin-bottom: 1rem;
-    box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
 }
 </style>
