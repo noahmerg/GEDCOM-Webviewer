@@ -34,8 +34,6 @@ function getRepositoryName(source) {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs" />
-        <h2 class="text-xl font-semibold mb-4">Quellen</h2>
-
         <DataTable
             :value="sourcesList"
             :paginator="true"
@@ -61,6 +59,17 @@ function getRepositoryName(source) {
             <template #empty>
                 <div class="text-center p-5">Keine Quellen gefunden.</div>
             </template>
+
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewSourceDetails(data)"
+                        v-tooltip.top="'Quellendetails anzeigen'"
+                    />
+                </template>
+            </Column>
 
             <!-- ID Spalte -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
@@ -106,17 +115,6 @@ function getRepositoryName(source) {
             </Column>
 
             <!-- Aktionen Spalte -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewSourceDetails(data)"
-                        v-tooltip.top="'Quellendetails anzeigen'"
-                    />
-                </template>
-            </Column>
-
         </DataTable>
     </div>
 </template>

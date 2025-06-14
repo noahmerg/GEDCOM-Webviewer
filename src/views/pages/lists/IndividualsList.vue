@@ -59,7 +59,6 @@ onMounted(() => {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs"/>
-        <h2 class="text-xl font-semibold mb-4">Individuenliste</h2>
         <DataTable
             :value="individualsList"
             :paginator="true"
@@ -85,6 +84,18 @@ onMounted(() => {
             <template #empty>
                 <div class="text-center p-5">Keine Individuen gefunden.</div>
             </template>
+
+
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewIndividualDetails(data)"
+                        v-tooltip.top="'Details anzeigen'"
+                    />
+                </template>
+            </Column>
 
             <Column field="id" header="ID" :sortable="true" style="min-width: 4rem; width: 4rem"></Column>
 
@@ -122,17 +133,6 @@ onMounted(() => {
             <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
-                </template>
-            </Column>
-
-            <Column header="Aktionen" style="width: 4rem" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewIndividualDetails(data)"
-                        v-tooltip.top="'Details anzeigen'"
-                    />
                 </template>
             </Column>
         </DataTable>

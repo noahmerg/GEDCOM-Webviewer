@@ -31,8 +31,6 @@ function getPersonCount(occupation) {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs" />
-        <h2 class="text-xl font-semibold mb-4">Berufe</h2>
-
         <DataTable
             :value="occupationsList"
             :paginator="true"
@@ -59,6 +57,18 @@ function getPersonCount(occupation) {
                 <div class="text-center p-5">Keine Berufe gefunden.</div>
             </template>
 
+            <!-- Aktionen Spalte -->
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewOccupationDetails(data)"
+                        v-tooltip.top="'Berufsdetails anzeigen'"
+                    />
+                </template>
+            </Column>
+
             <!-- ID Spalte -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 12rem;"></Column>
 
@@ -75,18 +85,6 @@ function getPersonCount(occupation) {
             <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
-                </template>
-            </Column>
-
-            <!-- Aktionen Spalte -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewOccupationDetails(data)"
-                        v-tooltip.top="'Berufsdetails anzeigen'"
-                    />
                 </template>
             </Column>
 

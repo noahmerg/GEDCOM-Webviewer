@@ -71,7 +71,6 @@ function viewFamilyDetails(family) {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs"/>
-        <h2 class="text-xl font-semibold mb-4">Familienliste</h2>
         <DataTable
             :value="familiesList"
             :paginator="true"
@@ -103,6 +102,17 @@ function viewFamilyDetails(family) {
             <template #empty>
                 <div class="text-center p-5">Keine Familien gefunden. Stelle sicher, dass die GEDCOM-Daten geladen sind.</div>
             </template>
+
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewFamilyDetails(data)"
+                        v-tooltip.top="'Familiendetails anzeigen'"
+                    />
+                </template>
+            </Column>
 
             <!-- Spalten Definitionen -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 6rem; width: 8rem;"></Column>
@@ -148,17 +158,6 @@ function viewFamilyDetails(family) {
             -->
 
             <!-- Optional: Spalte für Aktionen -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewFamilyDetails(data)"
-                        v-tooltip.top="'Familiendetails anzeigen'"
-                    />
-                </template>
-            </Column>
-
         </DataTable>
     </div>
 </template>

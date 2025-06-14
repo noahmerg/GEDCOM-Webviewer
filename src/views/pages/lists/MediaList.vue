@@ -58,8 +58,6 @@ function isImageFile(media) {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs" />
-        <h2 class="text-xl font-semibold mb-4">Medien</h2>
-
         <DataTable
             :value="mediaList"
             :paginator="true"
@@ -85,6 +83,20 @@ function isImageFile(media) {
             <template #empty>
                 <div class="text-center p-5">Keine Medien gefunden.</div>
             </template>
+
+
+            <!-- Aktionen Spalte -->
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewMediaDetails(data)"
+                        v-tooltip.top="'Mediendetails anzeigen'"
+                    />
+                </template>
+            </Column>
+
 
             <!-- Vorschau Spalte -->
             <Column header="Vorschau" style="width: 100px;" bodyClass="text-center">
@@ -131,18 +143,6 @@ function isImageFile(media) {
             <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
-                </template>
-            </Column>
-
-            <!-- Aktionen Spalte -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewMediaDetails(data)"
-                        v-tooltip.top="'Mediendetails anzeigen'"
-                    />
                 </template>
             </Column>
 

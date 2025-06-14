@@ -26,7 +26,6 @@ function viewLocationDetails(location) {
 <template>
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs"/>
-        <h2 class="text-xl font-semibold mb-4">Ortsliste</h2>
 
         <DataTable
             :value="locationsList"
@@ -53,6 +52,18 @@ function viewLocationDetails(location) {
             <template #empty>
                 <div class="text-center p-5">Keine Orte gefunden.</div>
             </template>
+
+            <!-- Optional: Spalte für Aktionen -->
+            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+                <template #body="{ data }">
+                    <Button
+                        icon="pi pi-eye"
+                        class="p-button-rounded p-button-text p-button-sm"
+                        @click="viewLocationDetails(data)"
+                        v-tooltip.top="'Ortsdetails anzeigen'"
+                    />
+                </template>
+            </Column>
 
             <!-- Spalten Definitionen -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
@@ -81,17 +92,6 @@ function viewLocationDetails(location) {
                 </template>
             </Column>
 
-            <!-- Optional: Spalte für Aktionen -->
-            <Column header="Aktionen" style="width: 8rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewLocationDetails(data)"
-                        v-tooltip.top="'Ortsdetails anzeigen'"
-                    />
-                </template>
-            </Column>
 
         </DataTable>
     </div>
