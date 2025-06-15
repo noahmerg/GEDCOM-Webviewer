@@ -46,12 +46,12 @@ function formatName(individual) {
 }
 
 function viewIndividualDetails(individual) {
-    console.log('Details anzeigen für:', individual.id, individual);
+    console.log('[IndividualList] Details anzeigen für:', individual.id, individual);
     router.push({ name: 'IndividualDetail', params: { id: individual.id } });
 }
 
 onMounted(() => {
-    console.log('Individuals List:', individualsList.value);
+    console.log('[IndividualList] Individuals List:', individualsList.value);
 });
 
 </script>

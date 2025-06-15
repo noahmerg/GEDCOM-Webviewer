@@ -4,10 +4,7 @@ import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
-import { useGedcomStore } from '@/utils/gedcom-store.js';
 import router from '@/router/index.js';
-
-const gedcomStore = useGedcomStore();
 
 const props = defineProps({
     person: {
@@ -23,7 +20,7 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 const detailFields = [
     {
         label: 'Geschlecht',
-        key: 'isMale'
+        key: 'genderSymbol'
     },
     {
         label: 'Geburtstag',
@@ -32,7 +29,7 @@ const detailFields = [
     {
         label: 'Geburtsort',
         key: 'displayBirthLocation',
-        linkKey: 'birthLocationIdForLink'
+        linkKey: 'birthLocation'
     },
     {
         label: 'Todestag',
@@ -41,25 +38,13 @@ const detailFields = [
     {
         label: 'Todesort',
         key: 'displayDeathLocation',
-        linkKey: 'deathLocationIdForLink'
+        linkKey: 'deathLocation'
     },
     {
-        label: 'Beruf, Bildung, Konfession...',
-        key: ''
+        label: 'Todesursache',
+        key: 'deathCause'
     }
 ];
-
-const genderSymbol = computed(() => {
-    if (personData.value.isMale === true) return '\u2642';
-    if (personData.value.isMale === false) return '\u2640';
-    return '-';
-});
-
-const genderTooltip = computed(() => {
-    if (personData.value.isMale === true) return 'männlich';
-    if (personData.value.isMale === false) return 'weiblich';
-    return 'nicht spezifiziert';
-});
 
 const formatFieldValue = (value) => {
     if (value === null || value === undefined || value === '') {
@@ -68,31 +53,10 @@ const formatFieldValue = (value) => {
     return value;
 };
 
-const primaryProfileImageUrl = computed(() => {
-    if (personData.value && personData.value.primaryImage) {
-        const primaryImageId = personData.value.primaryImage;
-        const mediaObject = gedcomStore.getMediaById(primaryImageId);
-
-        if (mediaObject && mediaObject.relativePath) {
-            return generateImagePath(mediaObject.relativePath);
-        }
-    }
-    return null;
-});
-
 function navigateToLocation(locationId) {
     if (locationId) {
-        // Annahme: Du hast eine Route namens 'LocationDetail' für Orte
         router.push({ name: 'LocationDetail', params: { id: locationId } });
-        // Passe 'LocationDetail' an den tatsächlichen Namen deiner Ortsdetailroute an
     }
-}
-
-function generateImagePath(relativePath) {
-    console.log(gedcomStore.getLocationById(personData.value.birthLocation).name);
-    if (!relativePath) return null;
-    const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
-    return `/data/${path}`;
 }
 </script>
 
@@ -103,14 +67,14 @@ function generateImagePath(relativePath) {
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
                 <div class="flex flex-col gap-4 h-full">
-                    <Image v-if="primaryProfileImageUrl" :src="primaryProfileImageUrl" alt="Primäres Bild des Invidiums" imageClass="preview-image max-w-full mx-auto rounded-lg" preview />
+                    <Image v-if="personData.displayPrimaryImageUrl" :src="personData.displayPrimaryImageUrl" alt="Primäres Bild des Invidiums" imageClass="preview-image max-w-full mx-auto rounded-lg" preview />
                     <!-- Name and Alternative Names -->
                     <div class="flex flex-col text-center md:text-left mt-4">
                         <div class="font-semibold uppercase text-2xl leading-8">
-                            {{ personData.surname || 'Nachname' }}
+                            {{ personData.surname }}
                         </div>
                         <div class="font-normal text-2xl leading-8">
-                            {{ personData.givenName || 'Vorname' }}
+                            {{ personData.givenName }}
                         </div>
                         <div v-if="personData.alternativeNames" class="font-normal text-gray-700 dark:text-gray-400 leading-8">
                             {{ personData.alternativeNames }}
@@ -123,18 +87,16 @@ function generateImagePath(relativePath) {
                             <div class="flex justify-between items-center py-3">
                                 <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
                                 <!-- Gender Symbol -->
-                                <template v-if="field.key === 'isMale'">
-                                    <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100" v-tooltip="genderTooltip">
-                                        {{ genderSymbol }}
+                                <template v-if="field.key === 'genderSymbol'">
+                                    <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100" v-tooltip="personData.genderText">
+                                        {{ personData.genderSymbol }}
                                     </p>
                                 </template>
-                                <!-- Location mit Link (Option C) -->
                                 <template v-else-if="field.linkKey && personData[field.linkKey]">
                                     <a @click="navigateToLocation(personData[field.linkKey])" class="m-0 text-base font-medium text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">
                                         {{ formatFieldValue(personData[field.key]) }}
                                     </a>
                                 </template>
-                                <!-- Normales Feld (Option A, B für Orte; oder andere Felder) -->
                                 <template v-else>
                                     <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100">
                                         {{ formatFieldValue(personData[field.key]) }}

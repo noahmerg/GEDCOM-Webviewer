@@ -10,87 +10,110 @@ const route = useRoute();
 const gedcomStore = useGedcomStore();
 
 const isLoading = ref(true);
+const personIdFromRoute = computed(() => {
+    console.log('[IndividualDetail] Computed personIdFromRoute is re-evaluating. New ID:', route.params.id);
+    return route.params.id;
+});
+const currentPersonProcessed = ref(null);
 
-const personIdFromRoute = computed(() => route.params.id);
+const MALE_SYMBOL = '\u2642';
+const FEMALE_SYMBOL = '\u2640';
+const UNKNOWN_SYMBOL = '-';
+const MALE_TEXT = 'männlich';
+const FEMALE_TEXT = 'weiblich';
+const UNKNOWN_TEXT = 'nicht spezifiziert';
 
-const currentPersonProcessed = ref(null); // NEU
+function generateImagePath(relativePath) {
+    if (!relativePath) return null;
+    const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
+    return `/data/${path}`;
+}
+
+function processImageUrl(rawPerson, processedPerson) {
+    if (rawPerson.primaryImage) {
+        const mediaObject = gedcomStore.getMediaById(rawPerson.primaryImage);
+        if (mediaObject && mediaObject.relativePath) {
+            processedPerson.displayPrimaryImageUrl = generateImagePath(mediaObject.relativePath);
+        } else {
+            processedPerson.displayPrimaryImageUrl = null;
+        }
+    } else {
+        processedPerson.displayPrimaryImageUrl = null;
+    }
+}
+
+function processCoreBioData(rawPerson, processedPerson) {
+    // surname is already "processed"
+    // givenName is already "processed"
+    // alternativeNames is already "processed"
+
+    if (rawPerson.isMale === true) {
+        processedPerson.genderSymbol = MALE_SYMBOL;
+        processedPerson.genderText = MALE_TEXT;
+    } else if (rawPerson.isMale === false) {
+        processedPerson.genderSymbol = FEMALE_SYMBOL;
+        processedPerson.genderText = FEMALE_TEXT;
+    } else {
+        processedPerson.genderSymbol = UNKNOWN_SYMBOL;
+        processedPerson.genderText = UNKNOWN_TEXT;
+    }
+
+    processedPerson.displayBirthDate = getFormattedDate(rawPerson.birthDate, { prefix: '*' });
+    processedPerson.displayDeathDate = getFormattedDate(rawPerson.deathDate, { prefix: '†' });
+
+    if (rawPerson.birthLocation) {
+        const loc = gedcomStore.getLocationById(rawPerson.birthLocation);
+        processedPerson.displayBirthLocation = loc?.name || rawPerson.birthPlace || '–';
+    } else if (rawPerson.birthPlace) {
+        processedPerson.displayBirthLocation = rawPerson.birthPlace;
+    } else {
+        processedPerson.displayBirthLocation = '–';
+    }
+
+    if (rawPerson.deathLocation) {
+        const loc = gedcomStore.getLocationById(rawPerson.deathLocation);
+        processedPerson.displayDeathLocation = loc?.name || rawPerson.deathPlace || '–';
+    } else if (rawPerson.deathPlace) {
+        processedPerson.displayDeathLocation = rawPerson.deathPlace;
+    } else {
+        processedPerson.displayDeathLocation = '–';
+    }
+
+    const deathFact = (rawPerson.facts || []).find((f) => f.tag === 'DEAT');
+    processedPerson.deathCause = deathFact?.cause || '';
+}
 
 function fetchAndSetPerson(id) {
-    console.log(`[IndividualDetail] fetchAndSetPerson CALLED with ID: ${id}`);
     if (!id) {
-        console.log('[IndividualDetail] No ID provided, setting currentPersonProcessed to null.');
-        currentPersonProcessed.value = null; // NEU: aufbereitetes Objekt
+        currentPersonProcessed.value = null;
         isLoading.value = false;
         return;
     }
     isLoading.value = true;
-    console.log('[IndividualDetail] isLoading SET to true.');
 
     const rawPersonData = gedcomStore.getIndividualById(id);
-    console.log(`[IndividualDetail] Raw data from store for ID ${id}:`, JSON.parse(JSON.stringify(rawPersonData || {})));
 
     if (rawPersonData) {
         const processedPerson = { ...rawPersonData }; // Kopiere alle ursprünglichen Eigenschaften
 
-        if (rawPersonData.birthLocation) {
-            // Es gibt eine birthLocation, also mit ID
-            const locationObject = gedcomStore.getLocationById(rawPersonData.birthLocation);
-            if (locationObject && locationObject.name) {
-                processedPerson.displayBirthLocation = locationObject.name;
-                processedPerson.birthLocationIdForLink = rawPersonData.birthLocation; // ID für den Link
-            } else {
-                // Fallback, falls ID nicht auflösbar, dann wie Option B behandeln (oder was in birthPlace steht)
-                processedPerson.displayBirthLocation = rawPersonData.birthPlace || '–';
-                processedPerson.birthLocationIdForLink = null; // Kein Link, da ID nicht aufgelöst
-            }
-        } else if (rawPersonData.birthPlace) {
-            // Es gibt nur birthPlace, also den String
-            processedPerson.displayBirthLocation = rawPersonData.birthPlace;
-            processedPerson.birthLocationIdForLink = null;
-        } else {
-            // Keins von beidem
-            processedPerson.displayBirthLocation = '–';
-            processedPerson.birthLocationIdForLink = null;
-        }
+        processImageUrl(rawPersonData, processedPerson);
+        processCoreBioData(rawPersonData, processedPerson);
 
-        // --- Todesort Logik (analog zu Geburtsort) ---
-        if (rawPersonData.deathLocation) {
-            const locationObject = gedcomStore.getLocationById(rawPersonData.deathLocation);
-            if (locationObject && locationObject.name) {
-                processedPerson.displayDeathLocation = locationObject.name;
-                processedPerson.deathLocationIdForLink = rawPersonData.deathLocation;
-            } else {
-                processedPerson.displayDeathLocation = rawPersonData.deathPlace || '–';
-                processedPerson.deathLocationIdForLink = null;
-            }
-        } else if (rawPersonData.deathPlace) {
-            processedPerson.displayDeathLocation = rawPersonData.deathPlace;
-            processedPerson.deathLocationIdForLink = null;
-        } else {
-            processedPerson.displayDeathLocation = '–';
-            processedPerson.deathLocationIdForLink = null;
-        }
-        processedPerson.displayBirthDate = getFormattedDate(rawPersonData.birthDate, { prefix: '*' });
-        processedPerson.displayDeathDate = getFormattedDate(rawPersonData.deathDate, { prefix: '†' });
-
-        // Weise das aufbereitete Objekt der reaktiven Variable zu
         currentPersonProcessed.value = processedPerson;
-        console.log('[IndividualDetail] currentPersonProcessed SET with new data.');
     } else {
         currentPersonProcessed.value = null;
-        console.warn(`[IndividualDetail] Person mit ID ${id} nicht gefunden.`);
     }
 
     isLoading.value = false;
-    console.log('[IndividualDetail] isLoading SET to false. currentPersonProcessed is now:', JSON.parse(JSON.stringify(currentPersonProcessed.value || {})));
 }
 
 onMounted(async () => {
-    console.log('[IndividualDetail] Component MOUNTED. Current route ID:', personIdFromRoute.value);
+    console.log('[IndividualDetail] ONMOUNTED');
     fetchAndSetPerson(personIdFromRoute.value);
 });
 
 watch(personIdFromRoute, (newId) => {
+    console.log('[IndividualDetail] FOUND NEW ID' + newId);
     if (newId) {
         fetchAndSetPerson(newId);
     }
