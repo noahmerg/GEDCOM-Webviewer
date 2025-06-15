@@ -4,51 +4,95 @@ import { useRoute } from 'vue-router';
 import IndividualDisplay from '@/views/pages/detail/IndividualDisplay.vue';
 
 import { useGedcomStore } from '@/utils/gedcom-store.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
 
 const route = useRoute();
 const gedcomStore = useGedcomStore();
 
-const currentPerson = ref(null);
 const isLoading = ref(true);
 
 const personIdFromRoute = computed(() => route.params.id);
 
+const currentPersonProcessed = ref(null); // NEU
+
 function fetchAndSetPerson(id) {
     console.log(`[IndividualDetail] fetchAndSetPerson CALLED with ID: ${id}`);
     if (!id) {
-        console.log("[IndividualDetail] No ID provided, setting currentPerson to null.");
-        currentPerson.value = null;
+        console.log('[IndividualDetail] No ID provided, setting currentPersonProcessed to null.');
+        currentPersonProcessed.value = null; // NEU: aufbereitetes Objekt
         isLoading.value = false;
         return;
     }
     isLoading.value = true;
-    console.log("[IndividualDetail] isLoading SET to true.");
+    console.log('[IndividualDetail] isLoading SET to true.');
 
-    const personData = gedcomStore.getIndividualById(id);
-    console.log(`[IndividualDetail] Data from store for ID ${id}:`, JSON.parse(JSON.stringify(personData || {})));
-    if (personData) {
-        currentPerson.value = personData;
-        console.log("[IndividualDetail] currentPerson SET with new data.");
+    const rawPersonData = gedcomStore.getIndividualById(id);
+    console.log(`[IndividualDetail] Raw data from store for ID ${id}:`, JSON.parse(JSON.stringify(rawPersonData || {})));
+
+    if (rawPersonData) {
+        const processedPerson = { ...rawPersonData }; // Kopiere alle ursprünglichen Eigenschaften
+
+        if (rawPersonData.birthLocation) {
+            // Es gibt eine birthLocation, also mit ID
+            const locationObject = gedcomStore.getLocationById(rawPersonData.birthLocation);
+            if (locationObject && locationObject.name) {
+                processedPerson.displayBirthLocation = locationObject.name;
+                processedPerson.birthLocationIdForLink = rawPersonData.birthLocation; // ID für den Link
+            } else {
+                // Fallback, falls ID nicht auflösbar, dann wie Option B behandeln (oder was in birthPlace steht)
+                processedPerson.displayBirthLocation = rawPersonData.birthPlace || '–';
+                processedPerson.birthLocationIdForLink = null; // Kein Link, da ID nicht aufgelöst
+            }
+        } else if (rawPersonData.birthPlace) {
+            // Es gibt nur birthPlace, also den String
+            processedPerson.displayBirthLocation = rawPersonData.birthPlace;
+            processedPerson.birthLocationIdForLink = null;
+        } else {
+            // Keins von beidem
+            processedPerson.displayBirthLocation = '–';
+            processedPerson.birthLocationIdForLink = null;
+        }
+
+        // --- Todesort Logik (analog zu Geburtsort) ---
+        if (rawPersonData.deathLocation) {
+            const locationObject = gedcomStore.getLocationById(rawPersonData.deathLocation);
+            if (locationObject && locationObject.name) {
+                processedPerson.displayDeathLocation = locationObject.name;
+                processedPerson.deathLocationIdForLink = rawPersonData.deathLocation;
+            } else {
+                processedPerson.displayDeathLocation = rawPersonData.deathPlace || '–';
+                processedPerson.deathLocationIdForLink = null;
+            }
+        } else if (rawPersonData.deathPlace) {
+            processedPerson.displayDeathLocation = rawPersonData.deathPlace;
+            processedPerson.deathLocationIdForLink = null;
+        } else {
+            processedPerson.displayDeathLocation = '–';
+            processedPerson.deathLocationIdForLink = null;
+        }
+        processedPerson.displayBirthDate = getFormattedDate(rawPersonData.birthDate, { prefix: '*' });
+        processedPerson.displayDeathDate = getFormattedDate(rawPersonData.deathDate, { prefix: '†' });
+
+        // Weise das aufbereitete Objekt der reaktiven Variable zu
+        currentPersonProcessed.value = processedPerson;
+        console.log('[IndividualDetail] currentPersonProcessed SET with new data.');
     } else {
-        currentPerson.value = null;
-        console.warn(`Person mit ID ${id} nicht gefunden.`);
+        currentPersonProcessed.value = null;
         console.warn(`[IndividualDetail] Person mit ID ${id} nicht gefunden.`);
     }
+
     isLoading.value = false;
-    console.log("[IndividualDetail] isLoading SET to false. currentPerson is now:", JSON.parse(JSON.stringify(currentPerson.value || {})));
+    console.log('[IndividualDetail] isLoading SET to false. currentPersonProcessed is now:', JSON.parse(JSON.stringify(currentPersonProcessed.value || {})));
 }
 
 onMounted(async () => {
-    console.log("[IndividualDetail] Component MOUNTED. Current route ID:", personIdFromRoute.value);
+    console.log('[IndividualDetail] Component MOUNTED. Current route ID:', personIdFromRoute.value);
     fetchAndSetPerson(personIdFromRoute.value);
 });
 
-watch(personIdFromRoute, (newId, oldId) => {
-    console.log(`[IndividualDetail] WATCHER: personIdFromRoute changed from ${oldId} to ${newId}`);
-    if (newId && newId !== oldId) { // Nur wenn sich die ID wirklich geändert hat
+watch(personIdFromRoute, (newId) => {
+    if (newId) {
         fetchAndSetPerson(newId);
-    } else if (newId && !oldId) {
-        console.log(`[IndividualDetail] WATCHER: newId ${newId} present, oldId was falsy. Consider if onMounted handled this.`);
     }
 });
 </script>
@@ -80,7 +124,7 @@ watch(personIdFromRoute, (newId, oldId) => {
                 </div>
             </div>
         </div>
-        <IndividualDisplay v-else-if="currentPerson" :person="currentPerson" />
+        <IndividualDisplay v-else-if="currentPersonProcessed" :person="currentPersonProcessed" />
         <div v-else class="text-center p-10">
             <p>Person not found.</p>
         </div>

@@ -1,10 +1,13 @@
 <script setup>
-import { ref, defineProps, computed } from 'vue';
-import Breadcrumb from 'primevue/breadcrumb';
+import { defineProps, computed } from 'vue';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
-import AppBreadCrumb from "@/components/AppBreadCrumb.vue";
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
+import { useGedcomStore } from '@/utils/gedcom-store.js';
+import router from '@/router/index.js';
+
+const gedcomStore = useGedcomStore();
 
 const props = defineProps({
     person: {
@@ -18,20 +21,32 @@ const personData = computed(() => props.person);
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 const detailFields = [
-    { label: 'Geschlecht', key: 'isMale' },
+    {
+        label: 'Geschlecht',
+        key: 'isMale'
+    },
     {
         label: 'Geburtstag',
-        key: 'birthDate',
-        transform: (value) => (value && String(value).trim() !== '' ? '*' + value : '-')
+        key: 'displayBirthDate'
     },
-    { label: 'Geburtsort', key: 'birthLocation' },
+    {
+        label: 'Geburtsort',
+        key: 'displayBirthLocation',
+        linkKey: 'birthLocationIdForLink'
+    },
     {
         label: 'Todestag',
-        key: 'deathDate',
-        transform: (value) => (value && String(value).trim() !== '' ? '†' + value : '-')
+        key: 'displayDeathDate'
     },
-    { label: 'Todesort', key: 'deathLocation' },
-    { label: 'Beruf, Bildung, Konfession...', key: '' }
+    {
+        label: 'Todesort',
+        key: 'displayDeathLocation',
+        linkKey: 'deathLocationIdForLink'
+    },
+    {
+        label: 'Beruf, Bildung, Konfession...',
+        key: ''
+    }
 ];
 
 const genderSymbol = computed(() => {
@@ -46,39 +61,49 @@ const genderTooltip = computed(() => {
     return 'nicht spezifiziert';
 });
 
-const formatFieldValue = (value, transformFn) => {
-    if (transformFn) {
-        return transformFn(value);
-    }
+const formatFieldValue = (value) => {
     if (value === null || value === undefined || value === '') {
-        return '-';
+        return '–';
     }
     return value;
 };
 
-const profileImageUrl = computed(() => {
+const primaryProfileImageUrl = computed(() => {
     if (personData.value && personData.value.primaryImage) {
-        // This is just placeholder logic. You'll need to adapt it to how you
-        // actually resolve image URLs from IDs like "O1".
-        if (personData.value.primaryImage === 'O1') {
-            // Example: return a publicly accessible image URL for testing
-            return 'https://primefaces.org/cdn/primevue/images/galleria/galleria1.jpg';
+        const primaryImageId = personData.value.primaryImage;
+        const mediaObject = gedcomStore.getMediaById(primaryImageId);
+
+        if (mediaObject && mediaObject.relativePath) {
+            return generateImagePath(mediaObject.relativePath);
         }
-        // A more realistic example might be:
-        // return `/api/media/${personData.value.primaryImage}`;
     }
-    return null; // Or a path to a default placeholder image
+    return null;
 });
+
+function navigateToLocation(locationId) {
+    if (locationId) {
+        // Annahme: Du hast eine Route namens 'LocationDetail' für Orte
+        router.push({ name: 'LocationDetail', params: { id: locationId } });
+        // Passe 'LocationDetail' an den tatsächlichen Namen deiner Ortsdetailroute an
+    }
+}
+
+function generateImagePath(relativePath) {
+    console.log(gedcomStore.getLocationById(personData.value.birthLocation).name);
+    if (!relativePath) return null;
+    const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
+    return `/data/${path}`;
+}
 </script>
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbs" class="mb-6"/>
+        <AppBreadCrumb :model="breadcrumbs" class="mb-6" />
         <div class="flex flex-col md:flex-row gap-6">
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
                 <div class="flex flex-col gap-4 h-full">
-                    <Image v-if="profileImageUrl" :src="profileImageUrl" alt="Profil Bild" imageClass="max-w-full mx-auto rounded-lg" preview />
+                    <Image v-if="primaryProfileImageUrl" :src="primaryProfileImageUrl" alt="Primäres Bild des Invidiums" imageClass="preview-image max-w-full mx-auto rounded-lg" preview />
                     <!-- Name and Alternative Names -->
                     <div class="flex flex-col text-center md:text-left mt-4">
                         <div class="font-semibold uppercase text-2xl leading-8">
@@ -94,19 +119,25 @@ const profileImageUrl = computed(() => {
 
                     <!-- Detail Fields List -->
                     <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key">
+                        <div v-for="(field, index) in detailFields" :key="field.key || index">
                             <div class="flex justify-between items-center py-3">
                                 <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <!-- Special handling for Gender -->
+                                <!-- Gender Symbol -->
                                 <template v-if="field.key === 'isMale'">
                                     <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100" v-tooltip="genderTooltip">
                                         {{ genderSymbol }}
                                     </p>
                                 </template>
-                                <!-- Generic field display -->
+                                <!-- Location mit Link (Option C) -->
+                                <template v-else-if="field.linkKey && personData[field.linkKey]">
+                                    <a @click="navigateToLocation(personData[field.linkKey])" class="m-0 text-base font-medium text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">
+                                        {{ formatFieldValue(personData[field.key]) }}
+                                    </a>
+                                </template>
+                                <!-- Normales Feld (Option A, B für Orte; oder andere Felder) -->
                                 <template v-else>
                                     <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100">
-                                        {{ formatFieldValue(personData[field.key], field.transform) }}
+                                        {{ formatFieldValue(personData[field.key]) }}
                                     </p>
                                 </template>
                             </div>
