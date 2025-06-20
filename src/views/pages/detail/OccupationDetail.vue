@@ -1,16 +1,12 @@
 <script setup>
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
-import OccupationDisplay from '@/views/pages/detail/OccupationDIsplay.vue';
+import OccupationDisplay from '@/views/pages/detail/OccupationDisplay.vue';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
-
 </script>
 
 <template>
-    <OccupationDisplay/>
+    <OccupationDisplay />
 </template>
 
-
-<style scoped>
-
-</style>
+<style scoped></style>

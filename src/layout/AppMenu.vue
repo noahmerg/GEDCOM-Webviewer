@@ -17,8 +17,8 @@ const model = ref([
             { label: 'Berufe', icon: 'pi pi-fw pi-briefcase', to: '/occupations' },
             { label: 'Quellen', icon: 'pi pi-fw pi-book', to: '/sources' },
             { label: 'Archive', icon: 'pi pi-fw pi-address-book', to: '/repositories' }, // "Aufbewahrungsorte" ist sperriger, "Archive" ist gängig
-            { label: 'Notizen', icon: 'pi pi-fw pi-pencil', to: '/notes' },
-        ],
+            { label: 'Notizen', icon: 'pi pi-fw pi-pencil', to: '/notes' }
+        ]
     },
     {
         label: 'Template',

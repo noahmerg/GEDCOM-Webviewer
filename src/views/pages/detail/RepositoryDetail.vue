@@ -1,13 +1,9 @@
 <script setup>
-
 import RepositoryDisplay from '@/views/pages/detail/RepositoryDisplay.vue';
 </script>
 
 <template>
-    <RepositoryDisplay/>
+    <RepositoryDisplay />
 </template>
 
-
-<style scoped>
-
-</style>
+<style scoped></style>

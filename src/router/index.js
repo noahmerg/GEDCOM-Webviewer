@@ -2,9 +2,8 @@
 import AppLayout from '@/layout/AppLayout.vue';
 // und die Router-Funktionen aus Vue Router
 import { createRouter, createWebHistory } from 'vue-router';
+import { formatIndividualName } from '@/utils/name-utils.js';
 
-// Der Vue Router ermöglicht verschiedene Komponenten basierend auf der
-// URL anzuzeigen, ohne dass die Seite neu geladen werden muss.
 const router = createRouter({
     // nutzt den HTML5-History-Modus, um die URL sauber zu halten ohne Hash
     history: createWebHistory(),
@@ -40,7 +39,13 @@ const router = createRouter({
                     name: 'IndividualDetail',
                     component: () => import('@/views/pages/detail/IndividualDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Details' },
+                        breadcrumb: {
+                            // Label ist jetzt eine Funktion
+                            label: (params, store) => {
+                                const individual = store.getIndividualById(params.id);
+                                return formatIndividualName(individual);
+                            }
+                        },
                         parentRoute: 'IndividualsList'
                     }
                 },
@@ -58,7 +63,12 @@ const router = createRouter({
                     name: 'FamilyDetail',
                     component: () => import('@/views/pages/detail/FamilyDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Familie Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const family = store.getFamilyById(params.id);
+                                return family.name;
+                            }
+                        },
                         parentRoute: 'Families'
                     }
                 },
@@ -76,7 +86,12 @@ const router = createRouter({
                     name: 'LocationDetail',
                     component: () => import('@/views/pages/detail/LocationDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Ort Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const location = store.getLocationById(params.id);
+                                return location?.name || location?.id || 'Ort Details';
+                            }
+                        },
                         parentRoute: 'Locations'
                     }
                 },
@@ -94,7 +109,12 @@ const router = createRouter({
                     name: 'OccupationDetail',
                     component: () => import('@/views/pages/detail/OccupationDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Beruf Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const occupation = store.getOccupationById(params.id);
+                                return occupation?.name || occupation?.id || 'Beruf Details';
+                            }
+                        },
                         parentRoute: 'Occupations'
                     }
                 },
@@ -112,7 +132,12 @@ const router = createRouter({
                     name: 'MediaDetail',
                     component: () => import('@/views/pages/detail/MediaDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Medien Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const media = store.getMediaById(params.id);
+                                return media?.title || media?.fileName || media?.id || 'Medien Details';
+                            }
+                        },
                         parentRoute: 'Media'
                     }
                 },
@@ -130,7 +155,12 @@ const router = createRouter({
                     name: 'SourceDetail',
                     component: () => import('@/views/pages/detail/SourceDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Quellen Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const source = store.getSourceById(params.id);
+                                return source?.title || source?.id || 'Quellen Details';
+                            }
+                        },
                         parentRoute: 'Sources'
                     }
                 },
@@ -145,10 +175,15 @@ const router = createRouter({
                 },
                 {
                     path: '/repositories/:id',
-                    name: 'RepositorDetail',
-                    component: () => import("@/views/pages/detail/RepositoryDetail.vue"),
+                    name: 'RepositoryDetail',
+                    component: () => import('@/views/pages/detail/RepositoryDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Repositorium Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const repo = store.getRepositoryById(params.id);
+                                return repo?.name || repo?.id || 'Repositorium Details';
+                            }
+                        },
                         parentRoute: 'Repositories'
                     }
                 },
@@ -164,9 +199,14 @@ const router = createRouter({
                 {
                     path: '/notes/:id',
                     name: 'NoteDetail',
-                    component: () => import("@/views/pages/detail/NoteDetail.vue"),
+                    component: () => import('@/views/pages/detail/NoteDetail.vue'),
                     meta: {
-                        breadcrumb: { label: 'Notiz Details' },
+                        breadcrumb: {
+                            label: (params, store) => {
+                                const note = store.getNoteById(params.id);
+                                return 'Notiz ' + note?.id || 'Notiz Details';
+                            }
+                        },
                         parentRoute: 'Notes'
                     }
                 },

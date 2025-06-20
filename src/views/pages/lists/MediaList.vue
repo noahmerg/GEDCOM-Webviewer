@@ -19,18 +19,18 @@ const mediaList = computed(() => gedcomStore.allMediaArray).value;
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewMediaDetails(media) {
-    console.log("Details anzeigen für Medium:", media.id, media);
-    router.push({name: "MediaDetail", params: {id:media.id}})
+    console.log('Details anzeigen für Medium:', media.id, media);
+    router.push({ name: 'MediaDetail', params: { id: media.id } });
 }
 
 // Hilfsfunktion zur Formatierung des Medientyps
 function getMediaTypeLabel(mediaType) {
     const types = {
-        'PHOTO': 'Foto',
-        'DOCUMENT': 'Dokument',
-        'AUDIO': 'Audio',
-        'VIDEO': 'Video',
-        'other': 'Sonstige'
+        PHOTO: 'Foto',
+        DOCUMENT: 'Dokument',
+        AUDIO: 'Audio',
+        VIDEO: 'Video',
+        other: 'Sonstige'
     };
     return types[mediaType] || mediaType || 'Unbekannt';
 }
@@ -84,30 +84,18 @@ function isImageFile(media) {
                 <div class="text-center p-5">Keine Medien gefunden.</div>
             </template>
 
-
             <!-- Aktionen Spalte -->
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewMediaDetails(data)"
-                        v-tooltip.top="'Mediendetails anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewMediaDetails(data)" v-tooltip.top="'Mediendetails anzeigen'" />
                 </template>
             </Column>
 
-
             <!-- Vorschau Spalte -->
-            <Column header="Vorschau" style="width: 100px;" bodyClass="text-center">
+            <Column header="Vorschau" style="width: 100px" bodyClass="text-center">
                 <template #body="{ data }">
                     <div v-if="isImageFile(data)" class="media-preview">
-                        <Image
-                            :src="getImagePath(data.relativePath)"
-                            :alt="data.title || 'Bild'"
-                            imageClass="preview-image"
-                            preview
-                        />
+                        <Image :src="getImagePath(data.relativePath)" :alt="data.title || 'Bild'" imageClass="preview-image" preview />
                     </div>
                     <div v-else class="media-icon">
                         <i class="pi pi-file" style="font-size: 2rem"></i>
@@ -116,20 +104,20 @@ function isImageFile(media) {
             </Column>
 
             <!-- ID Spalte -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
             <!-- Titel Spalte -->
-            <Column field="title" header="Titel" :sortable="true" style="min-width: 15rem;"></Column>
+            <Column field="title" header="Titel" :sortable="true" style="min-width: 15rem"></Column>
 
             <!-- Typ Spalte -->
-            <Column field="type" header="Typ" :sortable="true" style="width: 10rem;">
+            <Column field="type" header="Typ" :sortable="true" style="width: 10rem">
                 <template #body="{ data }">
                     {{ getMediaTypeLabel(data.type) }}
                 </template>
             </Column>
 
             <!-- Format Spalte -->
-            <Column field="format" header="Format" :sortable="true" style="width: 10rem;"></Column>
+            <Column field="format" header="Format" :sortable="true" style="width: 10rem"></Column>
 
             <!-- Pfad Spalte -->
             <!--
@@ -145,13 +133,11 @@ function isImageFile(media) {
                     {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
 <style scoped>
-
 .truncate {
     white-space: nowrap;
     overflow: hidden;

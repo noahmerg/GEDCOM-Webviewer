@@ -3,7 +3,7 @@ import { ref, defineProps, computed } from 'vue';
 import Breadcrumb from 'primevue/breadcrumb';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
-import AppBreadCrumb from "@/components/AppBreadCrumb.vue";
+import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const props = defineProps({
@@ -73,7 +73,7 @@ const profileImageUrl = computed(() => {
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbs" class="mb-6"/>
+        <AppBreadCrumb :model="breadcrumbs" class="mb-6" />
         <div class="flex flex-col md:flex-row gap-6">
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">

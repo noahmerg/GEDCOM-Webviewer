@@ -18,8 +18,8 @@ const sourcesList = computed(() => gedcomStore.allSourcesArray).value;
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewSourceDetails(source) {
-    console.log("Details anzeigen für Quelle:", source.id, source);
-    router.push({name: "SourceDetail", params: {id:source.id}})
+    console.log('Details anzeigen für Quelle:', source.id, source);
+    router.push({ name: 'SourceDetail', params: { id: source.id } });
 }
 
 // Hilfsfunktion für Repository-Link
@@ -60,22 +60,17 @@ function getRepositoryName(source) {
                 <div class="text-center p-5">Keine Quellen gefunden.</div>
             </template>
 
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewSourceDetails(data)"
-                        v-tooltip.top="'Quellendetails anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewSourceDetails(data)" v-tooltip.top="'Quellendetails anzeigen'" />
                 </template>
             </Column>
 
             <!-- ID Spalte -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
             <!-- Titel Spalte -->
-            <Column field="title" header="Titel" :sortable="true" style="min-width: 20rem;">
+            <Column field="title" header="Titel" :sortable="true" style="min-width: 20rem">
                 <template #body="{ data }">
                     <div class="source-title">
                         {{ data.title || 'Kein Titel' }}
@@ -87,28 +82,28 @@ function getRepositoryName(source) {
             </Column>
 
             <!-- Autor Spalte -->
-            <Column field="author" header="Autor" :sortable="true" style="min-width: 15rem;">
+            <Column field="author" header="Autor" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.author || '-' }}
                 </template>
             </Column>
 
             <!-- Publikation Spalte -->
-            <Column field="publication" header="Publikation" :sortable="true" style="min-width: 15rem;">
+            <Column field="publication" header="Publikation" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.publication || '-' }}
                 </template>
             </Column>
 
             <!-- Letzte Änderung Spalte -->
-            <Column field="lastChange" header="Letzte Änderung" :sortable="true" style="min-width: 12rem;">
+            <Column field="lastChange" header="Letzte Änderung" :sortable="true" style="min-width: 12rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
 
             <!-- Repository Spalte -->
-            <Column field="repository" header="Repository" :sortable="true" style="min-width: 12rem;">
+            <Column field="repository" header="Repository" :sortable="true" style="min-width: 12rem">
                 <template #body="{ data }">
                     {{ getRepositoryName(data) }}
                 </template>
@@ -120,7 +115,6 @@ function getRepositoryName(source) {
 </template>
 
 <style scoped>
-
 .source-title {
     font-weight: 500;
 }
