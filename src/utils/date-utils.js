@@ -35,7 +35,7 @@ export function getFormattedDate(dateValue) {
 
     // Leeres dateValue oder ohne formattedDate/timeStamp
     if (!dateValue || (!dateValue.formattedDate && !dateValue.timeStamp)) {
-        return '–';
+        return '-';
     }
 
     // GEDCOM formattedDate String verwenden
