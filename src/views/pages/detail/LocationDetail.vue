@@ -9,6 +9,48 @@ const isLoading = ref(true);
 const locationIdFromRoute = computed(() => useRoute().params.id);
 const currentLocationProcessed = ref(null);
 
+// Computed property to generate location references dynamically
+const generateLocationReferences = computed(() => {
+    return (locationId) => {
+        if (!locationId) return [];
+
+        const references = [];
+
+        // Search through all individuals
+        const individuals = gedcomStore.allIndividualsArray.value; // You'll need this method in your store
+        individuals.forEach(individual => {
+            if (individual.facts) {
+                individual.facts.forEach(fact => {
+                    if (fact.location === locationId) {
+                        references.push({
+                            ...fact,
+                            parentEntity: individual,
+                            entityType: 'individual'
+                        });
+                    }
+                });
+            }
+        });
+
+        // Search through all families
+        const families = gedcomStore.allFamiliesArray.value; // You'll need this method in your store
+        families.forEach(family => {
+            if (family.facts) {
+                family.facts.forEach(fact => {
+                    if (fact.location === locationId) {
+                        references.push({
+                            ...fact,
+                            parentEntity: family,
+                            entityType: 'family'
+                        });
+                    }
+                });
+            }
+        });
+        return references;
+    };
+});
+
 function fetchAndSetLocation(id) {
     if (!id) {
         currentLocationProcessed.value = null;
@@ -20,7 +62,13 @@ function fetchAndSetLocation(id) {
     const rawLocationData = gedcomStore.getLocationById(id);
 
     if (rawLocationData) {
-        currentLocationProcessed.value = { ...rawLocationData };
+        const processedLocation = {
+            ...rawLocationData,
+            // Generate references dynamically
+            locationReferences: generateLocationReferences.value(id)
+        };
+
+        currentLocationProcessed.value = processedLocation;
     } else {
         currentLocationProcessed.value = null;
     }
@@ -28,9 +76,7 @@ function fetchAndSetLocation(id) {
     isLoading.value = false;
 }
 
-
-
-onMounted(()=>{
+onMounted(() => {
     console.log(['LocationDetail'], locationIdFromRoute.value);
     fetchAndSetLocation(locationIdFromRoute.value);
 })
@@ -41,10 +87,7 @@ watch(locationIdFromRoute, (newId) => {
         fetchAndSetLocation(newId);
     }
 });
-
-
 </script>
-
 
 <template>
     <LocationDisplay v-if="currentLocationProcessed" :location="currentLocationProcessed" />
