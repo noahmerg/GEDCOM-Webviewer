@@ -437,7 +437,7 @@ onMounted(async () => {
                                     <!-- Ort -->
                                     <p v-if="fact.displayLocation && fact.displayLocation !== '-'" class="text-sm text-gray-600 mb-1">
                                         <strong>Ort: </strong>
-                                        <a v-if="fact.location" @click="navigateToEntity(fact.id, 'location')" class="text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">{{ fact.displayLocation }}</a>
+                                        <a v-if="fact.location" @click="navigateToEntity(fact.location, 'location')" class="text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">{{ fact.displayLocation }}</a>
                                         <span v-else>{{ fact.displayLocation }}</span>
                                     </p>
 

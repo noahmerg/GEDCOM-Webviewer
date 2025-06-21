@@ -544,7 +544,7 @@ watch(personIdFromRoute, (newId) => {
         </div>
         <IndividualDisplay v-else-if="currentPersonProcessed" :person="currentPersonProcessed" />
         <div v-else class="text-center p-10">
-            <p>Person not found.</p>
+            <p>Person nicht gefunden.</p>
         </div>
     </div>
 </template>
