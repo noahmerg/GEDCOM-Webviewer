@@ -203,6 +203,26 @@ function createGedcomStore() {
             .filter(Boolean);
     };
 
+    store.getSiblingsOfIndividual = (individualId) => {
+        if (!individualId) return [];
+
+        const individual = store.getIndividualById(individualId);
+        if (!individual) return [];
+
+        // Finde die Elternfamilie des Individuums
+        const parentsFamily = store.getParentsFamilyOfIndividual(individualId);
+        if (!parentsFamily || !parentsFamily.children || !Array.isArray(parentsFamily.children)) {
+            // Keine Elternfamilie gefunden oder Familie hat keine Kinderliste
+            return [];
+        }
+
+        // Hole alle Kinder dieser Elternfamilie und filtere das Individuum selbst heraus
+        const siblingIds = parentsFamily.children.filter(childId => childId !== individualId);
+
+        // Wandle die IDs der Geschwister in vollständige Individuenobjekte um
+        return siblingIds.map(id => store.getIndividualById(id)).filter(Boolean); // filter(Boolean) entfernt null/undefined, falls eine ID nicht auflösbar ist
+    };
+
     store.getFamiliesAsSpouse = (individualId) => {
         if (!individualId) return [];
         return store.allFamiliesArray.value.filter((family) => family.husband === individualId || family.wife === individualId);
