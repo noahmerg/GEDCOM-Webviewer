@@ -1,4 +1,5 @@
-das<script setup>
+das
+<script setup>
 import { CountryService } from '@/service/CountryService';
 import { NodeService } from '@/service/NodeService';
 import { onMounted, ref } from 'vue';
@@ -81,7 +82,6 @@ function searchCountry(event) {
     <Fluid class="flex flex-col md:flex-row gap-8">
         <div class="md:w-1/2">
             <div class="card flex flex-col gap-4">
-
                 <!--BEGIN BASIC INPUT TEXT-->
                 <!--showcases 3 Variations: default, disabled and invalid-->
                 <div class="font-semibold text-xl">InputText</div>
@@ -140,7 +140,6 @@ function searchCountry(event) {
                 <InputNumber v-model="inputNumberValue" showButtons mode="decimal"></InputNumber>
                 <!--END BASIC NUMBER INPUT-->
             </div>
-
 
             <div class="card flex flex-col gap-4">
                 <!--BEGIN SLIDER NUMBER INPUT-->

@@ -9,17 +9,12 @@ import ToastService from 'primevue/toastservice';
 
 import '@/assets/styles.scss'; // Stelle sicher, dass dieser Pfad korrekt ist
 import { StyleClass } from 'primevue'; // Korrekter Import für die Direktive
-import { createPinia } from 'pinia';
 
 import { useGedcomStore } from '@/utils/gedcom-store.js'; // Pfad zu deiner Store-Datei
 
 import gedcomJsonDataFromFile from '/public/data/gedcom_data.json'; // Pfad zu deiner JSON-Datei
 
 const app = createApp(App);
-
-const pinia = createPinia();
-
-app.use(pinia);
 
 const gedcomStore = useGedcomStore();
 
@@ -30,7 +25,7 @@ app.use(PrimeVue, {
     theme: {
         preset: Aura,
         options: {
-            darkModeSelector: '.app-dark',
+            darkModeSelector: '.app-dark'
         }
     }
 });

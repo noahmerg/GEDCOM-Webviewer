@@ -17,12 +17,10 @@ const notesList = computed(() => gedcomStore.allNotesArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-
 function viewNotesDetails(note) {
-    console.log("Details anzeigen für Notizen:", note.id, note);
-    router.push({name: "NotizenDetail", params: {id:note.id}})
+    console.log('Details anzeigen für Notizen:', note.id, note);
+    router.push({ name: 'NoteDetail', params: { id: note.id } });
 }
-
 </script>
 
 <template>
@@ -54,33 +52,24 @@ function viewNotesDetails(note) {
                 <div class="text-center p-5">Keine Notizen gefunden.</div>
             </template>
 
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewNotesDetails(data)"
-                        v-tooltip.top="'Ortsdetails anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewNotesDetails(data)" v-tooltip.top="'Ortsdetails anzeigen'" />
                 </template>
             </Column>
 
             <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
-            <Column field="text" header="Text" style="min-width: 15rem;">
-            </Column>
+            <Column field="text" header="Text" style="min-width: 15rem"> </Column>
 
             <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

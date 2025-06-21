@@ -18,8 +18,8 @@ const occupationsList = computed(() => gedcomStore.allOccupationsArray).value;
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewOccupationDetails(occupation) {
-    console.log("Details anzeigen für Beruf:", occupation.id, occupation);
-    router.push({name: "OccupationDetail", params: {id:occupation.id}})
+    console.log('Details anzeigen für Beruf:', occupation.id, occupation);
+    router.push({ name: 'OccupationDetail', params: { id: occupation.id } });
 }
 
 // Hilfsfunktion zur Berechnung der Personenanzahl mit diesem Beruf
@@ -58,25 +58,20 @@ function getPersonCount(occupation) {
             </template>
 
             <!-- Aktionen Spalte -->
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewOccupationDetails(data)"
-                        v-tooltip.top="'Berufsdetails anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewOccupationDetails(data)" v-tooltip.top="'Berufsdetails anzeigen'" />
                 </template>
             </Column>
 
             <!-- ID Spalte -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 12rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 12rem"></Column>
 
             <!-- Berufsbezeichnung Spalte -->
-            <Column field="occupationName" header="Berufsbezeichnung" :sortable="true" style="min-width: 15rem;"></Column>
+            <Column field="occupationName" header="Berufsbezeichnung" :sortable="true" style="min-width: 15rem"></Column>
 
             <!-- Anzahl Personen Spalte -->
-            <Column field="count" header="Anzahl Personen" :sortable="true" style="width: 10rem;">
+            <Column field="count" header="Anzahl Personen" :sortable="true" style="width: 10rem">
                 <template #body="{ data }">
                     {{ getPersonCount(data) }}
                 </template>
@@ -87,10 +82,8 @@ function getPersonCount(occupation) {
                     {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
-<style scoped>
-</style>
+<style scoped></style>

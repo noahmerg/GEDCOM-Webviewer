@@ -12,7 +12,7 @@ import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 const gedcomStore = useGedcomStore();
 
 const individualsList = computed(() => {
-    return gedcomStore.allIndividualsArray.value.map(individual => {
+    return gedcomStore.allIndividualsArray.value.map((individual) => {
         const birthLocation = gedcomStore.getLocationById(individual.birthLocation);
         const deathLocation = gedcomStore.getLocationById(individual.deathLocation);
 
@@ -24,8 +24,8 @@ const individualsList = computed(() => {
             lastChangeSort: createSortableDate(individual.lastChange),
 
             // Aufgelöste Ortsnamen
-            birthLocation: birthLocation?.name || individual.birthPlace ||  '-',
-            deathLocation: deathLocation?.name || individual.deathPlace ||  '-'
+            birthLocation: birthLocation?.name || individual.birthPlace || '-',
+            deathLocation: deathLocation?.name || individual.deathPlace || '-'
         };
     });
 });
@@ -53,12 +53,11 @@ function viewIndividualDetails(individual) {
 onMounted(() => {
     console.log('Individuals List:', individualsList.value);
 });
-
 </script>
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbs"/>
+        <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="individualsList"
             :paginator="true"
@@ -85,15 +84,9 @@ onMounted(() => {
                 <div class="text-center p-5">Keine Individuen gefunden.</div>
             </template>
 
-
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewIndividualDetails(data)"
-                        v-tooltip.top="'Details anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewIndividualDetails(data)" v-tooltip.top="'Details anzeigen'" />
                 </template>
             </Column>
 
@@ -126,7 +119,7 @@ onMounted(() => {
 
             <Column field="deathLocation" header="Todesort" :sortable="true" style="min-width: 10rem; width: 12rem">
                 <template #body="{ data }">
-                    {{ data.deathLocation || data.deathPlace}}
+                    {{ data.deathLocation || data.deathPlace }}
                 </template>
             </Column>
 

@@ -4,23 +4,25 @@ import { shallowRef, readonly, computed } from 'vue';
 // ---- Hilfsfunktionen für Beziehungsauflösungen ----
 function resolveIdArray(idArray, getByIdFunction) {
     if (idArray && Array.isArray(idArray)) {
-        return idArray.map(id => getByIdFunction(id)).filter(Boolean);
+        return idArray.map((id) => getByIdFunction(id)).filter(Boolean);
     }
     return [];
 }
 
 function resolveSourceReferences(sourceRefArray, getSourceByIdFunc) {
     if (sourceRefArray && Array.isArray(sourceRefArray)) {
-        return sourceRefArray.map(ref => {
-            const sourceObject = getSourceByIdFunc(ref.sourceId);
-            if (sourceObject) {
-                return {
-                    ...ref,
-                    sourceObject: sourceObject
-                };
-            }
-            return null;
-        }).filter(Boolean);
+        return sourceRefArray
+            .map((ref) => {
+                const sourceObject = getSourceByIdFunc(ref.sourceId);
+                if (sourceObject) {
+                    return {
+                        ...ref,
+                        sourceObject: sourceObject
+                    };
+                }
+                return null;
+            })
+            .filter(Boolean);
     }
     return [];
 }
@@ -38,9 +40,7 @@ function resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc) {
 
 function resolveLineageList(lineageListArray, getIndividualByIdFunc, getFamilyByIdFunc) {
     if (lineageListArray && Array.isArray(lineageListArray)) {
-        return lineageListArray.map(entry =>
-            resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc)
-        ).filter(Boolean);
+        return lineageListArray.map((entry) => resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc)).filter(Boolean);
     }
     return [];
 }
@@ -93,23 +93,16 @@ function createGedcomStore() {
         locations: new Map(),
         individuals: new Map(),
         families: new Map(),
-        occupations: new Map(),
+        occupations: new Map()
     });
 
     // Store-Objekt für API
     const store = {};
 
     // ---- Grundlegende Getter ----
-    store.isDataLoaded = computed(() =>
-        gedcomData.value.gedcomFileName !== null &&
-        gedcomData.value.individuals.size > 0
-    );
+    store.isDataLoaded = computed(() => gedcomData.value.gedcomFileName !== null && gedcomData.value.individuals.size > 0);
 
-    store.fileNameDisplay = computed(() =>
-        gedcomData.value.gedcomFileName
-            ? `Datei: ${gedcomData.value.gedcomFileName}`
-            : 'Keine Datei geladen'
-    );
+    store.fileNameDisplay = computed(() => (gedcomData.value.gedcomFileName ? `Datei: ${gedcomData.value.gedcomFileName}` : 'Keine Datei geladen'));
 
     store.getMainAuthor = computed(() => gedcomData.value.author);
 
@@ -194,27 +187,25 @@ function createGedcomStore() {
         const children = new Set();
         const families = store.getFamiliesAsSpouse(individualId);
 
-        families.forEach(family => {
+        families.forEach((family) => {
             if (family.children && Array.isArray(family.children)) {
-                family.children.forEach(childId => children.add(childId));
+                family.children.forEach((childId) => children.add(childId));
             }
         });
 
         const individual = store.getIndividualById(individualId);
         if (individual && individual.children && Array.isArray(individual.children)) {
-            individual.children.forEach(childId => children.add(childId));
+            individual.children.forEach((childId) => children.add(childId));
         }
 
         return Array.from(children)
-            .map(id => store.getIndividualById(id))
+            .map((id) => store.getIndividualById(id))
             .filter(Boolean);
     };
 
     store.getFamiliesAsSpouse = (individualId) => {
         if (!individualId) return [];
-        return store.allFamiliesArray.value.filter(family =>
-            (family.husband === individualId || family.wife === individualId)
-        );
+        return store.allFamiliesArray.value.filter((family) => family.husband === individualId || family.wife === individualId);
     };
 
     store.getBirthLocationOfIndividual = (individualId) => {
@@ -252,9 +243,7 @@ function createGedcomStore() {
     store.getOccupationsOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.occupations) {
-            return individual.occupations.map(occupationId =>
-                store.getOccupationById(occupationId)
-            ).filter(Boolean);
+            return individual.occupations.map((occupationId) => store.getOccupationById(occupationId)).filter(Boolean);
         }
         return [];
     };
@@ -282,11 +271,7 @@ function createGedcomStore() {
     store.getAncestorsListOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.ancestorsList) {
-            return resolveLineageList(
-                individual.ancestorsList,
-                store.getIndividualById,
-                store.getFamilyById
-            );
+            return resolveLineageList(individual.ancestorsList, store.getIndividualById, store.getFamilyById);
         }
         return [];
     };
@@ -294,11 +279,7 @@ function createGedcomStore() {
     store.getDescendantsListOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.descendantsList) {
-            return resolveLineageList(
-                individual.descendantsList,
-                store.getIndividualById,
-                store.getFamilyById
-            );
+            return resolveLineageList(individual.descendantsList, store.getIndividualById, store.getFamilyById);
         }
         return [];
     };
@@ -306,11 +287,7 @@ function createGedcomStore() {
     store.getMaleLineOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.maleLine) {
-            return resolveLineageList(
-                individual.maleLine,
-                store.getIndividualById,
-                store.getFamilyById
-            );
+            return resolveLineageList(individual.maleLine, store.getIndividualById, store.getFamilyById);
         }
         return [];
     };
@@ -318,11 +295,7 @@ function createGedcomStore() {
     store.getNameLineOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.nameLine) {
-            return resolveLineageList(
-                individual.nameLine,
-                store.getIndividualById,
-                store.getFamilyById
-            );
+            return resolveLineageList(individual.nameLine, store.getIndividualById, store.getFamilyById);
         }
         return [];
     };
@@ -331,16 +304,18 @@ function createGedcomStore() {
         const individual = store.getIndividualById(individualId);
 
         if (individual && individual.associations && Array.isArray(individual.associations)) {
-            return individual.associations.map(assoc => {
-                const targetIndividual = store.getIndividualById(assoc.target);
-                return {
-                    id: assoc.id,
-                    sourceIndividualId: assoc.source,
-                    relation: assoc.relation,
-                    targetId: assoc.target,
-                    targetObject: targetIndividual,
-                };
-            }).filter(assoc => assoc.targetObject);
+            return individual.associations
+                .map((assoc) => {
+                    const targetIndividual = store.getIndividualById(assoc.target);
+                    return {
+                        id: assoc.id,
+                        sourceIndividualId: assoc.source,
+                        relation: assoc.relation,
+                        targetId: assoc.target,
+                        targetObject: targetIndividual
+                    };
+                })
+                .filter((assoc) => assoc.targetObject);
         }
         return [];
     };
@@ -348,7 +323,7 @@ function createGedcomStore() {
     store.getFactsForIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.facts && Array.isArray(individual.facts)) {
-            return individual.facts.map(fact => resolveFactObject(fact, store));
+            return individual.facts.map((fact) => resolveFactObject(fact, store));
         }
         return [];
     };
@@ -373,9 +348,7 @@ function createGedcomStore() {
     store.getChildrenOfFamily = (familyId) => {
         const family = store.getFamilyById(familyId);
         if (family && family.children) {
-            return family.children
-                .map(childId => store.getIndividualById(childId))
-                .filter(Boolean);
+            return family.children.map((childId) => store.getIndividualById(childId)).filter(Boolean);
         }
         return [];
     };
@@ -419,7 +392,7 @@ function createGedcomStore() {
     store.getFactsForFamily = (familyId) => {
         const family = store.getFamilyById(familyId);
         if (family && family.facts && Array.isArray(family.facts)) {
-            return family.facts.map(fact => resolveFactObject(fact, store));
+            return family.facts.map((fact) => resolveFactObject(fact, store));
         }
         return [];
     };
@@ -526,7 +499,7 @@ function createGedcomStore() {
             locations: new Map(),
             individuals: new Map(),
             families: new Map(),
-            occupations: new Map(),
+            occupations: new Map()
         };
     };
 
@@ -544,17 +517,17 @@ function createGedcomStore() {
             locations: new Map(),
             individuals: new Map(),
             families: new Map(),
-            occupations: new Map(),
+            occupations: new Map()
         };
 
         // Verarbeite alle Listen
         const processList = (list, map) => {
             if (list && Array.isArray(list)) {
-                list.forEach(item => {
+                list.forEach((item) => {
                     if (item && item.id) {
                         map.set(item.id, item);
                     } else {
-                        console.warn("Item ohne ID in einer Liste gefunden:", item, "in Liste:", list.slice(0,5));
+                        console.warn('Item ohne ID in einer Liste gefunden:', item, 'in Liste:', list.slice(0, 5));
                     }
                 });
             }

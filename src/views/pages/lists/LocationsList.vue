@@ -19,13 +19,13 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 function viewLocationDetails(location) {
     console.log('Details anzeigen für Ort:', location.id, location);
-    router.push({name: "LocationDetail", params: {id: location.id}})
+    router.push({ name: 'LocationDetail', params: { id: location.id } });
 }
 </script>
 
 <template>
     <div class="card">
-        <AppBreadCrumb :model="breadcrumbs"/>
+        <AppBreadCrumb :model="breadcrumbs" />
 
         <DataTable
             :value="locationsList"
@@ -54,33 +54,28 @@ function viewLocationDetails(location) {
             </template>
 
             <!-- Optional: Spalte für Aktionen -->
-            <Column style="text-align: center; width:1rem" bodyClass="text-center">
+            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm"
-                        @click="viewLocationDetails(data)"
-                        v-tooltip.top="'Ortsdetails anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewLocationDetails(data)" v-tooltip.top="'Ortsdetails anzeigen'" />
                 </template>
             </Column>
 
             <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem;"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
-            <Column field="name" header="Name des Ortes" :sortable="true" style="min-width: 15rem;">
+            <Column field="name" header="Name des Ortes" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.name || 'N/A' }}
                 </template>
             </Column>
 
-            <Column field="latitude" header="Breitengrad" :sortable="true" style="min-width: 8rem; width: 10rem;">
+            <Column field="latitude" header="Breitengrad" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
                     {{ typeof data.latitude === 'number' ? data.latitude.toFixed(4) : '–' }}
                 </template>
             </Column>
 
-            <Column field="longitude" header="Längengrad" :sortable="true" style="min-width: 8rem; width: 10rem;">
+            <Column field="longitude" header="Längengrad" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
                     {{ typeof data.longitude === 'number' ? data.longitude.toFixed(4) : '–' }}
                 </template>
@@ -91,12 +86,8 @@ function viewLocationDetails(location) {
                     {{ getFormattedDate(data.lastChange) }}
                 </template>
             </Column>
-
-
         </DataTable>
     </div>
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>
