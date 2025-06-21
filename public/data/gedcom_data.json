@@ -77,8 +77,8 @@
     "title" : "Eheschließungen des Ortes Grabow 1960-1970",
     "text" : null,
     "abbreviation" : "Eheschließungen",
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "S2",
     "notes" : [ ],
@@ -89,8 +89,8 @@
     "title" : "GenWiki: GEDCOM Kennzeichen FAM",
     "text" : null,
     "abbreviation" : "GenWiki FAM",
-    "publication" : "http://wiki-de.genealogy.net/GEDCOM/FAM-Tag",
-    "author" : "Gedcom-L Liste der deutschsprachigen Genealogieprogrammersteller"
+    "author" : "Gedcom-L Liste der deutschsprachigen Genealogieprogrammersteller",
+    "publication" : "http://wiki-de.genealogy.net/GEDCOM/FAM-Tag"
   }, {
     "id" : "S3",
     "notes" : [ ],
@@ -101,8 +101,8 @@
     "title" : "Neues allgemeines deutsches Adels-Lexicon",
     "text" : null,
     "abbreviation" : null,
-    "publication" : "Leipzig (1863)",
-    "author" : "Kneschke, Ernst Heinrich"
+    "author" : "Kneschke, Ernst Heinrich",
+    "publication" : "Leipzig (1863)"
   }, {
     "id" : "source_185945",
     "notes" : [ ],
@@ -113,8 +113,8 @@
     "title" : "Gemeindelexikon Königreich Preußen II",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "source_217916",
     "notes" : [ ],
@@ -125,8 +125,8 @@
     "title" : "Grundriß zur deutschen Verwaltungsgeschichte 1815-1945 (1)",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "source_265044",
     "notes" : [ ],
@@ -137,8 +137,8 @@
     "title" : "Gemeindeverzeichnis 1900",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "source_319222",
     "notes" : [ ],
@@ -149,8 +149,8 @@
     "title" : "Meyers Konversationslexikon 5. Auflage 1893-1898",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "source_386793",
     "notes" : [ ],
@@ -161,8 +161,8 @@
     "title" : "Verzeichnis der Ortschaften mit deutscher Bevölkerung auf dem Gebiete des polnischen Staates",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "S4",
     "notes" : [ ],
@@ -173,8 +173,8 @@
     "title" : "International Genealogical Index ®",
     "text" : null,
     "abbreviation" : null,
-    "publication" : "Copyright (c) 1980, 2000, data as of January 2000",
-    "author" : "The Church of Jesus Christ of Latter-day Saints"
+    "author" : "The Church of Jesus Christ of Latter-day Saints",
+    "publication" : "Copyright (c) 1980, 2000, data as of January 2000"
   }, {
     "id" : "S5",
     "notes" : [ ],
@@ -185,8 +185,8 @@
     "title" : "S5",
     "text" : null,
     "abbreviation" : null,
-    "publication" : null,
-    "author" : null
+    "author" : null,
+    "publication" : null
   }, {
     "id" : "S6",
     "notes" : [ ],
@@ -197,8 +197,8 @@
     "title" : "geonames",
     "text" : null,
     "abbreviation" : null,
-    "publication" : "www.geonames.org",
-    "author" : null
+    "author" : null,
+    "publication" : "www.geonames.org"
   } ],
   "locations" : [ {
     "id" : "P18",
@@ -320,10 +320,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
-      "id" : "BIRT|652711294"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|827455141"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -338,10 +338,10 @@
       "value" : "Werkzeugschlosser Lehre",
       "type" : "",
       "tag" : "EDUC",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Berlin (West), , , Deutschland",
-      "id" : "EDUC|8491451"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EDUC|1648010221"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -356,10 +356,10 @@
       "value" : "Studium Maschinenbau Ingenieur",
       "type" : "",
       "tag" : "EDUC",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "EDUC|2008938448"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EDUC|1511920776"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -374,10 +374,10 @@
       "value" : "evangelisch",
       "type" : "",
       "tag" : "RELI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RELI|214764288"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RELI|1921072699"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -392,38 +392,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|379270018"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1289427472"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Max, Manfred",
     "children" : [ "I10", "I11" ],
+    "ancestorsList" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ], [ "3", "I13", "F5", "I1", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
+    "descendantsList" : [ [ "1", "I1", "F1", null, 1 ], [ "1.1", "I10", "F9", "I1", 2 ], [ "1.2", "I11", "F4", "I1", 2 ], [ "1.2.1", "I7", null, "I11", 3 ], [ "1.2.2", "I8", null, "I11", 3 ], [ "1.2.3", "I3", null, "I11", 3 ] ],
     "birthLocation" : "P_BROOWOJO93FH",
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ], [ "3", "I13", "F5", "I1", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
-    "descendantsList" : [ [ "1", "I1", "F1", null, 1 ], [ "1.1", "I10", "F9", "I1", 2 ], [ "1.2", "I11", "F4", "I1", 2 ], [ "1.2.1", "I7", null, "I11", 3 ], [ "1.2.2", "I8", null, "I11", 3 ], [ "1.2.3", "I3", null, "I11", 3 ] ],
     "alternativeNames" : "",
     "givenName" : "Max, Manfred",
-    "father" : "I12",
-    "mother" : "I13",
-    "maleLine" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ] ],
-    "nameLine" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ] ],
-    "parents" : "F5",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
     "birthDate" : {
       "timeStamp" : [ 1943, 5, 21 ],
       "formattedDate" : "21.05.1943"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
+    "burialDate" : null,
+    "mother" : "I13",
+    "maleLine" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ] ],
+    "nameLine" : [ [ "1", "I1", "F1", null, 1 ], [ "2", "I12", "F5", "I1", 2 ] ],
+    "father" : "I12",
+    "parents" : "F5",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true,
     "primaryImage" : "O1"
   }, {
@@ -446,10 +447,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
-      "id" : "BIRT|887468260"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1174911938"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -464,38 +465,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|867882851"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|259209812"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "GABLER Erika",
     "children" : [ "I10", "I11" ],
+    "ancestorsList" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ], [ "3", "I14", "F2", "I2", 2 ] ],
+    "descendantsList" : [ [ "1", "I2", "F1", null, 1 ], [ "1.1", "I10", "F9", "I2", 2 ], [ "1.2", "I11", "F4", "I2", 2 ], [ "1.2.1", "I7", null, "I11", 3 ], [ "1.2.2", "I8", null, "I11", 3 ], [ "1.2.3", "I3", null, "I11", 3 ] ],
     "birthLocation" : "P29",
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ], [ "3", "I14", "F2", "I2", 2 ] ],
-    "descendantsList" : [ [ "1", "I2", "F1", null, 1 ], [ "1.1", "I10", "F9", "I2", 2 ], [ "1.2", "I11", "F4", "I2", 2 ], [ "1.2.1", "I7", null, "I11", 3 ], [ "1.2.2", "I8", null, "I11", 3 ], [ "1.2.3", "I3", null, "I11", 3 ] ],
     "alternativeNames" : "",
     "givenName" : "Erika",
-    "father" : "I4",
-    "mother" : "I14",
-    "maleLine" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ] ],
-    "nameLine" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ] ],
-    "parents" : "F2",
-    "surname" : "Gabler",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1945, 9, 12 ],
       "formattedDate" : "12.09.1945"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
+    "burialDate" : null,
+    "mother" : "I14",
+    "maleLine" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ] ],
+    "nameLine" : [ [ "1", "I2", "F1", null, 1 ], [ "2", "I4", "F2", "I2", 2 ] ],
+    "father" : "I4",
+    "parents" : "F2",
+    "surname" : "Gabler",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I3",
@@ -517,10 +519,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "München, München, Bayern, Deutschland",
-      "id" : "BIRT|1459531525"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1940782316"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -535,38 +537,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|124928464"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|748471768"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Leon",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "3", "I15", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
+    "descendantsList" : [ [ "1", "I3", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "3", "I15", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
-    "descendantsList" : [ [ "1", "I3", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Leon",
-    "father" : "I11",
-    "mother" : "I15",
-    "maleLine" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "nameLine" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "parents" : "F3",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "München, München, Bayern, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 2003, 3, 15 ],
       "formattedDate" : "15.03.2003"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "München, München, Bayern, Deutschland",
+    "burialDate" : null,
+    "mother" : "I15",
+    "maleLine" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "nameLine" : [ [ "1", "I3", null, null, 1 ], [ "2", "I11", "F3", "I3", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "father" : "I11",
+    "parents" : "F3",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I4",
@@ -588,35 +591,36 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1658042795"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1485651562"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "GABLER Franz-Xaver",
     "children" : [ "I2", "I5" ],
+    "ancestorsList" : [ [ "1", "I4", "F2", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I4", "F2", null, 1 ], [ "1.1", "I2", "F1", "I4", 2 ], [ "1.2", "I5", null, "I4", 2 ], [ "1.1.1", "I10", "F9", "I2", 3 ], [ "1.1.2", "I11", "F4", "I2", 3 ], [ "1.1.2.1", "I7", null, "I11", 4 ], [ "1.1.2.2", "I8", null, "I11", 4 ], [ "1.1.2.3", "I3", null, "I11", 4 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I4", "F2", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I4", "F2", null, 1 ], [ "1.1", "I2", "F1", "I4", 2 ], [ "1.2", "I5", null, "I4", 2 ], [ "1.1.1", "I10", "F9", "I2", 3 ], [ "1.1.2", "I11", "F4", "I2", 3 ], [ "1.1.2.1", "I7", null, "I11", 4 ], [ "1.1.2.2", "I8", null, "I11", 4 ], [ "1.1.2.3", "I3", null, "I11", 4 ] ],
     "alternativeNames" : "",
     "givenName" : "Franz-Xaver",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I4", "F2", null, 1 ] ],
     "nameLine" : [ [ "1", "I4", "F2", null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Gabler",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : true
   }, {
     "id" : "I5",
@@ -638,10 +642,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
-      "id" : "BIRT|1132649740"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|310557845"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -656,10 +660,10 @@
       "value" : "Studium der Theologie und Philosophie",
       "type" : "",
       "tag" : "EDUC",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Paderborn, Paderborn, Nordrhein-Westfalen, Deutschland",
-      "id" : "EDUC|931179507"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EDUC|155584812"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -674,10 +678,10 @@
       "value" : "",
       "type" : "Eintritt in den Benedektinerorden",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Neresheim, Aalen, Baden-Württemberg, Deutschland",
-      "id" : "EVEN|1214333513"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|940115968"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -692,10 +696,10 @@
       "value" : "",
       "type" : "Ordensgelübde",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Neresheim, Aalen, Baden-Württemberg, Deutschland",
-      "id" : "EVEN|1866186413"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|114806037"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -710,10 +714,10 @@
       "value" : "",
       "type" : "Dr.theol.",
       "tag" : "GRAD",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Rom, , , Italien",
-      "id" : "GRAD|973370619"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "GRAD|20365134"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -728,10 +732,10 @@
       "value" : "",
       "type" : "Priester",
       "tag" : "ORDN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Neresheim, Aalen, Baden-Württemberg, Deutschland",
-      "id" : "ORDN|141135739"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "ORDN|947964205"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -746,10 +750,10 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1247344437"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1211731765"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -764,38 +768,39 @@
       "value" : "Dr.",
       "type" : "",
       "tag" : "TITL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "TITL|2024072709"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "TITL|1883130946"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "GABLER Erik",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ], [ "3", "I14", "F2", "I5", 2 ] ],
+    "descendantsList" : [ [ "1", "I5", null, null, 1 ] ],
     "birthLocation" : "P29",
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ], [ "3", "I14", "F2", "I5", 2 ] ],
-    "descendantsList" : [ [ "1", "I5", null, null, 1 ] ],
     "alternativeNames" : "GABLER Norbert",
     "givenName" : "Erik",
-    "father" : "I4",
-    "mother" : "I14",
-    "maleLine" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ] ],
-    "nameLine" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ] ],
-    "parents" : "F2",
-    "surname" : "Gabler",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1945, 9, 12 ],
       "formattedDate" : "12.09.1945"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Tempelhof, amerikanischer Sektor, Berlin (West), Deutschland",
+    "burialDate" : null,
+    "mother" : "I14",
+    "maleLine" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ] ],
+    "nameLine" : [ [ "1", "I5", null, null, 1 ], [ "2", "I4", "F2", "I5", 2 ] ],
+    "father" : "I4",
+    "parents" : "F2",
+    "surname" : "Gabler",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I6",
@@ -817,10 +822,10 @@
       "value" : "",
       "type" : "",
       "tag" : "ADOP",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "ADOP|17266492"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "ADOP|2044297047"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -835,10 +840,10 @@
       "value" : "",
       "type" : "",
       "tag" : "ADOP",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "ADOP|151464659"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "ADOP|758390913"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -853,10 +858,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|70771780"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|185289365"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -871,38 +876,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1289465492"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|783813952"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "SCHÜCHTER Markus",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ], [ "3", "I17", "F6", "I6", 2 ], [ "6", "I12", "F5", "I17", 3 ], [ "7", "I13", "F5", "I17", 3 ], [ "14", "I30", "F16", "I13", 4 ], [ "15", "I31", "F16", "I13", 4 ] ],
+    "descendantsList" : [ [ "1", "I6", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ], [ "3", "I17", "F6", "I6", 2 ], [ "6", "I12", "F5", "I17", 3 ], [ "7", "I13", "F5", "I17", 3 ], [ "14", "I30", "F16", "I13", 4 ], [ "15", "I31", "F16", "I13", 4 ] ],
-    "descendantsList" : [ [ "1", "I6", null, null, 1 ] ],
     "alternativeNames" : "FREIWEIN Markus",
     "givenName" : "Markus",
-    "father" : "I18",
-    "mother" : "I17",
-    "maleLine" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ] ],
-    "nameLine" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ] ],
-    "parents" : "F6",
-    "surname" : "Schüchter",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
     "birthDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
+    "burialDate" : null,
+    "mother" : "I17",
+    "maleLine" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ] ],
+    "nameLine" : [ [ "1", "I6", null, null, 1 ], [ "2", "I18", "F6", "I6", 2 ] ],
+    "father" : "I18",
+    "parents" : "F6",
+    "surname" : "Schüchter",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I7",
@@ -924,10 +930,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1814955105"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|791121712"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -942,38 +948,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1720589806"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|2092766983"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Desiré, Jeanette",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "3", "I16", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
+    "descendantsList" : [ [ "1", "I7", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "3", "I16", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
-    "descendantsList" : [ [ "1", "I7", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Desiré, Jeanette",
-    "father" : "I11",
-    "mother" : "I16",
-    "maleLine" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "nameLine" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "parents" : "F4",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1997, 12, 24 ],
       "formattedDate" : "24.12.1997"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I16",
+    "maleLine" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "nameLine" : [ [ "1", "I7", null, null, 1 ], [ "2", "I11", "F4", "I7", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "father" : "I11",
+    "parents" : "F4",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I8",
@@ -995,10 +1002,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|723980010"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1491886743"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1013,38 +1020,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|934681315"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1268852917"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Anne",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "3", "I16", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
+    "descendantsList" : [ [ "1", "I8", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "3", "I16", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "5", "I2", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ], [ "9", "I13", "F5", "I1", 4 ], [ "10", "I4", "F2", "I2", 4 ], [ "11", "I14", "F2", "I2", 4 ], [ "18", "I30", "F16", "I13", 5 ], [ "19", "I31", "F16", "I13", 5 ] ],
-    "descendantsList" : [ [ "1", "I8", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Anne",
-    "father" : "I11",
-    "mother" : "I16",
-    "maleLine" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "nameLine" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
-    "parents" : "F4",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1999, 8, 18 ],
       "formattedDate" : "18.08.1999"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I16",
+    "maleLine" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "nameLine" : [ [ "1", "I8", null, null, 1 ], [ "2", "I11", "F4", "I8", 2 ], [ "4", "I1", "F1", "I11", 3 ], [ "8", "I12", "F5", "I1", 4 ] ],
+    "father" : "I11",
+    "parents" : "F4",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I9",
@@ -1066,10 +1074,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
-      "id" : "BIRT|457410600"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1752288672"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1084,10 +1092,10 @@
       "value" : "Gitarre",
       "type" : "beherrschte Instrumente",
       "tag" : "FACT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "FACT|142640628"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "FACT|1395843811"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1102,10 +1110,10 @@
       "value" : "Banjo",
       "type" : "beherrschte Instrumente",
       "tag" : "FACT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "FACT|258406149"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "FACT|286563504"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1120,10 +1128,10 @@
       "value" : "Sitar",
       "type" : "beherrschte Instrumente",
       "tag" : "FACT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "FACT|638227423"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "FACT|1311023656"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1138,10 +1146,10 @@
       "value" : "Mandoline",
       "type" : "beherrschte Instrumente",
       "tag" : "FACT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "FACT|554651134"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "FACT|685668993"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1156,10 +1164,10 @@
       "value" : "Studio- und Livemusiker",
       "type" : "",
       "tag" : "OCCU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "OCCU|757912334"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "OCCU|1824501891"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1174,10 +1182,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Berlin, , , Deutschland",
-      "id" : "RESI|365614961"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|1509638328"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1192,10 +1200,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "New York, , , USA",
-      "id" : "RESI|1739336316"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|849714253"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1210,10 +1218,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "London, , , Großbritannien",
-      "id" : "RESI|1008200650"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|1777656554"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1228,10 +1236,10 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|2011757541"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|2027846911"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1246,43 +1254,44 @@
       "value" : "217-82-1186",
       "type" : "",
       "tag" : "SSN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SSN|886758198"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SSN|2074283484"
     } ],
     "associations" : [ {
       "source" : "I9",
       "target" : "I32",
       "relation" : "langjähriger Weggefährte",
-      "id" : "ASSO|828967998"
+      "id" : "ASSO|735571190"
     } ],
+    "occupations" : [ "OCCU|-2087061456", "OCCU|-2087061456" ],
     "name" : "MUSTERMANN Hans",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ], [ "3", "I13", "F5", "I9", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
+    "descendantsList" : [ [ "1", "I9", "F18", null, 1 ] ],
     "birthLocation" : "P_BROOWOJO93FH",
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ], [ "3", "I13", "F5", "I9", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
-    "descendantsList" : [ [ "1", "I9", "F18", null, 1 ] ],
     "alternativeNames" : "MUSTERMAN Hans, ?",
     "givenName" : "Hans",
-    "father" : "I12",
-    "mother" : "I13",
-    "maleLine" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ] ],
-    "nameLine" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ] ],
-    "parents" : "F5",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
     "birthDate" : {
       "timeStamp" : [ 1942, 11, 13 ],
       "formattedDate" : "13.11.1942"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
+    "burialDate" : null,
+    "mother" : "I13",
+    "maleLine" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ] ],
+    "nameLine" : [ [ "1", "I9", "F18", null, 1 ], [ "2", "I12", "F5", "I9", 2 ] ],
+    "father" : "I12",
+    "parents" : "F5",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I10",
@@ -1304,10 +1313,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1670350421"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1739411776"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1322,38 +1331,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1321289999"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1843749806"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Christiane",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "3", "I2", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ], [ "5", "I13", "F5", "I1", 3 ], [ "6", "I4", "F2", "I2", 3 ], [ "7", "I14", "F2", "I2", 3 ], [ "10", "I30", "F16", "I13", 4 ], [ "11", "I31", "F16", "I13", 4 ] ],
+    "descendantsList" : [ [ "1", "I10", "F9", null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "3", "I2", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ], [ "5", "I13", "F5", "I1", 3 ], [ "6", "I4", "F2", "I2", 3 ], [ "7", "I14", "F2", "I2", 3 ], [ "10", "I30", "F16", "I13", 4 ], [ "11", "I31", "F16", "I13", 4 ] ],
-    "descendantsList" : [ [ "1", "I10", "F9", null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Christiane",
-    "father" : "I1",
-    "mother" : "I2",
-    "maleLine" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
-    "nameLine" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
-    "parents" : "F1",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I2",
+    "maleLine" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
+    "nameLine" : [ [ "1", "I10", "F9", null, 1 ], [ "2", "I1", "F1", "I10", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
+    "father" : "I1",
+    "parents" : "F1",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I11",
@@ -1375,10 +1385,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|934327317"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1974473704"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1393,38 +1403,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1104767744"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1268474798"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Erwin",
     "children" : [ "I7", "I8", "I3" ],
+    "ancestorsList" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "3", "I2", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ], [ "5", "I13", "F5", "I1", 3 ], [ "6", "I4", "F2", "I2", 3 ], [ "7", "I14", "F2", "I2", 3 ], [ "10", "I30", "F16", "I13", 4 ], [ "11", "I31", "F16", "I13", 4 ] ],
+    "descendantsList" : [ [ "1", "I11", "F4", null, 1 ], [ "1.1", "I7", null, "I11", 2 ], [ "1.2", "I8", null, "I11", 2 ], [ "1.3", "I3", null, "I11", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "3", "I2", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ], [ "5", "I13", "F5", "I1", 3 ], [ "6", "I4", "F2", "I2", 3 ], [ "7", "I14", "F2", "I2", 3 ], [ "10", "I30", "F16", "I13", 4 ], [ "11", "I31", "F16", "I13", 4 ] ],
-    "descendantsList" : [ [ "1", "I11", "F4", null, 1 ], [ "1.1", "I7", null, "I11", 2 ], [ "1.2", "I8", null, "I11", 2 ], [ "1.3", "I3", null, "I11", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Erwin",
-    "father" : "I1",
-    "mother" : "I2",
-    "maleLine" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
-    "nameLine" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
-    "parents" : "F1",
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1972, 10, 16 ],
       "formattedDate" : "16.10.1972"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I2",
+    "maleLine" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
+    "nameLine" : [ [ "1", "I11", "F4", null, 1 ], [ "2", "I1", "F1", "I11", 2 ], [ "4", "I12", "F5", "I1", 3 ] ],
+    "father" : "I1",
+    "parents" : "F1",
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I12",
@@ -1446,10 +1457,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DEAT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Stalingrad, , , Russland",
-      "id" : "DEAT|1593569344"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DEAT|1177623756"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1464,38 +1475,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|439767969"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|9433015"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Otto",
     "children" : [ "I17", "I9", "I1" ],
+    "ancestorsList" : [ [ "1", "I12", "F5", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I12", "F5", null, 1 ], [ "1.1", "I17", "F6", "I12", 2 ], [ "1.2", "I9", "F18", "I12", 2 ], [ "1.3", "I1", "F1", "I12", 2 ], [ "1.1.1", "I6", null, "I17", 3 ], [ "1.3.1", "I10", "F9", "I1", 3 ], [ "1.3.2", "I11", "F4", "I1", 3 ], [ "1.3.2.1", "I7", null, "I11", 4 ], [ "1.3.2.2", "I8", null, "I11", 4 ], [ "1.3.2.3", "I3", null, "I11", 4 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I12", "F5", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I12", "F5", null, 1 ], [ "1.1", "I17", "F6", "I12", 2 ], [ "1.2", "I9", "F18", "I12", 2 ], [ "1.3", "I1", "F1", "I12", 2 ], [ "1.1.1", "I6", null, "I17", 3 ], [ "1.3.1", "I10", "F9", "I1", 3 ], [ "1.3.2", "I11", "F4", "I1", 3 ], [ "1.3.2.1", "I7", null, "I11", 4 ], [ "1.3.2.2", "I8", null, "I11", 4 ], [ "1.3.2.3", "I3", null, "I11", 4 ] ],
     "alternativeNames" : "",
     "givenName" : "Otto",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I12", "F5", null, 1 ] ],
-    "nameLine" : [ [ "1", "I12", "F5", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "Stalingrad, , , Russland",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : null,
+    "baptismDate" : null,
     "deathDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I12", "F5", null, 1 ] ],
+    "nameLine" : [ [ "1", "I12", "F5", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "Stalingrad, , , Russland",
     "isMale" : true
   }, {
     "id" : "I13",
@@ -1517,10 +1529,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|680807662"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1968538397"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1535,38 +1547,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|580887447"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1698895882"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "STRADONITZ Maria",
     "children" : [ "I17", "I9", "I1" ],
+    "ancestorsList" : [ [ "1", "I13", "F5", null, 1 ], [ "2", "I30", "F16", "I13", 2 ], [ "3", "I31", "F16", "I13", 2 ] ],
+    "descendantsList" : [ [ "1", "I13", "F5", null, 1 ], [ "1.1", "I17", "F6", "I13", 2 ], [ "1.2", "I9", "F18", "I13", 2 ], [ "1.3", "I1", "F1", "I13", 2 ], [ "1.1.1", "I6", null, "I17", 3 ], [ "1.3.1", "I10", "F9", "I1", 3 ], [ "1.3.2", "I11", "F4", "I1", 3 ], [ "1.3.2.1", "I7", null, "I11", 4 ], [ "1.3.2.2", "I8", null, "I11", 4 ], [ "1.3.2.3", "I3", null, "I11", 4 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I13", "F5", null, 1 ], [ "2", "I30", "F16", "I13", 2 ], [ "3", "I31", "F16", "I13", 2 ] ],
-    "descendantsList" : [ [ "1", "I13", "F5", null, 1 ], [ "1.1", "I17", "F6", "I13", 2 ], [ "1.2", "I9", "F18", "I13", 2 ], [ "1.3", "I1", "F1", "I13", 2 ], [ "1.1.1", "I6", null, "I17", 3 ], [ "1.3.1", "I10", "F9", "I1", 3 ], [ "1.3.2", "I11", "F4", "I1", 3 ], [ "1.3.2.1", "I7", null, "I11", 4 ], [ "1.3.2.2", "I8", null, "I11", 4 ], [ "1.3.2.3", "I3", null, "I11", 4 ] ],
     "alternativeNames" : "",
     "givenName" : "Maria",
-    "father" : "I30",
-    "mother" : "I31",
-    "maleLine" : [ [ "1", "I13", "F5", null, 1 ], [ "2", "I30", "F16", "I13", 2 ] ],
-    "nameLine" : [ [ "1", "I13", "F5", null, 1 ] ],
-    "parents" : "F16",
-    "surname" : "Stradonitz",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1910, 8, 13 ],
       "formattedDate" : "13.08.1910"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I31",
+    "maleLine" : [ [ "1", "I13", "F5", null, 1 ], [ "2", "I30", "F16", "I13", 2 ] ],
+    "nameLine" : [ [ "1", "I13", "F5", null, 1 ] ],
+    "father" : "I30",
+    "parents" : "F16",
+    "surname" : "Stradonitz",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I14",
@@ -1588,35 +1601,36 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|191159026"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1423384457"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "FRIEDRICH Franziska",
     "children" : [ "I2", "I5" ],
+    "ancestorsList" : [ [ "1", "I14", "F2", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I14", "F2", null, 1 ], [ "1.1", "I2", "F1", "I14", 2 ], [ "1.2", "I5", null, "I14", 2 ], [ "1.1.1", "I10", "F9", "I2", 3 ], [ "1.1.2", "I11", "F4", "I2", 3 ], [ "1.1.2.1", "I7", null, "I11", 4 ], [ "1.1.2.2", "I8", null, "I11", 4 ], [ "1.1.2.3", "I3", null, "I11", 4 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I14", "F2", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I14", "F2", null, 1 ], [ "1.1", "I2", "F1", "I14", 2 ], [ "1.2", "I5", null, "I14", 2 ], [ "1.1.1", "I10", "F9", "I2", 3 ], [ "1.1.2", "I11", "F4", "I2", 3 ], [ "1.1.2.1", "I7", null, "I11", 4 ], [ "1.1.2.2", "I8", null, "I11", 4 ], [ "1.1.2.3", "I3", null, "I11", 4 ] ],
     "alternativeNames" : "",
     "givenName" : "Franziska",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I14", "F2", null, 1 ] ],
     "nameLine" : [ [ "1", "I14", "F2", null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Friedrich",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : false
   }, {
     "id" : "I15",
@@ -1638,10 +1652,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Stuttgart, Stuttgart, Baden-Württemberg, Deutschland",
-      "id" : "BIRT|18678860"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|222507877"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1656,38 +1670,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1589746915"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1883105679"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "HÄBERLE Chantal",
     "children" : [ "I3" ],
+    "ancestorsList" : [ [ "1", "I15", "F3", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I15", "F3", null, 1 ], [ "1.1", "I3", null, "I15", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I15", "F3", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I15", "F3", null, 1 ], [ "1.1", "I3", null, "I15", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Chantal",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I15", "F3", null, 1 ] ],
-    "nameLine" : [ [ "1", "I15", "F3", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Häberle",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Stuttgart, Stuttgart, Baden-Württemberg, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1980, 10, 16 ],
       "formattedDate" : "16.10.1980"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Stuttgart, Stuttgart, Baden-Württemberg, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I15", "F3", null, 1 ] ],
+    "nameLine" : [ [ "1", "I15", "F3", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Häberle",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I16",
@@ -1709,10 +1724,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Neustadt an der Weinstraße, Neustadt an der Weinstraße, Rheinland-Pfalz, Deutschland",
-      "id" : "BIRT|1146035665"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|249658021"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1727,38 +1742,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1766980832"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1646659495"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "GUTEDEL Brigitte",
     "children" : [ "I7", "I8" ],
+    "ancestorsList" : [ [ "1", "I16", "F4", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I16", "F4", null, 1 ], [ "1.1", "I7", null, "I16", 2 ], [ "1.2", "I8", null, "I16", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I16", "F4", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I16", "F4", null, 1 ], [ "1.1", "I7", null, "I16", 2 ], [ "1.2", "I8", null, "I16", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Brigitte",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I16", "F4", null, 1 ] ],
-    "nameLine" : [ [ "1", "I16", "F4", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Gutedel",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Neustadt an der Weinstraße, Neustadt an der Weinstraße, Rheinland-Pfalz, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1972, 8, 11 ],
       "formattedDate" : "11.08.1972"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Neustadt an der Weinstraße, Neustadt an der Weinstraße, Rheinland-Pfalz, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I16", "F4", null, 1 ] ],
+    "nameLine" : [ [ "1", "I16", "F4", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Gutedel",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I17",
@@ -1780,10 +1796,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
-      "id" : "BIRT|8891106"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1986713757"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1798,10 +1814,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BURI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "BURI|1391663253"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BURI|1770272334"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1816,10 +1832,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DEAT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "DEAT|1861105295"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DEAT|1823821193"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1834,44 +1850,45 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|146698574"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1048343687"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MUSTERMANN Mathilde",
     "children" : [ "I6", "I6" ],
+    "ancestorsList" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ], [ "3", "I13", "F5", "I17", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
+    "descendantsList" : [ [ "1", "I17", "F6", null, 1 ], [ "1.1", "I6", null, "I17", 2 ] ],
     "birthLocation" : "P_BROOWOJO93FH",
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ], [ "3", "I13", "F5", "I17", 2 ], [ "6", "I30", "F16", "I13", 3 ], [ "7", "I31", "F16", "I13", 3 ] ],
-    "descendantsList" : [ [ "1", "I17", "F6", null, 1 ], [ "1.1", "I6", null, "I17", 2 ] ],
     "alternativeNames" : "SCHÜCHTER Mathilde, MUSTERMANN-FREIWEIN Mathilde",
     "givenName" : "Mathilde",
-    "father" : "I12",
-    "mother" : "I13",
-    "maleLine" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ] ],
-    "nameLine" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ] ],
-    "parents" : "F5",
-    "surname" : "Mustermann",
-    "burialPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-    "deathPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-    "burialDate" : {
-      "timeStamp" : [ 1970, 8, 20 ],
-      "formattedDate" : "20.08.1970"
-    },
-    "baptismDate" : null,
-    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
     "birthDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
+    "baptismDate" : null,
     "deathDate" : {
       "timeStamp" : [ 1970, 8, 17 ],
       "formattedDate" : "17.08.1970"
     },
+    "birthPlace" : "Brosowo, Kulm, Bromberg, Danzig-Westpreussen, Deutsches Reich",
+    "burialDate" : {
+      "timeStamp" : [ 1970, 8, 20 ],
+      "formattedDate" : "20.08.1970"
+    },
+    "mother" : "I13",
+    "maleLine" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ] ],
+    "nameLine" : [ [ "1", "I17", "F6", null, 1 ], [ "2", "I12", "F5", "I17", 2 ] ],
+    "father" : "I12",
+    "parents" : "F5",
+    "surname" : "Mustermann",
+    "burialPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
+    "deathPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
     "isMale" : false
   }, {
     "id" : "I18",
@@ -1908,10 +1925,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|1030993083"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1993174160"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1931,10 +1948,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|18943359"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|2090310303"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1949,10 +1966,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DEAT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Fallingbostel, Lüneburg, Niedersachsen, Deutschland",
-      "id" : "DEAT|1072996298"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DEAT|118427724"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -1967,41 +1984,42 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1489309160"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1462033599"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "SCHÜCHTER Wilhelm",
     "children" : [ "I6" ],
+    "ancestorsList" : [ [ "1", "I18", "F6", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I18", "F6", null, 1 ], [ "1.1", "I6", null, "I18", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I18", "F6", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I18", "F6", null, 1 ], [ "1.1", "I6", null, "I18", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Wilhelm",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I18", "F6", null, 1 ] ],
-    "nameLine" : [ [ "1", "I18", "F6", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Schüchter",
-    "burialPlace" : "",
-    "deathPlace" : "Fallingbostel, Lüneburg, Niedersachsen, Deutschland",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1936, 11, 17 ],
       "formattedDate" : "17.11.1936"
     },
+    "baptismDate" : null,
     "deathDate" : {
       "timeStamp" : [ 1964, 11, 16 ],
       "formattedDate" : "16.11.1964"
     },
+    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I18", "F6", null, 1 ] ],
+    "nameLine" : [ [ "1", "I18", "F6", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Schüchter",
+    "burialPlace" : "",
+    "deathPlace" : "Fallingbostel, Lüneburg, Niedersachsen, Deutschland",
     "isMale" : true
   }, {
     "id" : "I19",
@@ -2023,10 +2041,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|1911557291"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|169065352"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2041,38 +2059,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1793185680"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1969313782"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "FREIWEIN Gerold",
     "children" : [ "I6", "I6" ],
+    "ancestorsList" : [ [ "1", "I19", "F7", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I19", "F7", null, 1 ], [ "1.1", "I6", null, "I19", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I19", "F7", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I19", "F7", null, 1 ], [ "1.1", "I6", null, "I19", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Gerold",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I19", "F7", null, 1 ] ],
-    "nameLine" : [ [ "1", "I19", "F7", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Freiwein",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1938, 4, 30 ],
       "formattedDate" : "30.04.1938"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I19", "F7", null, 1 ] ],
+    "nameLine" : [ [ "1", "I19", "F7", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Freiwein",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I20",
@@ -2094,10 +2113,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "BIRT|250128019"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1573794790"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2112,38 +2131,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1783737737"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|577704270"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MARQUARDT Brigitte",
     "children" : [ "I6" ],
+    "ancestorsList" : [ [ "1", "I20", "F8", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I20", "F8", null, 1 ], [ "1.1", "I6", null, "I20", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I20", "F8", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I20", "F8", null, 1 ], [ "1.1", "I6", null, "I20", 2 ] ],
     "alternativeNames" : "FREIWEIN Brigitte",
     "givenName" : "Brigitte",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I20", "F8", null, 1 ] ],
-    "nameLine" : [ [ "1", "I20", "F8", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Marquardt",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Hamburg, Hamburg, Hamburg, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1942, 2, 19 ],
       "formattedDate" : "19.02.1942"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Hamburg, Hamburg, Hamburg, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I20", "F8", null, 1 ] ],
+    "nameLine" : [ [ "1", "I20", "F8", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Marquardt",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I21",
@@ -2165,10 +2185,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "BIRT|2122394725"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|2109119921"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2183,38 +2203,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|433843161"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|663291432"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Friedhelm",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "3", "I23", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ], [ "65", "I29", "F15", "I28", 7 ] ],
+    "descendantsList" : [ [ "1", "I21", "F9", null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "3", "I23", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ], [ "65", "I29", "F15", "I28", 7 ] ],
-    "descendantsList" : [ [ "1", "I21", "F9", null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Friedhelm",
-    "father" : "I22",
-    "mother" : "I23",
-    "maleLine" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
-    "nameLine" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
-    "parents" : "F10",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Sydney, , , Australien",
     "birthDate" : {
       "timeStamp" : [ 1959, 11, 25 ],
       "formattedDate" : "25.11.1959"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Sydney, , , Australien",
+    "burialDate" : null,
+    "mother" : "I23",
+    "maleLine" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
+    "nameLine" : [ [ "1", "I21", "F9", null, 1 ], [ "2", "I22", "F10", "I21", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
+    "father" : "I22",
+    "parents" : "F10",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I22",
@@ -2236,10 +2257,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|1556728208"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|847177608"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2254,10 +2275,10 @@
       "value" : "",
       "type" : "",
       "tag" : "CHR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
-      "id" : "CHR|1966213386"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "CHR|347551117"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2272,10 +2293,10 @@
       "value" : "",
       "type" : "",
       "tag" : "CONF",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "CONF|1227227983"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "CONF|251958860"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2290,10 +2311,10 @@
       "value" : "",
       "type" : "",
       "tag" : "CREM",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "CREM|1987058300"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "CREM|859568576"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2308,10 +2329,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DEAT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "DEAT|1684523115"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DEAT|1992034952"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2326,10 +2347,10 @@
       "value" : "blonde Haare, blaue Augen, Größe 1,85 m",
       "type" : "",
       "tag" : "DSCR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "DSCR|24700852"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DSCR|1535787663"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2344,10 +2365,10 @@
       "value" : "",
       "type" : "",
       "tag" : "EMIG",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "EMIG|2025693359"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EMIG|1888946500"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2362,10 +2383,10 @@
       "value" : "",
       "type" : "Schiffs-Abfahrt",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "EVEN|241755710"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|470686575"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2380,10 +2401,10 @@
       "value" : "",
       "type" : "Schiffs-Ankunft",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "EVEN|1410745096"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|175155756"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2398,10 +2419,10 @@
       "value" : "",
       "type" : "Hauptschulabschluss",
       "tag" : "GRAD",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
-      "id" : "GRAD|121125212"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "GRAD|1265826758"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2416,10 +2437,10 @@
       "value" : "",
       "type" : "",
       "tag" : "IMMI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : ", , , Australien",
-      "id" : "IMMI|1319663251"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "IMMI|659244196"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2434,10 +2455,10 @@
       "value" : "",
       "type" : "",
       "tag" : "NATU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "NATU|683696717"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "NATU|686144427"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2452,10 +2473,10 @@
       "value" : "Installateur",
       "type" : "",
       "tag" : "OCCU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "OCCU|272018111"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "OCCU|323457239"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2470,10 +2491,10 @@
       "value" : "",
       "type" : "",
       "tag" : "PROB",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "PROB|1894430900"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "PROB|932789128"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2488,10 +2509,10 @@
       "value" : "evangelisch",
       "type" : "",
       "tag" : "RELI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RELI|1428985668"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RELI|410506372"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2506,10 +2527,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "RESI|401991102"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|1755129949"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2524,10 +2545,10 @@
       "value" : "",
       "type" : "Frührentner",
       "tag" : "RETI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RETI|1476025250"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RETI|2098787228"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2542,10 +2563,10 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1919969009"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|61063884"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2560,46 +2581,47 @@
       "value" : "",
       "type" : "",
       "tag" : "WILL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "WILL|1138186572"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "WILL|634844616"
     } ],
     "associations" : [ {
       "source" : "I22",
       "target" : "I35",
       "relation" : "Godparent",
-      "id" : "ASSO|2123759378"
+      "id" : "ASSO|515272177"
     } ],
+    "occupations" : [ "OCCU|-2093439980", "OCCU|-2093439980" ],
     "name" : "MÜLLER Karl",
     "children" : [ "I21", "I24" ],
+    "ancestorsList" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ], [ "33", "I29", "F15", "I28", 6 ] ],
+    "descendantsList" : [ [ "1", "I22", "F10", null, 1 ], [ "1.1", "I21", "F9", "I22", 2 ], [ "1.2", "I24", null, "I22", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ], [ "33", "I29", "F15", "I28", 6 ] ],
-    "descendantsList" : [ [ "1", "I22", "F10", null, 1 ], [ "1.1", "I21", "F9", "I22", 2 ], [ "1.2", "I24", null, "I22", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Karl",
-    "father" : "I25",
-    "mother" : null,
-    "maleLine" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
-    "nameLine" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
-    "parents" : "F11",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "Sydney, , , Australien",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1933, 5, 1 ],
       "formattedDate" : "01.05.1933"
     },
+    "baptismDate" : null,
     "deathDate" : {
       "timeStamp" : [ 1980, 6, 25 ],
       "formattedDate" : "25.06.1980"
     },
+    "birthPlace" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
+    "nameLine" : [ [ "1", "I22", "F10", null, 1 ], [ "2", "I25", "F11", "I22", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
+    "father" : "I25",
+    "parents" : "F11",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "Sydney, , , Australien",
     "isMale" : true
   }, {
     "id" : "I23",
@@ -2621,10 +2643,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "BIRT|1992784990"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1595731273"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2639,38 +2661,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|835929471"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|792232914"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "THALHUBER Rosina",
     "children" : [ "I21", "I24" ],
+    "ancestorsList" : [ [ "1", "I23", "F10", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I23", "F10", null, 1 ], [ "1.1", "I21", "F9", "I23", 2 ], [ "1.2", "I24", null, "I23", 2 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I23", "F10", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I23", "F10", null, 1 ], [ "1.1", "I21", "F9", "I23", 2 ], [ "1.2", "I24", null, "I23", 2 ] ],
     "alternativeNames" : "",
     "givenName" : "Rosina",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I23", "F10", null, 1 ] ],
-    "nameLine" : [ [ "1", "I23", "F10", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Thalhuber",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Sydney, , , Australien",
     "birthDate" : {
       "timeStamp" : [ 1936, 10, 1 ],
       "formattedDate" : "10.1936"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Sydney, , , Australien",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I23", "F10", null, 1 ] ],
+    "nameLine" : [ [ "1", "I23", "F10", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Thalhuber",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I24",
@@ -2692,10 +2715,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1617903928"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|467291374"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2710,38 +2733,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1964478795"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|796786890"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Erika",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "3", "I23", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ], [ "65", "I29", "F15", "I28", 7 ] ],
+    "descendantsList" : [ [ "1", "I24", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "3", "I23", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ], [ "65", "I29", "F15", "I28", 7 ] ],
-    "descendantsList" : [ [ "1", "I24", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Erika",
-    "father" : "I22",
-    "mother" : "I23",
-    "maleLine" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
-    "nameLine" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
-    "parents" : "F10",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1960, 2, 14 ],
       "formattedDate" : "14.02.1960"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I23",
+    "maleLine" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
+    "nameLine" : [ [ "1", "I24", null, null, 1 ], [ "2", "I22", "F10", "I24", 2 ], [ "4", "I25", "F11", "I22", 3 ], [ "8", "I26", "F12", "I25", 4 ], [ "16", "I27", "F13", "I26", 5 ], [ "32", "I28", "F14", "I27", 6 ] ],
+    "father" : "I22",
+    "parents" : "F10",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I25",
@@ -2763,10 +2787,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|321680630"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|397465289"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2781,38 +2805,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|164663594"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|2088628734"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Karl",
     "children" : [ "I22", "I37" ],
+    "ancestorsList" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ], [ "17", "I29", "F15", "I28", 5 ] ],
+    "descendantsList" : [ [ "1", "I25", "F11", null, 1 ], [ "1.1", "I22", "F10", "I25", 2 ], [ "1.2", "I37", null, "I25", 2 ], [ "1.1.1", "I21", "F9", "I22", 3 ], [ "1.1.2", "I24", null, "I22", 3 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ], [ "17", "I29", "F15", "I28", 5 ] ],
-    "descendantsList" : [ [ "1", "I25", "F11", null, 1 ], [ "1.1", "I22", "F10", "I25", 2 ], [ "1.2", "I37", null, "I25", 2 ], [ "1.1.1", "I21", "F9", "I22", 3 ], [ "1.1.2", "I24", null, "I22", 3 ] ],
     "alternativeNames" : "",
     "givenName" : "Karl",
-    "father" : "I26",
-    "mother" : null,
-    "maleLine" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ] ],
-    "nameLine" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ] ],
-    "parents" : "F12",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1900, 1, 1 ],
       "formattedDate" : "before 1900"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ] ],
+    "nameLine" : [ [ "1", "I25", "F11", null, 1 ], [ "2", "I26", "F12", "I25", 2 ], [ "4", "I27", "F13", "I26", 3 ], [ "8", "I28", "F14", "I27", 4 ] ],
+    "father" : "I26",
+    "parents" : "F12",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I26",
@@ -2834,10 +2859,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|17529943"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1781420424"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2852,10 +2877,10 @@
       "value" : "5",
       "type" : "",
       "tag" : "NCHI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "NCHI|1911563076"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "NCHI|2067387546"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2870,10 +2895,10 @@
       "value" : "2",
       "type" : "",
       "tag" : "NMR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "NMR|2091165073"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "NMR|1750611970"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2888,38 +2913,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|451043027"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|374482637"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Edwin",
     "children" : [ "I25" ],
+    "ancestorsList" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ], [ "9", "I29", "F15", "I28", 4 ] ],
+    "descendantsList" : [ [ "1", "I26", "F12", null, 1 ], [ "1.1", "I25", "F11", "I26", 2 ], [ "1.1.1", "I22", "F10", "I25", 3 ], [ "1.1.2", "I37", null, "I25", 3 ], [ "1.1.1.1", "I21", "F9", "I22", 4 ], [ "1.1.1.2", "I24", null, "I22", 4 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ], [ "9", "I29", "F15", "I28", 4 ] ],
-    "descendantsList" : [ [ "1", "I26", "F12", null, 1 ], [ "1.1", "I25", "F11", "I26", 2 ], [ "1.1.1", "I22", "F10", "I25", 3 ], [ "1.1.2", "I37", null, "I25", 3 ], [ "1.1.1.1", "I21", "F9", "I22", 4 ], [ "1.1.1.2", "I24", null, "I22", 4 ] ],
     "alternativeNames" : "",
     "givenName" : "Edwin",
-    "father" : "I27",
-    "mother" : null,
-    "maleLine" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ] ],
-    "nameLine" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ] ],
-    "parents" : "F13",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1860, 1, 1 ],
       "formattedDate" : "about 1860"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ] ],
+    "nameLine" : [ [ "1", "I26", "F12", null, 1 ], [ "2", "I27", "F13", "I26", 2 ], [ "4", "I28", "F14", "I27", 3 ] ],
+    "father" : "I27",
+    "parents" : "F13",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I27",
@@ -2941,10 +2967,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1087467548"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|241735582"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -2959,38 +2985,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|810254657"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1002446797"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Jacobus",
     "children" : [ "I26" ],
+    "ancestorsList" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ], [ "5", "I29", "F15", "I28", 3 ] ],
+    "descendantsList" : [ [ "1", "I27", "F13", null, 1 ], [ "1.1", "I26", "F12", "I27", 2 ], [ "1.1.1", "I25", "F11", "I26", 3 ], [ "1.1.1.1", "I22", "F10", "I25", 4 ], [ "1.1.1.2", "I37", null, "I25", 4 ], [ "1.1.1.1.1", "I21", "F9", "I22", 5 ], [ "1.1.1.1.2", "I24", null, "I22", 5 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ], [ "5", "I29", "F15", "I28", 3 ] ],
-    "descendantsList" : [ [ "1", "I27", "F13", null, 1 ], [ "1.1", "I26", "F12", "I27", 2 ], [ "1.1.1", "I25", "F11", "I26", 3 ], [ "1.1.1.1", "I22", "F10", "I25", 4 ], [ "1.1.1.2", "I37", null, "I25", 4 ], [ "1.1.1.1.1", "I21", "F9", "I22", 5 ], [ "1.1.1.1.2", "I24", null, "I22", 5 ] ],
     "alternativeNames" : "",
     "givenName" : "Jacobus",
-    "father" : "I28",
-    "mother" : null,
-    "maleLine" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ] ],
-    "nameLine" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ] ],
-    "parents" : "F14",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1833, 1, 1 ],
       "formattedDate" : "estimated 1833"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ] ],
+    "nameLine" : [ [ "1", "I27", "F13", null, 1 ], [ "2", "I28", "F14", "I27", 2 ] ],
+    "father" : "I28",
+    "parents" : "F14",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I28",
@@ -3012,10 +3039,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1763324660"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|317831327"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3030,38 +3057,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1627844034"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|353538114"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Nikolaus",
     "children" : [ "I27" ],
+    "ancestorsList" : [ [ "1", "I28", "F14", null, 1 ], [ "3", "I29", "F15", "I28", 2 ] ],
+    "descendantsList" : [ [ "1", "I28", "F14", null, 1 ], [ "1.1", "I27", "F13", "I28", 2 ], [ "1.1.1", "I26", "F12", "I27", 3 ], [ "1.1.1.1", "I25", "F11", "I26", 4 ], [ "1.1.1.1.1", "I22", "F10", "I25", 5 ], [ "1.1.1.1.2", "I37", null, "I25", 5 ], [ "1.1.1.1.1.1", "I21", "F9", "I22", 6 ], [ "1.1.1.1.1.2", "I24", null, "I22", 6 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I28", "F14", null, 1 ], [ "3", "I29", "F15", "I28", 2 ] ],
-    "descendantsList" : [ [ "1", "I28", "F14", null, 1 ], [ "1.1", "I27", "F13", "I28", 2 ], [ "1.1.1", "I26", "F12", "I27", 3 ], [ "1.1.1.1", "I25", "F11", "I26", 4 ], [ "1.1.1.1.1", "I22", "F10", "I25", 5 ], [ "1.1.1.1.2", "I37", null, "I25", 5 ], [ "1.1.1.1.1.1", "I21", "F9", "I22", 6 ], [ "1.1.1.1.1.2", "I24", null, "I22", 6 ] ],
     "alternativeNames" : "",
     "givenName" : "Nikolaus",
-    "father" : null,
-    "mother" : "I29",
-    "maleLine" : [ [ "1", "I28", "F14", null, 1 ] ],
-    "nameLine" : [ [ "1", "I28", "F14", null, 1 ] ],
-    "parents" : "F15",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1810, 1, 1 ],
       "formattedDate" : "1810"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : "I29",
+    "maleLine" : [ [ "1", "I28", "F14", null, 1 ] ],
+    "nameLine" : [ [ "1", "I28", "F14", null, 1 ] ],
+    "father" : null,
+    "parents" : "F15",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I29",
@@ -3083,10 +3111,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Nohfelden, Sankt Wendel, Saarland, Deutschland",
-      "id" : "BIRT|2122639957"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|2065897996"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3101,10 +3129,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|683307194"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|2058487210"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3119,38 +3147,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1668168339"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1141405468"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "FRANTZ Eva",
     "children" : [ "I28" ],
+    "ancestorsList" : [ [ "1", "I29", "F15", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I29", "F15", null, 1 ], [ "1.1", "I28", "F14", "I29", 2 ], [ "1.1.1", "I27", "F13", "I28", 3 ], [ "1.1.1.1", "I26", "F12", "I27", 4 ], [ "1.1.1.1.1", "I25", "F11", "I26", 5 ], [ "1.1.1.1.1.1", "I22", "F10", "I25", 6 ], [ "1.1.1.1.1.2", "I37", null, "I25", 6 ], [ "1.1.1.1.1.1.1", "I21", "F9", "I22", 7 ], [ "1.1.1.1.1.1.2", "I24", null, "I22", 7 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I29", "F15", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I29", "F15", null, 1 ], [ "1.1", "I28", "F14", "I29", 2 ], [ "1.1.1", "I27", "F13", "I28", 3 ], [ "1.1.1.1", "I26", "F12", "I27", 4 ], [ "1.1.1.1.1", "I25", "F11", "I26", 5 ], [ "1.1.1.1.1.1", "I22", "F10", "I25", 6 ], [ "1.1.1.1.1.2", "I37", null, "I25", 6 ], [ "1.1.1.1.1.1.1", "I21", "F9", "I22", 7 ], [ "1.1.1.1.1.1.2", "I24", null, "I22", 7 ] ],
     "alternativeNames" : "",
     "givenName" : "Eva",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I29", "F15", null, 1 ] ],
-    "nameLine" : [ [ "1", "I29", "F15", null, 1 ] ],
-    "parents" : null,
-    "surname" : "Frantz",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Nohfelden, Sankt Wendel, Saarland, Deutschland",
     "birthDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Nohfelden, Sankt Wendel, Saarland, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I29", "F15", null, 1 ] ],
+    "nameLine" : [ [ "1", "I29", "F15", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Frantz",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I30",
@@ -3177,10 +3206,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1937161366"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|136616892"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3195,10 +3224,10 @@
       "value" : "kgl. preuß. & kaiserl. Generalfeldmarschall",
       "type" : "",
       "tag" : "OCCU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "OCCU|145898978"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "OCCU|1649492039"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3213,10 +3242,10 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|446309573"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1709599622"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3231,38 +3260,39 @@
       "value" : "Freiherr",
       "type" : "",
       "tag" : "TITL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "TITL|2045701509"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "TITL|778322281"
     } ],
     "associations" : [ ],
+    "occupations" : [ "OCCU|179757538", "OCCU|179757538" ],
     "name" : "VON STRADONITZ Erich, Karl",
     "children" : [ "I13" ],
+    "ancestorsList" : [ [ "1", "I30", "F16", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I30", "F16", null, 1 ], [ "1.1", "I13", "F5", "I30", 2 ], [ "1.1.1", "I17", "F6", "I13", 3 ], [ "1.1.2", "I9", "F18", "I13", 3 ], [ "1.1.3", "I1", "F1", "I13", 3 ], [ "1.1.1.1", "I6", null, "I17", 4 ], [ "1.1.3.1", "I10", "F9", "I1", 4 ], [ "1.1.3.2", "I11", "F4", "I1", 4 ], [ "1.1.3.2.1", "I7", null, "I11", 5 ], [ "1.1.3.2.2", "I8", null, "I11", 5 ], [ "1.1.3.2.3", "I3", null, "I11", 5 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I30", "F16", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I30", "F16", null, 1 ], [ "1.1", "I13", "F5", "I30", 2 ], [ "1.1.1", "I17", "F6", "I13", 3 ], [ "1.1.2", "I9", "F18", "I13", 3 ], [ "1.1.3", "I1", "F1", "I13", 3 ], [ "1.1.1.1", "I6", null, "I17", 4 ], [ "1.1.3.1", "I10", "F9", "I1", 4 ], [ "1.1.3.2", "I11", "F4", "I1", 4 ], [ "1.1.3.2.1", "I7", null, "I11", 5 ], [ "1.1.3.2.2", "I8", null, "I11", 5 ], [ "1.1.3.2.3", "I3", null, "I11", 5 ] ],
     "alternativeNames" : "FREIHERR VON STRADONITZ Erich, Karl",
     "givenName" : "Erich, Karl",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I30", "F16", null, 1 ] ],
-    "nameLine" : [ [ "1", "I30", "F16", null, 1 ] ],
-    "parents" : null,
-    "surname" : "von Stradonitz",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1855, 12, 23 ],
       "formattedDate" : "23.12.1855"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I30", "F16", null, 1 ] ],
+    "nameLine" : [ [ "1", "I30", "F16", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "von Stradonitz",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I31",
@@ -3284,10 +3314,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "BIRT|1060793378"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1787493659"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3302,10 +3332,10 @@
       "value" : "Schloss Harnekop bei Wriezen (Brandenburg)",
       "type" : "",
       "tag" : "PROP",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "PROP|654183178"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "PROP|1013322135"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3320,10 +3350,10 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1829355292"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|805662843"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3338,38 +3368,39 @@
       "value" : "Freifrau",
       "type" : "",
       "tag" : "TITL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "TITL|1661335037"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "TITL|1007395535"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "V. MUSTEROW Charlotte",
     "children" : [ "I13" ],
+    "ancestorsList" : [ [ "1", "I31", "F16", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I31", "F16", null, 1 ], [ "1.1", "I13", "F5", "I31", 2 ], [ "1.1.1", "I17", "F6", "I13", 3 ], [ "1.1.2", "I9", "F18", "I13", 3 ], [ "1.1.3", "I1", "F1", "I13", 3 ], [ "1.1.1.1", "I6", null, "I17", 4 ], [ "1.1.3.1", "I10", "F9", "I1", 4 ], [ "1.1.3.2", "I11", "F4", "I1", 4 ], [ "1.1.3.2.1", "I7", null, "I11", 5 ], [ "1.1.3.2.2", "I8", null, "I11", 5 ], [ "1.1.3.2.3", "I3", null, "I11", 5 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I31", "F16", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I31", "F16", null, 1 ], [ "1.1", "I13", "F5", "I31", 2 ], [ "1.1.1", "I17", "F6", "I13", 3 ], [ "1.1.2", "I9", "F18", "I13", 3 ], [ "1.1.3", "I1", "F1", "I13", 3 ], [ "1.1.1.1", "I6", null, "I17", 4 ], [ "1.1.3.1", "I10", "F9", "I1", 4 ], [ "1.1.3.2", "I11", "F4", "I1", 4 ], [ "1.1.3.2.1", "I7", null, "I11", 5 ], [ "1.1.3.2.2", "I8", null, "I11", 5 ], [ "1.1.3.2.3", "I3", null, "I11", 5 ] ],
     "alternativeNames" : "",
     "givenName" : "Charlotte",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I31", "F16", null, 1 ] ],
-    "nameLine" : [ [ "1", "I31", "F16", null, 1 ] ],
-    "parents" : null,
-    "surname" : "v. Musterow",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
     "birthDate" : {
       "timeStamp" : [ 1877, 5, 7 ],
       "formattedDate" : "07.05.1877"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I31", "F16", null, 1 ] ],
+    "nameLine" : [ [ "1", "I31", "F16", null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "v. Musterow",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   }, {
     "id" : "I32",
@@ -3391,10 +3422,10 @@
       "value" : "",
       "type" : "Bekenntnis zur Bisexualität",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "EVEN|254987971"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|22340208"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3409,10 +3440,10 @@
       "value" : "Updown Court, Windlesham in Surrey, England",
       "type" : "",
       "tag" : "PROP",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "PROP|1497506420"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "PROP|229810532"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3427,10 +3458,10 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|2039711519"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|372215297"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3445,10 +3476,10 @@
       "value" : "Sir",
       "type" : "",
       "tag" : "TITL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "TITL|905265101"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "TITL|2001947601"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3463,35 +3494,36 @@
       "value" : "Commander of the Order of the British Empire",
       "type" : "",
       "tag" : "TITL",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "TITL|749255526"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "TITL|1370644521"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "DWIGHT Reginald, Kenneth",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I32", "F17", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I32", "F17", null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I32", "F17", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I32", "F17", null, 1 ] ],
     "alternativeNames" : "JOHN Elton, JOHN Elton",
     "givenName" : "Reginald, Kenneth",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I32", "F17", null, 1 ] ],
     "nameLine" : [ [ "1", "I32", "F17", null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Dwight",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : true
   }, {
     "id" : "I33",
@@ -3513,10 +3545,10 @@
       "value" : "43-456-1963",
       "type" : "Kanadische Krankenversicherung",
       "tag" : "IDNO",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "IDNO|501803350"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "IDNO|1313232937"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3531,10 +3563,10 @@
       "value" : "Kanadier",
       "type" : "",
       "tag" : "NATI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "NATI|1953632774"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "NATI|213375712"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3549,35 +3581,36 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|457441496"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|1608572190"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "FURNISH David",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I33", "F17", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I33", "F17", null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I33", "F17", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I33", "F17", null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "David",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I33", "F17", null, 1 ] ],
     "nameLine" : [ [ "1", "I33", "F17", null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Furnish",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : true
   }, {
     "id" : "I34",
@@ -3599,35 +3632,36 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1024498076"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|884512358"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "LOPEZ Carla",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I34", "F18", null, 1 ] ],
+    "descendantsList" : [ [ "1", "I34", "F18", null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I34", "F18", null, 1 ] ],
-    "descendantsList" : [ [ "1", "I34", "F18", null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Carla",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I34", "F18", null, 1 ] ],
     "nameLine" : [ [ "1", "I34", "F18", null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Lopez",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : false
   }, {
     "id" : "I35",
@@ -3649,10 +3683,10 @@
       "value" : "Musiker",
       "type" : "",
       "tag" : "OCCU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "OCCU|1503026714"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "OCCU|116013771"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3667,10 +3701,10 @@
       "value" : "evangelisch",
       "type" : "",
       "tag" : "RELI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RELI|1651496752"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RELI|1606094629"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3685,10 +3719,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "RESI|1188056589"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|258647461"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3703,35 +3737,36 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|2142630706"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|2131827080"
     } ],
     "associations" : [ ],
+    "occupations" : [ "OCCU|-1217610886", "OCCU|-1217610886" ],
     "name" : "MUSTERMANN Max, Herbert",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I35", null, null, 1 ] ],
+    "descendantsList" : [ [ "1", "I35", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I35", null, null, 1 ] ],
-    "descendantsList" : [ [ "1", "I35", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Max, Herbert",
-    "father" : null,
+    "birthDate" : null,
+    "baptismDate" : null,
+    "deathDate" : null,
+    "birthPlace" : "",
+    "burialDate" : null,
     "mother" : null,
     "maleLine" : [ [ "1", "I35", null, null, 1 ] ],
     "nameLine" : [ [ "1", "I35", null, null, 1 ] ],
+    "father" : null,
     "parents" : null,
     "surname" : "Mustermann",
     "burialPlace" : "",
     "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "",
-    "birthDate" : null,
-    "deathDate" : null,
     "isMale" : true
   }, {
     "id" : "I36",
@@ -3753,10 +3788,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "BIRT|141723568"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|1973581585"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3771,10 +3806,10 @@
       "value" : "Musiker",
       "type" : "",
       "tag" : "OCCU",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "OCCU|1284898965"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "OCCU|34139508"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3789,10 +3824,10 @@
       "value" : "evangelisch",
       "type" : "",
       "tag" : "RELI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RELI|476726870"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RELI|2026799542"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3807,10 +3842,10 @@
       "value" : "",
       "type" : "",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Hamburg, Hamburg, Hamburg, Deutschland",
-      "id" : "RESI|1218730783"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|719667001"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3825,38 +3860,39 @@
       "value" : "M",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|672741903"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|163571761"
     } ],
     "associations" : [ ],
+    "occupations" : [ "OCCU|-1217610886", "OCCU|-1217610886" ],
     "name" : "MUSTERMANN Herbert",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I36", null, null, 1 ] ],
+    "descendantsList" : [ [ "1", "I36", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I36", null, null, 1 ] ],
-    "descendantsList" : [ [ "1", "I36", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Herbert",
-    "father" : null,
-    "mother" : null,
-    "maleLine" : [ [ "1", "I36", null, null, 1 ] ],
-    "nameLine" : [ [ "1", "I36", null, null, 1 ] ],
-    "parents" : null,
-    "surname" : "Mustermann",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Hamburg, Hamburg, Hamburg, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1905, 6, 11 ],
       "formattedDate" : "11.06.1905"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Hamburg, Hamburg, Hamburg, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I36", null, null, 1 ] ],
+    "nameLine" : [ [ "1", "I36", null, null, 1 ] ],
+    "father" : null,
+    "parents" : null,
+    "surname" : "Mustermann",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : true
   }, {
     "id" : "I37",
@@ -3878,10 +3914,10 @@
       "value" : "",
       "type" : "",
       "tag" : "BIRT",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
-      "id" : "BIRT|1720680876"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "BIRT|91229057"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3896,10 +3932,10 @@
       "value" : "",
       "type" : "",
       "tag" : "CHR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
-      "id" : "CHR|689529007"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "CHR|815410813"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3914,10 +3950,10 @@
       "value" : "evangelisch",
       "type" : "",
       "tag" : "RELI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RELI|1318250636"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RELI|1198513045"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -3932,38 +3968,39 @@
       "value" : "F",
       "type" : "",
       "tag" : "SEX",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "SEX|1118342191"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "SEX|886957658"
     } ],
     "associations" : [ ],
+    "occupations" : [ ],
     "name" : "MÜLLER Roswitha",
     "children" : [ ],
+    "ancestorsList" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ], [ "33", "I29", "F15", "I28", 6 ] ],
+    "descendantsList" : [ [ "1", "I37", null, null, 1 ] ],
     "birthLocation" : null,
     "baptismLocation" : null,
     "deathLocation" : null,
     "burialLocation" : null,
-    "ancestorsList" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ], [ "33", "I29", "F15", "I28", 6 ] ],
-    "descendantsList" : [ [ "1", "I37", null, null, 1 ] ],
     "alternativeNames" : "",
     "givenName" : "Roswitha",
-    "father" : "I25",
-    "mother" : null,
-    "maleLine" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
-    "nameLine" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
-    "parents" : "F11",
-    "surname" : "Müller",
-    "burialPlace" : "",
-    "deathPlace" : "",
-    "burialDate" : null,
-    "baptismDate" : null,
-    "birthPlace" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
     "birthDate" : {
       "timeStamp" : [ 1935, 6, 7 ],
       "formattedDate" : "07.06.1935"
     },
+    "baptismDate" : null,
     "deathDate" : null,
+    "birthPlace" : "Wenningen, Hochsauerlandkreis, Nordrhein-Westfalen, Deutschland",
+    "burialDate" : null,
+    "mother" : null,
+    "maleLine" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
+    "nameLine" : [ [ "1", "I37", null, null, 1 ], [ "2", "I25", "F11", "I37", 2 ], [ "4", "I26", "F12", "I25", 3 ], [ "8", "I27", "F13", "I26", 4 ], [ "16", "I28", "F14", "I27", 5 ] ],
+    "father" : "I25",
+    "parents" : "F11",
+    "surname" : "Müller",
+    "burialPlace" : "",
+    "deathPlace" : "",
     "isMale" : false
   } ],
   "families" : [ {
@@ -3972,22 +4009,22 @@
     "sources" : [ {
       "media" : [ ],
       "sourceId" : "S2",
-      "page" : "Vereinbarung F4",
-      "quality" : "UNKNOWN"
-    }, {
-      "media" : [ ],
-      "sourceId" : "S2",
-      "page" : "Vereinbarung F4",
-      "quality" : "UNKNOWN"
-    }, {
-      "media" : [ ],
-      "sourceId" : "S2",
       "page" : "Vereinbarung F2",
       "quality" : "UNKNOWN"
     }, {
       "media" : [ ],
       "sourceId" : "S2",
+      "page" : "Vereinbarung F4",
+      "quality" : "UNKNOWN"
+    }, {
+      "media" : [ ],
+      "sourceId" : "S2",
       "page" : "Vereinbarung F3",
+      "quality" : "UNKNOWN"
+    }, {
+      "media" : [ ],
+      "sourceId" : "S2",
+      "page" : "Vereinbarung F4",
       "quality" : "UNKNOWN"
     } ],
     "lastChange" : [ 2012, 5, 31, 15, 7, 42 ],
@@ -4010,10 +4047,10 @@
       "value" : "",
       "type" : "",
       "tag" : "ENGA",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Tempelhof, Berlin (West), Deutschland",
-      "id" : "ENGA|2043090942"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "ENGA|1612877025"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4033,10 +4070,10 @@
       "value" : "",
       "type" : "CIVIL",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "MARR|199816741"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1067049516"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4056,22 +4093,22 @@
       "value" : "",
       "type" : "RELI",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "MARR|1829595858"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|590113421"
     } ],
     "name" : "MUSTERMANN Max, Manfred & GABLER Erika",
     "children" : [ "I10", "I11" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1968, 9, 12 ],
       "formattedDate" : "12.09.1968"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I2",
-    "husband" : "I1",
-    "divorceDate" : null
+    "husband" : "I1"
   }, {
     "id" : "F2",
     "media" : [ ],
@@ -4091,22 +4128,22 @@
       "value" : "Y",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "MARR|1336849799"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1283441481"
     } ],
     "name" : "GABLER Franz-Xaver & FRIEDRICH Franziska",
     "children" : [ "I2", "I5" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I14",
-    "husband" : "I4",
-    "divorceDate" : null
+    "husband" : "I4"
   }, {
     "id" : "F3",
     "media" : [ ],
@@ -4115,12 +4152,12 @@
     "facts" : [ ],
     "name" : "MUSTERMANN Erwin & HÄBERLE Chantal",
     "children" : [ "I3" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : "I15",
-    "husband" : "I11",
-    "divorceDate" : null
+    "husband" : "I11"
   }, {
     "id" : "F4",
     "media" : [ ],
@@ -4140,10 +4177,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DIV",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Tempelhof, Berlin, Deutschland",
-      "id" : "DIV|1240665434"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DIV|214413385"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4158,10 +4195,10 @@
       "value" : "",
       "type" : "",
       "tag" : "DIVF",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Tempelhof, Berlin, Deutschland",
-      "id" : "DIVF|504142099"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "DIVF|1949929843"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4176,10 +4213,10 @@
       "value" : "Pilgerreise nach Rom",
       "type" : "",
       "tag" : "EVEN",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "EVEN|1157454755"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "EVEN|1993281013"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4194,10 +4231,10 @@
       "value" : "",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "MARR|2118503478"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1142488558"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4212,25 +4249,25 @@
       "value" : "",
       "type" : "Wohnort der Familie",
       "tag" : "RESI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "RESI|797804409"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "RESI|1978419420"
     } ],
     "name" : "MUSTERMANN Erwin & GUTEDEL Brigitte",
     "children" : [ "I7", "I8" ],
+    "marriageLocation" : null,
+    "divorceLocation" : "P29",
     "marriageDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
-    "divorceLocation" : "P29",
-    "marriageLocation" : null,
-    "wife" : "I16",
-    "husband" : "I11",
     "divorceDate" : {
       "timeStamp" : [ 2003, 10, 15 ],
       "formattedDate" : "15.10.2003"
-    }
+    },
+    "wife" : "I16",
+    "husband" : "I11"
   }, {
     "id" : "F5",
     "media" : [ ],
@@ -4239,12 +4276,12 @@
     "facts" : [ ],
     "name" : "MUSTERMANN Otto & STRADONITZ Maria",
     "children" : [ "I17", "I9", "I1" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : "I13",
-    "husband" : "I12",
-    "divorceDate" : null
+    "husband" : "I12"
   }, {
     "id" : "F6",
     "media" : [ ],
@@ -4264,22 +4301,22 @@
       "value" : "",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "MARR|1437812634"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1298591003"
     } ],
     "name" : "SCHÜCHTER Wilhelm & MUSTERMANN Mathilde",
     "children" : [ "I6" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I17",
-    "husband" : "I18",
-    "divorceDate" : null
+    "husband" : "I18"
   }, {
     "id" : "F7",
     "media" : [ ],
@@ -4299,22 +4336,22 @@
       "value" : "",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "MARR|2075999948"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1128853991"
     } ],
     "name" : "FREIWEIN Gerold & MUSTERMANN Mathilde",
     "children" : [ "I6" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1966, 2, 19 ],
       "formattedDate" : "19.02.1966"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I17",
-    "husband" : "I19",
-    "divorceDate" : null
+    "husband" : "I19"
   }, {
     "id" : "F8",
     "media" : [ ],
@@ -4334,22 +4371,22 @@
       "value" : "",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Köln, Köln, Nordrhein-Westfalen, Deutschland",
-      "id" : "MARR|734624241"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1077707757"
     } ],
     "name" : "FREIWEIN Gerold & MARQUARDT Brigitte",
     "children" : [ "I6" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1972, 10, 10 ],
       "formattedDate" : "10.10.1972"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I20",
-    "husband" : "I19",
-    "divorceDate" : null
+    "husband" : "I19"
   }, {
     "id" : "F9",
     "media" : [ ],
@@ -4369,22 +4406,22 @@
       "value" : "Y",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "MARR|1748800958"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1459722654"
     } ],
     "name" : "MÜLLER Friedhelm & MUSTERMANN Christiane",
     "children" : [ ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : null,
       "formattedDate" : ""
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I10",
-    "husband" : "I21",
-    "divorceDate" : null
+    "husband" : "I21"
   }, {
     "id" : "F10",
     "media" : [ ],
@@ -4404,10 +4441,10 @@
       "value" : "",
       "type" : "RELI",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "MARR|670863540"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|771074128"
     }, {
       "notes" : [ ],
       "media" : [ ],
@@ -4422,22 +4459,22 @@
       "value" : "",
       "type" : "CIVIL",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Sydney, , , Australien",
-      "id" : "MARR|900043225"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|691450816"
     } ],
     "name" : "MÜLLER Karl & THALHUBER Rosina",
     "children" : [ "I21", "I24" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1958, 7, 5 ],
       "formattedDate" : "05.07.1958"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I23",
-    "husband" : "I22",
-    "divorceDate" : null
+    "husband" : "I22"
   }, {
     "id" : "F11",
     "media" : [ ],
@@ -4446,12 +4483,12 @@
     "facts" : [ ],
     "name" : "MÜLLER Karl & ?",
     "children" : [ "I22", "I37" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : null,
-    "husband" : "I25",
-    "divorceDate" : null
+    "husband" : "I25"
   }, {
     "id" : "F12",
     "media" : [ ],
@@ -4471,19 +4508,19 @@
       "value" : "3",
       "type" : "",
       "tag" : "NCHI",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "",
-      "id" : "NCHI|1430483053"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "NCHI|221343456"
     } ],
     "name" : "MÜLLER Edwin & ?",
     "children" : [ "I25" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : null,
-    "husband" : "I26",
-    "divorceDate" : null
+    "husband" : "I26"
   }, {
     "id" : "F13",
     "media" : [ ],
@@ -4492,12 +4529,12 @@
     "facts" : [ ],
     "name" : "MÜLLER Jacobus & ?",
     "children" : [ "I26" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : null,
-    "husband" : "I27",
-    "divorceDate" : null
+    "husband" : "I27"
   }, {
     "id" : "F14",
     "media" : [ ],
@@ -4506,12 +4543,12 @@
     "facts" : [ ],
     "name" : "MÜLLER Nikolaus & ?",
     "children" : [ "I27" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : null,
-    "husband" : "I28",
-    "divorceDate" : null
+    "husband" : "I28"
   }, {
     "id" : "F15",
     "media" : [ ],
@@ -4520,12 +4557,12 @@
     "facts" : [ ],
     "name" : "? & FRANTZ Eva",
     "children" : [ "I28" ],
-    "marriageDate" : null,
-    "divorceLocation" : null,
     "marriageLocation" : null,
+    "divorceLocation" : null,
+    "marriageDate" : null,
+    "divorceDate" : null,
     "wife" : "I29",
-    "husband" : null,
-    "divorceDate" : null
+    "husband" : null
   }, {
     "id" : "F16",
     "media" : [ ],
@@ -4565,22 +4602,22 @@
       "value" : "",
       "type" : "CIVIL",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Wriezen,, Brandenburg, Deutschland",
-      "id" : "MARR|56016253"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1252286380"
     } ],
     "name" : "VON STRADONITZ Erich, Karl & V. MUSTEROW Charlotte",
     "children" : [ "I13" ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1892, 6, 28 ],
       "formattedDate" : "28.06.1892"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I31",
-    "husband" : "I30",
-    "divorceDate" : null
+    "husband" : "I30"
   }, {
     "id" : "F17",
     "media" : [ ],
@@ -4600,22 +4637,22 @@
       "value" : "",
       "type" : "CIVIL",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Windsor, Berkshire, , England",
-      "id" : "MARR|1306031458"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|1290038902"
     } ],
     "name" : "DWIGHT Reginald, Kenneth & FURNISH David",
     "children" : [ ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 2005, 5, 21 ],
       "formattedDate" : "21.05.2005"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I33",
-    "husband" : "I32",
-    "divorceDate" : null
+    "husband" : "I32"
   }, {
     "id" : "F18",
     "media" : [ ],
@@ -4635,22 +4672,22 @@
       "value" : "",
       "type" : "",
       "tag" : "MARR",
-      "agency" : "",
-      "quality" : "UNKNOWN",
       "placeString" : "Grabow, , Mecklenburg-Vorpommern, Deutschland",
-      "id" : "MARR|1625013433"
+      "quality" : "UNKNOWN",
+      "agency" : "",
+      "id" : "MARR|611737096"
     } ],
     "name" : "MUSTERMANN Hans & LOPEZ Carla",
     "children" : [ ],
+    "marriageLocation" : null,
+    "divorceLocation" : null,
     "marriageDate" : {
       "timeStamp" : [ 1965, 1, 1 ],
       "formattedDate" : "1965"
     },
-    "divorceLocation" : null,
-    "marriageLocation" : null,
+    "divorceDate" : null,
     "wife" : "I34",
-    "husband" : "I9",
-    "divorceDate" : null
+    "husband" : "I9"
   } ],
   "occupations" : [ {
     "id" : "OCCU|-2093439980",
