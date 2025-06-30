@@ -64,16 +64,6 @@ function viewFamilyDetails(family) {
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Familien</span>
-                    <Button
-                        icon="pi pi-refresh"
-                        class="p-button-text p-button-sm"
-                        v-tooltip.left="'Liste neu laden'"
-                        @click="
-                            () => {
-                                console.log('Reload triggered');
-                            }
-                        "
-                    />
                 </div>
             </template>
 

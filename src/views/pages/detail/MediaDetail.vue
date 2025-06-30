@@ -39,6 +39,7 @@ watch(mediaIdFromRoute, (newId) => {
         fetchAndSetMedia(newId);
     }
 });
+
 </script>
 
 <template>
