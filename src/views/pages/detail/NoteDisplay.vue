@@ -9,7 +9,9 @@ import TabPanel from 'primevue/tabpanel';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import router from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
-
+import MediaTab from '@/views/pages/tabs/MediaTab.vue';
+import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
+import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 
 const props = defineProps({
     note: {
@@ -25,9 +27,7 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 const enrichedNoteData = computed(() => {
     const enrichedNote = {
         ...noteData.value,
-        displayPrimaryImageUrl: noteData.value.resolvedMedia?.find(m => m.isImage)?.relativePath
-            ? `/data/${noteData.value.resolvedMedia.find(m => m.isImage).relativePath}`
-            : null
+        displayPrimaryImageUrl: noteData.value.resolvedMedia?.find((m) => m.isImage)?.relativePath ? `/data/${noteData.value.resolvedMedia.find((m) => m.isImage).relativePath}` : null
     };
 
     return enrichedNote;
@@ -80,13 +80,7 @@ const hasAnyReferences = computed(() => {
     const refs = props.note.noteReferences;
     if (!refs) return false;
 
-    return (refs.individuals?.length > 0) ||
-        (refs.families?.length > 0) ||
-        (refs.media?.length > 0) ||
-        (refs.sources?.length > 0) ||
-        (refs.locations?.length > 0) ||
-        (refs.repositories?.length > 0) ||
-        (refs.occupations?.length > 0);
+    return refs.individuals?.length > 0 || refs.families?.length > 0 || refs.media?.length > 0 || refs.sources?.length > 0 || refs.locations?.length > 0 || refs.repositories?.length > 0 || refs.occupations?.length > 0;
 });
 </script>
 
@@ -99,9 +93,7 @@ const hasAnyReferences = computed(() => {
                 <div class="flex flex-col gap-4 h-full">
                     <!-- Note Title -->
                     <div class="flex flex-col text-center md:text-left mt-4">
-                        <div class="font-semibold uppercase text-2xl leading-8">
-                            Notiz
-                        </div>
+                        <div class="font-semibold uppercase text-2xl leading-8">Notiz</div>
                         <div class="font-normal text-2xl leading-8">
                             {{ enrichedNoteData.id }}
                         </div>
@@ -116,16 +108,6 @@ const hasAnyReferences = computed(() => {
                             </p>
                         </div>
                     </div>
-
-                    <!-- Image Preview -->
-                    <div v-if="enrichedNoteData.displayPrimaryImageUrl" class="mt-4">
-                        <Image
-                            :src="enrichedNoteData.displayPrimaryImageUrl"
-                            alt="Primäres Bild der Notiz"
-                            imageClass="w-full rounded-lg"
-                            preview
-                        />
-                    </div>
                 </div>
             </div>
 
@@ -138,40 +120,35 @@ const hasAnyReferences = computed(() => {
                     <TabList>
                         <Tab value="0">Inhalt</Tab>
                         <Tab value="1">Referenzen</Tab>
-                        <Tab value="2">Quellen</Tab>
-                        <Tab value="3">Medien</Tab>
+                        <Tab value="2">Medien</Tab>
+                        <Tab value="3">Quellen</Tab>
+                        <Tab value="4">Notizen</Tab>
                     </TabList>
 
-                    <TabPanel class="pt-3" value="0">
-                        <h3>Notiz-Inhalt</h3>
+                    <TabPanel value="0" class="pt-3 mt-2">
+                        <h3 class="mb-2">Notiz-Inhalt</h3>
                         <div class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
                             {{ enrichedNoteData.text || 'Kein Text verfügbar.' }}
                         </div>
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="1">
-                        <h3>Wo diese Notiz referenziert wird</h3>
+                    <TabPanel value="1" class="pt-3 mt-2">
+                        <h3 class="mb-2">Referenzen</h3>
 
                         <div v-if="hasAnyReferences" class="space-y-4">
                             <!-- Personen-Referenzen -->
                             <template v-for="individual in props.note.noteReferences?.individuals || []" :key="individual.id">
-                                <div v-for="reason in individual.referenceReasons" :key="`${individual.id}-${reason}`"
-                                     class="p-4 border rounded-lg">
+                                <div v-for="reason in individual.referenceReasons" :key="`${individual.id}-${reason}`" class="p-4 border rounded-lg">
                                     <div class="flex justify-between items-start mb-2">
                                         <span class="font-medium">{{ reason }}</span>
                                         <span class="text-sm text-gray-500">Person</span>
                                     </div>
 
                                     <div class="mb-2">
-                                        <a @click="navigateToIndividual(individual.id)"
-                                           class="text-primary-600 hover:underline cursor-pointer font-medium">
-                                            {{ individual.givenName }} {{ individual.surname }}
-                                        </a>
+                                        <a @click="navigateToIndividual(individual.id)" class="link font-medium"> {{ individual.givenName }} {{ individual.surname }} </a>
                                     </div>
 
-                                    <p v-if="individual.birthDate?.formattedDate" class="text-sm text-gray-600 mb-1">
-                                        Geboren: {{ individual.birthDate.formattedDate }}
-                                    </p>
+                                    <p v-if="individual.birthDate?.formattedDate" class="text-sm text-gray-600 mb-1">Geboren: {{ individual.birthDate.formattedDate }}</p>
                                     <p v-if="individual.birthPlace" class="text-sm text-gray-500">
                                         {{ individual.birthPlace }}
                                     </p>
@@ -180,106 +157,82 @@ const hasAnyReferences = computed(() => {
 
                             <!-- Familien-Referenzen -->
                             <template v-for="family in props.note.noteReferences?.families || []" :key="family.id">
-                                <div v-for="reason in family.referenceReasons" :key="`${family.id}-${reason}`"
-                                     class="p-4 border rounded-lg">
+                                <div v-for="reason in family.referenceReasons" :key="`${family.id}-${reason}`" class="p-4 border rounded-lg">
                                     <div class="flex justify-between items-start mb-2">
                                         <span class="font-medium">{{ reason }}</span>
                                         <span class="text-sm text-gray-500">Familie</span>
                                     </div>
 
                                     <div class="mb-2">
-                                        <a @click="navigateToFamily(family.id)"
-                                           class="text-primary-600 hover:underline cursor-pointer font-medium">
+                                        <a @click="navigateToFamily(family.id)" class="link font-medium">
                                             {{ family.name || `Familie ${family.id}` }}
                                         </a>
                                     </div>
 
-                                    <p v-if="family.marriageDate?.formattedDate" class="text-sm text-gray-600 mb-1">
-                                        Eheschließung: {{ family.marriageDate.formattedDate }}
-                                    </p>
-                                    <p v-if="family.children?.length" class="text-sm text-gray-500">
-                                        {{ family.children.length }} Kinder
-                                    </p>
+                                    <p v-if="family.marriageDate?.formattedDate" class="text-sm text-gray-600 mb-1">Eheschließung: {{ family.marriageDate.formattedDate }}</p>
+                                    <p v-if="family.children?.length" class="text-sm text-gray-500">{{ family.children.length }} Kinder</p>
                                 </div>
                             </template>
 
                             <!-- Medien-Referenzen -->
-                            <div v-for="media in props.note.noteReferences?.media || []" :key="media.id"
-                                 class="p-4 border rounded-lg">
+                            <div v-for="media in props.note.noteReferences?.media || []" :key="media.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Medium</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToMedia(media.id)"
-                                       class="text-primary-600 hover:underline cursor-pointer font-medium">
+                                    <a @click="navigateToMedia(media.id)" class="link font-medium">
                                         {{ media.title || 'Unbenanntes Medium' }}
                                     </a>
                                 </div>
 
-                                <p v-if="media.format" class="text-sm text-gray-600 mb-1">
-                                    Format: {{ media.format }}
-                                </p>
-                                <p v-if="media.type" class="text-sm text-gray-500">
-                                    Typ: {{ media.type }}
-                                </p>
+                                <p v-if="media.format" class="text-sm text-gray-600 mb-1">Format: {{ media.format }}</p>
+                                <p v-if="media.type" class="text-sm text-gray-500">Typ: {{ media.type }}</p>
                             </div>
 
                             <!-- Quellen-Referenzen -->
-                            <div v-for="source in props.note.noteReferences?.sources || []" :key="source.id"
-                                 class="p-4 border rounded-lg">
+                            <div v-for="source in props.note.noteReferences?.sources || []" :key="source.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Quelle</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToSource(source.id)"
-                                       class="text-primary-600 hover:underline cursor-pointer font-medium">
+                                    <a @click="navigateToSource(source.id)" class="link font-medium">
                                         {{ source.title || 'Unbenannte Quelle' }}
                                     </a>
                                 </div>
 
-                                <p v-if="source.author" class="text-sm text-gray-600 mb-1">
-                                    Autor: {{ source.author }}
-                                </p>
-                                <p v-if="source.publication" class="text-sm text-gray-500">
-                                    Publikation: {{ source.publication }}
-                                </p>
+                                <p v-if="source.author" class="text-sm text-gray-600 mb-1">Autor: {{ source.author }}</p>
+                                <p v-if="source.publication" class="text-sm text-gray-500">Publikation: {{ source.publication }}</p>
                             </div>
 
                             <!-- Orte-Referenzen -->
-                            <div v-for="location in props.note.noteReferences?.locations || []" :key="location.id"
-                                 class="p-4 border rounded-lg">
+                            <div v-for="location in props.note.noteReferences?.locations || []" :key="location.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Ort</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToLocation(location.id)"
-                                       class="text-primary-600 hover:underline cursor-pointer font-medium">
+                                    <a @click="navigateToLocation(location.id)" class="link font-medium">
                                         {{ location.name || 'Unbenannter Ort' }}
                                     </a>
                                 </div>
 
-                                <p v-if="location.latitude && location.longitude" class="text-sm text-gray-500">
-                                    Koordinaten: {{ location.latitude }}, {{ location.longitude }}
-                                </p>
+                                <p v-if="location.latitude && location.longitude" class="text-sm text-gray-500">Koordinaten: {{ location.latitude }}, {{ location.longitude }}</p>
                             </div>
 
                             <!-- Repository-Referenzen -->
-                            <div v-for="repository in props.note.noteReferences?.repositories || []" :key="repository.id"
-                                 class="p-4 border rounded-lg">
+                            <div v-for="repository in props.note.noteReferences?.repositories || []" :key="repository.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Repository</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToRepository(repository.id)"
-                                       class="text-primary-600 hover:underline cursor-pointer font-medium">
+                                    <a @click="navigateToRepository(repository.id)" class="link font-medium">
                                         {{ repository.name || 'Unbenanntes Repository' }}
                                     </a>
                                 </div>
@@ -290,8 +243,7 @@ const hasAnyReferences = computed(() => {
                             </div>
 
                             <!-- Berufe-Referenzen -->
-                            <div v-for="occupation in props.note.noteReferences?.occupations || []" :key="occupation.id"
-                                 class="p-4 border rounded-lg">
+                            <div v-for="occupation in props.note.noteReferences?.occupations || []" :key="occupation.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Beruf</span>
@@ -301,69 +253,23 @@ const hasAnyReferences = computed(() => {
                                     <span class="font-medium">{{ occupation.occupationName || 'Unbenannter Beruf' }}</span>
                                 </div>
 
-                                <p class="text-sm text-gray-500">
-                                    Anzahl Personen: {{ occupation.count || 0 }}
-                                </p>
+                                <p class="text-sm text-gray-500">Anzahl Personen: {{ occupation.count || 0 }}</p>
                             </div>
                         </div>
 
                         <p v-else class="text-gray-600">Diese Notiz wird nirgendwo referenziert.</p>
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="2">
-                        <h3>Quellen</h3>
-                        <div v-if="enrichedNoteData.resolvedSources && enrichedNoteData.resolvedSources.length > 0">
-                            <div class="space-y-4">
-                                <div v-for="sourceRef in enrichedNoteData.resolvedSources" :key="`${sourceRef.sourceId}-${sourceRef.page || 'no-page'}`"
-                                     class="border rounded-lg p-4">
-                                    <h4 class="font-medium mb-2">{{ sourceRef.sourceObject?.title || 'Unbenannte Quelle' }}</h4>
-
-                                    <p v-if="sourceRef.page" class="text-sm text-gray-600 mb-1">
-                                        <strong>Seite:</strong> {{ sourceRef.page }}
-                                    </p>
-                                    <p v-if="sourceRef.textFromCitation" class="text-sm text-gray-600 mb-1">
-                                        <strong>Zitat:</strong> {{ sourceRef.textFromCitation }}
-                                    </p>
-                                    <p v-if="sourceRef.sourceObject?.author" class="text-sm text-gray-600 mb-1">
-                                        <strong>Autor:</strong> {{ sourceRef.sourceObject.author }}
-                                    </p>
-                                    <p v-if="sourceRef.sourceObject?.publication" class="text-sm text-gray-600 mb-1">
-                                        <strong>Publikation:</strong> {{ sourceRef.sourceObject.publication }}
-                                    </p>
-
-                                    <span class="inline-block px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs rounded">
-                                        {{ sourceRef.quality || 'UNKNOWN' }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <p v-else class="text-gray-600">Keine Quellen verzeichnet.</p>
+                    <TabPanel value="2" class="pt-3 mt-2">
+                        <MediaTab :media="note.displayMedia" />
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="3">
-                        <h3>Medien</h3>
-                        <div v-if="enrichedNoteData.resolvedMedia && enrichedNoteData.resolvedMedia.length > 0">
-                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                                <div v-for="media in enrichedNoteData.resolvedMedia" :key="media.id"
-                                     class="border rounded-lg p-4">
-                                    <div v-if="media.isImage && media.relativePath" class="mb-3">
-                                        <img :src="`/data/${media.relativePath}`" :alt="media.title"
-                                             class="w-full h-48 object-cover rounded-lg">
-                                    </div>
-                                    <h4 class="font-medium mb-2">{{ media.title || 'Unbenanntes Medium' }}</h4>
-                                    <p v-if="media.format" class="text-sm text-gray-600 mb-1">
-                                        <strong>Format:</strong> {{ media.format }}
-                                    </p>
-                                    <p v-if="media.type" class="text-sm text-gray-600 mb-1">
-                                        <strong>Typ:</strong> {{ media.type }}
-                                    </p>
-                                    <p v-if="media.relativePath" class="text-sm text-gray-600">
-                                        <strong>Pfad:</strong> {{ media.relativePath }}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <p v-else class="text-gray-600">Keine Medien verzeichnet.</p>
+                    <TabPanel class="pt-3 mt-2" value="3">
+                        <SourcesTab :sources="note.displaySources" />
+                    </TabPanel>
+
+                    <TabPanel value="4" class="pt-3 mt-2">
+                        <NotesTab :notes="note.displayNotes" />
                     </TabPanel>
                 </Tabs>
             </div>

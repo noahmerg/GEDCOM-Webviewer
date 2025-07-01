@@ -6,10 +6,13 @@ import Tabs from 'primevue/tabs';
 import TabList from 'primevue/tablist';
 import Tab from 'primevue/tab';
 import TabPanel from 'primevue/tabpanel';
-import { Map, TileLayer, Marker } from 'leaflet'
-import 'leaflet/dist/leaflet.css'
+import { Map, TileLayer, Marker } from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { onMounted, ref, computed } from 'vue';
 import router from '@/router/index.js';
+import MediaTab from '@/views/pages/tabs/MediaTab.vue';
+import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
+import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
@@ -76,20 +79,16 @@ const researchLinks = computed(() => [
 ]);
 
 const geocode = async (place) => {
-    const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`
-    )
-    const data = await response.json()
-    return data[0] ? [parseFloat(data[0].lat), parseFloat(data[0].lon)] : null
-}
+    const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`);
+    const data = await response.json();
+    return data[0] ? [parseFloat(data[0].lat), parseFloat(data[0].lon)] : null;
+};
 
 onMounted(async () => {
     console.log(locationName.value);
     console.log(locationCoords.value);
 
-    const coords = (Math.sign(locationCoords.value[0]) !== 0 && Math.sign(locationCoords.value[1]) !== 0)
-        ? locationCoords.value
-        : await geocode(locationName.value);
+    const coords = Math.sign(locationCoords.value[0]) !== 0 && Math.sign(locationCoords.value[1]) !== 0 ? locationCoords.value : await geocode(locationName.value);
 
     const map = new Map('map').setView(coords, 13);
 
@@ -99,8 +98,8 @@ onMounted(async () => {
 
     new Marker(coords).addTo(map);
 
-    console.log('coords', coords)
-})
+    console.log('coords', coords);
+});
 
 const detailFields = [
     { label: 'Breitengrad', key: 'latitude' },
@@ -109,7 +108,7 @@ const detailFields = [
 
 const formatFieldValue = (value) => {
     if (value === null || value === undefined || value === '') {
-        return '–';
+        return '-';
     }
     return value;
 };
@@ -126,17 +125,17 @@ function navigateToEntity(entityId, entityType) {
 
 function getFactTypeLabel(tag) {
     const tagLabels = {
-        'BIRT': 'Geburt',
-        'DEAT': 'Tod',
-        'MARR': 'Heirat',
-        'DIV': 'Scheidung',
-        'BURI': 'Bestattung',
-        'RESI': 'Wohnort',
-        'OCCU': 'Beruf',
-        'EDUC': 'Bildung',
-        'EVEN': 'Ereignis',
-        'ENGA': 'Verlobung',
-        'DIVF': 'Scheidungsantrag'
+        BIRT: 'Geburt',
+        DEAT: 'Tod',
+        MARR: 'Heirat',
+        DIV: 'Scheidung',
+        BURI: 'Bestattung',
+        RESI: 'Wohnort',
+        OCCU: 'Beruf',
+        EDUC: 'Bildung',
+        EVEN: 'Ereignis',
+        ENGA: 'Verlobung',
+        DIVF: 'Scheidungsantrag'
     };
     return tagLabels[tag] || tag;
 }
@@ -173,11 +172,7 @@ function getFactTypeLabel(tag) {
                     <div class="flex flex-col mt-6">
                         <h4 class="text-lg font-semibold mb-2">Karten</h4>
                         <div class="flex flex-col gap-2">
-                            <a v-for="link in mapLinks"
-                               :key="link.label"
-                               :href="link.url"
-                               target="_blank"
-                               class="text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">
+                            <a v-for="link in mapLinks" :key="link.label" :href="link.url" target="_blank" class="link">
                                 {{ link.label }}
                             </a>
                         </div>
@@ -187,11 +182,7 @@ function getFactTypeLabel(tag) {
                     <div class="flex flex-col mt-6">
                         <h4 class="text-lg font-semibold mb-2">Recherche</h4>
                         <div class="flex flex-col gap-2">
-                            <a v-for="link in researchLinks"
-                               :key="link.label"
-                               :href="link.url"
-                               target="_blank"
-                               class="text-primary-600 dark:text-primary-400 hover:underline cursor-pointer">
+                            <a v-for="link in researchLinks" :key="link.label" :href="link.url" target="_blank" class="link">
                                 {{ link.label }}
                             </a>
                         </div>
@@ -208,55 +199,52 @@ function getFactTypeLabel(tag) {
                     <TabList>
                         <Tab value="0">Karte</Tab>
                         <Tab value="1">Referenzen</Tab>
-                        <Tab value="2">Quellen</Tab>
-                        <Tab value="3">Notizen</Tab>
+                        <Tab value="2">Medien</Tab>
+                        <Tab value="3">Quellen</Tab>
+                        <Tab value="4">Notizen</Tab>
                     </TabList>
 
-                    <TabPanel class="pt-3" value="0">
-                        <h3>Karte</h3>
-                        <div id="map" style="height: 400px; border-radius: 8px;"></div>
+                    <TabPanel value="0" class="pt-3 mt-2">
+                        <h3 class="mb-2">Karte</h3>
+                        <div id="map" style="height: 400px; border-radius: 8px"></div>
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="1">
-                        <h3>Referenzen</h3>
-                        <div v-if="props.location.locationReferences && props.location.locationReferences.length > 0">
-                            <div v-for="reference in props.location.locationReferences" :key="reference.id" class="mb-4 p-4 border rounded-lg">
-                                <div class="flex justify-between items-start mb-2">
-                                    <span class="font-medium">{{ getFactTypeLabel(reference.tag) }}</span>
-                                    <span class="text-sm text-gray-500">{{ reference.date?.formattedDate || '–' }}</span>
-                                </div>
+                    <TabPanel value="1" class="pt-3 mt-2">
+                        <h3 class="mb-2">Referenzen</h3>
+                        <div v-if="props.location.locationReferences?.length > 0">
+                            <div class="space-y-4">
+                                <div v-for="reference in props.location.locationReferences" :key="reference.id" class="mb-4 p-4 border rounded-lg">
+                                    <h4 class="font-normal mb-0">
+                                        <strong>{{ getFactTypeLabel(reference.tag) }}: </strong>
+                                        <a v-if="reference.parentEntity" @click="navigateToEntity(reference.parentEntity.id, reference.entityType)" class="link font-medium">
+                                            <span v-if="reference.parentEntity.name">{{ reference.parentEntity.name }}</span>
+                                            <span v-else>{{ reference.parentEntity.givenName }} {{ reference.parentEntity.surname }}</span>
+                                        </a>
+                                        <span v-else class="text-gray-500 italic">Unbekannte Entität ({{ reference.parent }})</span>
+                                    </h4>
 
-                                <!-- Verknüpfte Person/Familie -->
-                                <div v-if="reference.parentEntity" class="mb-2">
-                                    <a @click="navigateToEntity(reference.parentEntity.id, reference.entityType)"
-                                       class="text-primary-600 hover:underline cursor-pointer font-medium">
-                                        <span v-if="reference.parentEntity.name">{{ reference.parentEntity.name }}</span>
-                                        <span v-else>{{ reference.parentEntity.givenName }} {{ reference.parentEntity.surname }}</span>
-                                    </a>
-                                </div>
+                                    <!-- Datum -->
+                                    <p v-if="reference.date?.formattedDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ reference.date?.formattedDate || '-' }}</p>
 
-                                <!-- Falls Parent Entity nicht gefunden wurde -->
-                                <div v-else class="mb-2">
-                                    <span class="text-gray-500 italic">Unbekannte Entität ({{ reference.parent }})</span>
+                                    <!-- Zusätzliche Details -->
+                                    <p v-if="reference.value" class="text-sm text-gray-600 mb-1">{{ reference.value }}</p>
+                                    <p v-if="reference.type" class="text-sm text-gray-500">{{ reference.type }}</p>
                                 </div>
-
-                                <!-- Zusätzliche Details -->
-                                <p v-if="reference.value" class="text-sm text-gray-600 mb-1">{{ reference.value }}</p>
-                                <p v-if="reference.placeString" class="text-sm text-gray-500">{{ reference.placeString }}</p>
-                                <p v-if="reference.type" class="text-sm text-gray-500">{{ reference.type }}</p>
                             </div>
                         </div>
-                        <p v-else class="text-gray-600">Keine Referenzen verzeichnet.</p>
+                        <p v-else class="text-center p-4 text-gray-500">Keine Referenzen für diesen Ort erfasst.</p>
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="2">
-                        <h3>Quellen</h3>
-                        <p class="text-gray-600">Keine Quellen verzeichnet.</p>
+                    <TabPanel value="2" class="pt-3 mt-2">
+                        <MediaTab :media="location.displayMedia" />
                     </TabPanel>
 
-                    <TabPanel class="pt-3" value="3">
-                        <h3>Notizen</h3>
-                        <p class="text-gray-600">Keine Notizen verzeichnet.</p>
+                    <TabPanel value="3" class="pt-3 mt-2">
+                        <SourcesTab :sources="location.displaySources" />
+                    </TabPanel>
+
+                    <TabPanel value="4" class="pt-3 mt-2">
+                        <NotesTab :notes="location.displayNotes" />
                     </TabPanel>
                 </Tabs>
             </div>
