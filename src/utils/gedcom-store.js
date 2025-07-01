@@ -217,10 +217,10 @@ function createGedcomStore() {
         }
 
         // Hole alle Kinder dieser Elternfamilie und filtere das Individuum selbst heraus
-        const siblingIds = parentsFamily.children.filter(childId => childId !== individualId);
+        const siblingIds = parentsFamily.children.filter((childId) => childId !== individualId);
 
         // Wandle die IDs der Geschwister in vollständige Individuenobjekte um
-        return siblingIds.map(id => store.getIndividualById(id)).filter(Boolean); // filter(Boolean) entfernt null/undefined, falls eine ID nicht auflösbar ist
+        return siblingIds.map((id) => store.getIndividualById(id)).filter(Boolean); // filter(Boolean) entfernt null/undefined, falls eine ID nicht auflösbar ist
     };
 
     store.getFamiliesAsSpouse = (individualId) => {
@@ -423,6 +423,11 @@ function createGedcomStore() {
         return store.getResolvedNotesForEntity(media);
     };
 
+    store.getMediaForMedia = (mediaId) => {
+        const media = store.getMediaById(mediaId);
+        return store.getResolvedMediaForEntity(media);
+    };
+
     store.getSourcesForMedia = (mediaId) => {
         const media = store.getMediaById(mediaId);
         return store.getResolvedSourcesForEntity(media);
@@ -453,6 +458,11 @@ function createGedcomStore() {
     store.getNotesForOccupation = (occupationId) => {
         const occupation = store.getOccupationById(occupationId);
         return store.getResolvedNotesForEntity(occupation);
+    };
+
+    store.getMediaForOccupation = (occupationId) => {
+        const occupation = store.getOccupationById(occupationId);
+        return store.getResolvedMediaForEntity(occupation);
     };
 
     store.getSourcesForOccupation = (occupationId) => {
@@ -492,6 +502,11 @@ function createGedcomStore() {
         return store.getResolvedMediaForEntity(source);
     };
 
+    store.getSourcesForSource = (sourceId) => {
+        const source = store.getSourceById(sourceId);
+        return store.getResolvedSourcesForEntity(source);
+    };
+
     store.getPrimaryImageOfSource = (sourceId) => {
         const source = store.getSourceById(sourceId);
         return store.getResolvedPrimaryImageForEntity(source);
@@ -503,6 +518,22 @@ function createGedcomStore() {
             return store.getRepositoryById(source.repository);
         }
         return undefined;
+    };
+
+    // ---- Note-Getter ----
+    store.getNotesForNote = (noteId) => {
+        const note = store.getNoteById(noteId);
+        return store.getResolvedNotesForEntity(note);
+    };
+
+    store.getMediaForNote = (noteId) => {
+        const note = store.getNoteById(noteId);
+        return store.getResolvedMediaForEntity(note);
+    };
+
+    store.getSourcesForNote = (noteId) => {
+        const note = store.getNoteById(noteId);
+        return store.getResolvedSourcesForEntity(note);
     };
 
     // ---- Aktionen ----
