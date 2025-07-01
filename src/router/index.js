@@ -220,4 +220,33 @@ const router = createRouter({
     ]
 });
 
+/**
+ * Generiert ein Vue Router-Routenobjekt für die Navigation.
+ * @param {string} entityId - Die ID der Entität.
+ * @param {string} entityType - Der Typ der Entität (z.B. 'individual', 'location').
+ * @returns {object} Ein gültiges Routenobjekt für <RouterLink> oder ein leeres Objekt.
+ */
+export function generateRoute(entityId, entityType) {
+    if (!entityId || !entityType) return {};
+
+    const routeMap = {
+        individual: 'IndividualDetail',
+        family: 'FamilyDetail',
+        location: 'LocationDetail',
+        media: 'MediaDetail',
+        occupation: 'OccupationDetail',
+        source: 'SourceDetail',
+        repository: 'RepositoryDetail',
+        note: 'NoteDetail'
+    };
+
+    const routeName = routeMap[entityType.toLowerCase()];
+    if (routeName) {
+        return { name: routeName, params: { id: entityId } };
+    }
+
+    console.warn(`Unbekannter Entitätstyp für Navigation: ${entityType}`);
+    return {};
+}
+
 export default router;
