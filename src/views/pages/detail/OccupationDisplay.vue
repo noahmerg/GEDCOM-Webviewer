@@ -6,10 +6,10 @@ import Tabs from 'primevue/tabs';
 import TabList from 'primevue/tablist';
 import Tab from 'primevue/tab';
 import TabPanel from 'primevue/tabpanel';
-import router from '@/router/index.js';
 import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
+import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
@@ -24,19 +24,6 @@ const detailFields = [
     { label: 'Berufsbezeichnung', key: 'occupationName' },
     { label: 'Anzahl Personen', key: 'count' }
 ];
-
-const formatFieldValue = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return '–';
-    }
-    return value;
-};
-
-function navigateToIndividual(individualId) {
-    if (individualId) {
-        router.push({ name: 'IndividualDetail', params: { id: individualId } });
-    }
-}
 </script>
 
 <template>
@@ -54,18 +41,7 @@ function navigateToIndividual(individualId) {
                         </div>
                     </div>
 
-                    <!-- Detail Fields List -->
-                    <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key">
-                            <div class="flex justify-between items-center py-3">
-                                <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100">
-                                    {{ formatFieldValue(props.occupation[field.key]) }}
-                                </p>
-                            </div>
-                            <Divider v-if="index < detailFields.length - 1" class="compact-divider" />
-                        </div>
-                    </div>
+                    <DetailFields :fields="detailFields" :data="occupation" />
                 </div>
             </div>
 
@@ -84,11 +60,9 @@ function navigateToIndividual(individualId) {
 
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Personen mit diesem Beruf</h3>
-                        <div v-if="props.occupation.peopleWithOccupation && props.occupation.peopleWithOccupation.length > 0">
-                            <div v-for="person in props.occupation.peopleWithOccupation" :key="person.id" class="mb-4 p-4 border rounded-lg">
-                                <a @click="navigateToIndividual(person.id)" class="link font-medium"> {{ person.givenName }} {{ person.surname }} </a>
-                                <p class="text-sm text-gray-600 mt-1">Geboren: {{ person.birthDate?.formattedDate || '–' }}</p>
-                                <p class="text-sm text-gray-600">Geburtsort: {{ person.birthPlace || '–' }}</p>
+                        <div v-if="props.occupation.peopleWithOccupation?.length > 0">
+                            <div v-for="person in props.occupation.peopleWithOccupation" :key="person.id">
+                                <PersonSummaryCard :person="person" />
                             </div>
                         </div>
                         <p v-else class="text-gray-600">Keine Personen mit diesem Beruf verzeichnet.</p>

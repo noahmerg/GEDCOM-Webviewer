@@ -10,7 +10,7 @@ import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
 import FamilyDetail from '@/views/pages/detail/FamilyDetail.vue';
-import router from '@/router/index.js';
+import router, { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { formatIndividualName } from '@/utils/name-utils.js';
 
@@ -83,7 +83,11 @@ function viewFamilyDetails(family) {
 
             <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewFamilyDetails(data)" v-tooltip.top="'Familiendetails anzeigen'" />
+                    <RouterLink :to="generateRoute(data.id, 'family')" custom v-slot="{ navigate, href }">
+                        <a :href="href">
+                            <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="navigate" v-tooltip.top="'Details anzeigen'" />
+                        </a>
+                    </RouterLink>
                 </template>
             </Column>
 

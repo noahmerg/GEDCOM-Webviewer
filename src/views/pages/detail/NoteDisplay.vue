@@ -1,13 +1,12 @@
 <script setup>
 import { defineProps, computed } from 'vue';
-import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import Tabs from 'primevue/tabs';
 import TabList from 'primevue/tablist';
 import Tab from 'primevue/tab';
 import TabPanel from 'primevue/tabpanel';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
-import router from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
@@ -23,61 +22,11 @@ const props = defineProps({
 const noteData = computed(() => props.note);
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-// Erweitere die noteData um aufgelöste Felder
-const enrichedNoteData = computed(() => {
-    const enrichedNote = {
-        ...noteData.value,
-        displayPrimaryImageUrl: noteData.value.resolvedMedia?.find((m) => m.isImage)?.relativePath ? `/data/${noteData.value.resolvedMedia.find((m) => m.isImage).relativePath}` : null
-    };
-
-    return enrichedNote;
-});
-
-function navigateToSource(sourceId) {
-    if (sourceId) {
-        router.push({ name: 'SourceDetail', params: { id: sourceId } });
-    }
-}
-
-function navigateToMedia(mediaId) {
-    if (mediaId) {
-        router.push({ name: 'MediaDetail', params: { id: mediaId } });
-    }
-}
-
-function navigateToIndividual(individualId) {
-    if (individualId) {
-        router.push({ name: 'IndividualDetail', params: { id: individualId } });
-    }
-}
-
-function navigateToFamily(familyId) {
-    if (familyId) {
-        router.push({ name: 'FamilyDetail', params: { id: familyId } });
-    }
-}
-
-function navigateToLocation(locationId) {
-    if (locationId) {
-        router.push({ name: 'LocationDetail', params: { id: locationId } });
-    }
-}
-
-function navigateToRepository(repositoryId) {
-    if (repositoryId) {
-        router.push({ name: 'RepositoryDetail', params: { id: repositoryId } });
-    }
-}
-
-function formatLastChange(lastChange) {
-    if (!lastChange || !Array.isArray(lastChange)) return '–';
-    const [year, month, day, hour, minute, second] = lastChange;
-    return `${day.toString().padStart(2, '0')}.${month.toString().padStart(2, '0')}.${year} ${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}:${second.toString().padStart(2, '0')}`;
-}
+const detailFields = [];
 
 // Computed um zu prüfen, ob es Referenzen gibt
 const hasAnyReferences = computed(() => {
-    const refs = props.note.noteReferences;
+    const refs = noteData.value.noteReferences;
     if (!refs) return false;
 
     return refs.individuals?.length > 0 || refs.families?.length > 0 || refs.media?.length > 0 || refs.sources?.length > 0 || refs.locations?.length > 0 || refs.repositories?.length > 0 || refs.occupations?.length > 0;
@@ -95,19 +44,12 @@ const hasAnyReferences = computed(() => {
                     <div class="flex flex-col text-center md:text-left mt-4">
                         <div class="font-semibold uppercase text-2xl leading-8">Notiz</div>
                         <div class="font-normal text-2xl leading-8">
-                            {{ enrichedNoteData.id }}
+                            {{ noteData.id }}
                         </div>
                     </div>
 
-                    <!-- Note Info -->
-                    <div class="flex flex-col mt-4">
-                        <div v-if="enrichedNoteData.lastChange" class="flex justify-between items-center py-3">
-                            <p class="m-0 text-base text-gray-700 dark:text-gray-300">Letzte Änderung</p>
-                            <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100">
-                                {{ formatLastChange(enrichedNoteData.lastChange) }}
-                            </p>
-                        </div>
-                    </div>
+                    <!-- Detail Fields is empty but is used to render lastChanged -->
+                    <DetailFields :fields="detailFields" :data="noteData" />
                 </div>
             </div>
 
@@ -128,7 +70,7 @@ const hasAnyReferences = computed(() => {
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Notiz-Inhalt</h3>
                         <div class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
-                            {{ enrichedNoteData.text || 'Kein Text verfügbar.' }}
+                            {{ noteData.text || 'Kein Text verfügbar.' }}
                         </div>
                     </TabPanel>
 
@@ -137,7 +79,7 @@ const hasAnyReferences = computed(() => {
 
                         <div v-if="hasAnyReferences" class="space-y-4">
                             <!-- Personen-Referenzen -->
-                            <template v-for="individual in props.note.noteReferences?.individuals || []" :key="individual.id">
+                            <template v-for="individual in noteData.noteReferences?.individuals || []" :key="individual.id">
                                 <div v-for="reason in individual.referenceReasons" :key="`${individual.id}-${reason}`" class="p-4 border rounded-lg">
                                     <div class="flex justify-between items-start mb-2">
                                         <span class="font-medium">{{ reason }}</span>
@@ -145,7 +87,7 @@ const hasAnyReferences = computed(() => {
                                     </div>
 
                                     <div class="mb-2">
-                                        <a @click="navigateToIndividual(individual.id)" class="link font-medium"> {{ individual.givenName }} {{ individual.surname }} </a>
+                                        <RouterLink :to="generateRoute(individual.id, 'individual')" class="link font-medium"> {{ individual.givenName }} {{ individual.surname }} </RouterLink>
                                     </div>
 
                                     <p v-if="individual.birthDate?.formattedDate" class="text-sm text-gray-600 mb-1">Geboren: {{ individual.birthDate.formattedDate }}</p>
@@ -156,7 +98,7 @@ const hasAnyReferences = computed(() => {
                             </template>
 
                             <!-- Familien-Referenzen -->
-                            <template v-for="family in props.note.noteReferences?.families || []" :key="family.id">
+                            <template v-for="family in noteData.noteReferences?.families || []" :key="family.id">
                                 <div v-for="reason in family.referenceReasons" :key="`${family.id}-${reason}`" class="p-4 border rounded-lg">
                                     <div class="flex justify-between items-start mb-2">
                                         <span class="font-medium">{{ reason }}</span>
@@ -164,9 +106,9 @@ const hasAnyReferences = computed(() => {
                                     </div>
 
                                     <div class="mb-2">
-                                        <a @click="navigateToFamily(family.id)" class="link font-medium">
+                                        <RouterLink :to="generateRoute(family.id, 'family')" class="link font-medium">
                                             {{ family.name || `Familie ${family.id}` }}
-                                        </a>
+                                        </RouterLink>
                                     </div>
 
                                     <p v-if="family.marriageDate?.formattedDate" class="text-sm text-gray-600 mb-1">Eheschließung: {{ family.marriageDate.formattedDate }}</p>
@@ -175,16 +117,16 @@ const hasAnyReferences = computed(() => {
                             </template>
 
                             <!-- Medien-Referenzen -->
-                            <div v-for="media in props.note.noteReferences?.media || []" :key="media.id" class="p-4 border rounded-lg">
+                            <div v-for="media in noteData.noteReferences?.media || []" :key="media.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Medium</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToMedia(media.id)" class="link font-medium">
+                                    <RouterLink :to="generateRoute(media.id, 'media')" class="link font-medium">
                                         {{ media.title || 'Unbenanntes Medium' }}
-                                    </a>
+                                    </RouterLink>
                                 </div>
 
                                 <p v-if="media.format" class="text-sm text-gray-600 mb-1">Format: {{ media.format }}</p>
@@ -192,16 +134,16 @@ const hasAnyReferences = computed(() => {
                             </div>
 
                             <!-- Quellen-Referenzen -->
-                            <div v-for="source in props.note.noteReferences?.sources || []" :key="source.id" class="p-4 border rounded-lg">
+                            <div v-for="source in noteData.noteReferences?.sources || []" :key="source.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Quelle</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToSource(source.id)" class="link font-medium">
+                                    <RouterLink :to="generateRoute(source.id, 'source')" class="link font-medium">
                                         {{ source.title || 'Unbenannte Quelle' }}
-                                    </a>
+                                    </RouterLink>
                                 </div>
 
                                 <p v-if="source.author" class="text-sm text-gray-600 mb-1">Autor: {{ source.author }}</p>
@@ -209,32 +151,32 @@ const hasAnyReferences = computed(() => {
                             </div>
 
                             <!-- Orte-Referenzen -->
-                            <div v-for="location in props.note.noteReferences?.locations || []" :key="location.id" class="p-4 border rounded-lg">
+                            <div v-for="location in noteData.noteReferences?.locations || []" :key="location.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Ort</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToLocation(location.id)" class="link font-medium">
+                                    <RouterLink :to="generateRoute(location.id, 'location')" class="link font-medium">
                                         {{ location.name || 'Unbenannter Ort' }}
-                                    </a>
+                                    </RouterLink>
                                 </div>
 
                                 <p v-if="location.latitude && location.longitude" class="text-sm text-gray-500">Koordinaten: {{ location.latitude }}, {{ location.longitude }}</p>
                             </div>
 
                             <!-- Repository-Referenzen -->
-                            <div v-for="repository in props.note.noteReferences?.repositories || []" :key="repository.id" class="p-4 border rounded-lg">
+                            <div v-for="repository in noteData.noteReferences?.repositories || []" :key="repository.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Repository</span>
                                 </div>
 
                                 <div class="mb-2">
-                                    <a @click="navigateToRepository(repository.id)" class="link font-medium">
+                                    <RouterLink :to="generateRoute(repository.id, 'repository')" class="link font-medium">
                                         {{ repository.name || 'Unbenanntes Repository' }}
-                                    </a>
+                                    </RouterLink>
                                 </div>
 
                                 <p v-if="repository.address" class="text-sm text-gray-500">
@@ -243,7 +185,7 @@ const hasAnyReferences = computed(() => {
                             </div>
 
                             <!-- Berufe-Referenzen -->
-                            <div v-for="occupation in props.note.noteReferences?.occupations || []" :key="occupation.id" class="p-4 border rounded-lg">
+                            <div v-for="occupation in noteData.noteReferences?.occupations || []" :key="occupation.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">Direkte Referenz</span>
                                     <span class="text-sm text-gray-500">Beruf</span>
@@ -261,15 +203,15 @@ const hasAnyReferences = computed(() => {
                     </TabPanel>
 
                     <TabPanel value="2" class="pt-3 mt-2">
-                        <MediaTab :media="note.displayMedia" />
+                        <MediaTab :media="noteData.displayMedia" />
                     </TabPanel>
 
                     <TabPanel class="pt-3 mt-2" value="3">
-                        <SourcesTab :sources="note.displaySources" />
+                        <SourcesTab :sources="noteData.displaySources" />
                     </TabPanel>
 
                     <TabPanel value="4" class="pt-3 mt-2">
-                        <NotesTab :notes="note.displayNotes" />
+                        <NotesTab :notes="noteData.displayNotes" />
                     </TabPanel>
                 </Tabs>
             </div>

@@ -4,10 +4,11 @@ import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
-import router from '@/router/index.js';
 import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
+import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
+import FactsTab from '@/views/pages/tabs/FactsTab.vue';
 
 const props = defineProps({
     family: {
@@ -58,23 +59,6 @@ const detailFields = [
         key: 'displayChildrenCount'
     }
 ];
-
-const formatFieldValue = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return '–';
-    }
-    return value;
-};
-
-function navigateToEntity(entityId, entityType) {
-    if (entityId) {
-        if (entityType === 'individual') {
-            router.push({ name: 'IndividualDetail', params: { id: entityId } });
-        } else if (entityType === 'location') {
-            router.push({ name: 'LocationDetail', params: { id: entityId } });
-        }
-    }
-}
 </script>
 
 <template>
@@ -94,27 +78,7 @@ function navigateToEntity(entityId, entityType) {
                         </div>
                     </div>
 
-                    <!-- Detail Fields List -->
-                    <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key || index">
-                            <div class="flex justify-between items-center py-3">
-                                <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <div class="m-0 font-medium text-base text-right text-gray-900 dark:text-gray-100">
-                                    <template v-if="field.linkKey && familyData[field.linkKey]">
-                                        <a @click="navigateToEntity(familyData[field.linkKey], field.linkType)" class="link">
-                                            {{ formatFieldValue(familyData[field.key]) }}
-                                        </a>
-                                    </template>
-                                    <template v-else>
-                                        <p>
-                                            {{ formatFieldValue(familyData[field.key]) }}
-                                        </p>
-                                    </template>
-                                </div>
-                            </div>
-                            <Divider v-if="index < detailFields.length - 1" class="compact-divider" />
-                        </div>
-                    </div>
+                    <DetailFields :fields="detailFields" :data="familyData" />
                 </div>
             </div>
 
@@ -134,58 +98,17 @@ function navigateToEntity(entityId, entityType) {
 
                     <TabPanel value="0" class="pt-3">
                         <h3>Kinder</h3>
-                        <div v-if="familyData.childrenObjects && familyData.childrenObjects.length > 0">
-                            <div v-for="child in familyData.childrenObjects" :key="child.id" class="mb-4 p-4 border rounded-lg">
-                                <a @click="navigateToEntity(child.id, 'individual')" class="link font-medium"> {{ child.givenName }} {{ child.surname }} </a>
-                                <p class="text-sm text-gray-600 mt-1">Geboren: {{ child.birthDate?.formattedDate || '–' }}</p>
+                        <div v-if="familyData.childrenObjects?.length > 0" class="flex flex-wrap -mx-2">
+                            <div v-for="child in familyData.childrenObjects" :key="child.id" class="w-full sm:w-1/2 px-2 mb-4 flex">
+                                <PersonSummaryCard :person="child" showGender />
                             </div>
                         </div>
                         <p v-else class="text-gray-600">Keine Kinder verzeichnet.</p>
                     </TabPanel>
 
+                    <!-- EREIGNISSE -->
                     <TabPanel value="1" class="pt-3 mt-2">
-                        <h3 class="mb-2">Ereignisse</h3>
-                        <div v-if="familyData.processedFacts?.length > 0">
-                            <div class="space-y-4">
-                                <div v-for="fact in familyData.processedFacts" :key="`${fact.id || fact.tag}`" class="border rounded-lg p-4">
-                                    <h4 class="font-normal mb-0">
-                                        <strong>{{ fact.displayLabel || 'Unbenannter Fakt' }}</strong>
-                                        <span v-if="fact.displayValue !== '-'">: {{ fact.displayValue }}</span>
-                                    </h4>
-
-                                    <!-- Datum -->
-                                    <p v-if="fact.displayDate && fact.displayDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ fact.displayDate }}</p>
-
-                                    <!-- Ort -->
-                                    <p v-if="fact.displayLocation && fact.displayLocation !== '-'" class="text-sm text-gray-600 mb-1">
-                                        <strong>Ort: </strong>
-                                        <a v-if="fact.location" @click="navigateToEntity(fact.location, 'location')" class="link">{{ fact.displayLocation }}</a>
-                                        <span v-else>{{ fact.displayLocation }}</span>
-                                    </p>
-
-                                    <!-- Ursache (falls vorhanden, z.B. bei ANUL) -->
-                                    <p v-if="fact.cause && fact.cause !== '-'" class="text-sm text-gray-600 mb-1"><strong>Ursache:</strong> {{ fact.cause }}</p>
-
-                                    <!-- Zeugen -->
-                                    <div v-if="fact.witnesses?.length > 0" class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        <strong>Zeugen: </strong>
-                                        <span>{{ fact.witnesses.join(', ') }}</span>
-                                    </div>
-
-                                    <!-- Taufpaten (für Familien weniger relevant, aber schadet nicht) -->
-                                    <div v-if="fact.godparents?.length > 0" class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        <strong>Taufpaten: </strong>
-                                        <span>{{ fact.godparents.join(', ') }}</span>
-                                    </div>
-
-                                    <!-- Qualität -->
-                                    <span v-if="fact.quality !== 'UNKNOWN'" class="inline-block mt-2 px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs rounded">
-                                        {{ fact.quality }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <p v-else class="text-center p-4 text-gray-500">Keine Ereignisse für diese Familie erfasst.</p>
+                        <FactsTab :facts="familyData.processedFacts" title="Familienereignisse" empty-text="Keine Ereignisse für diese Familie erfasst." />
                     </TabPanel>
 
                     <!-- MEDIEN -->

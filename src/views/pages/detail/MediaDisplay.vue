@@ -38,11 +38,6 @@ const detailFields = [
         formatter: (value) => (value ? 'Ja' : 'Nein')
     }
 ];
-
-const formatFieldValue = (value) => {
-    if (value === null || value === undefined || value === '') return '-';
-    return value;
-};
 </script>
 
 <template>
@@ -58,19 +53,8 @@ const formatFieldValue = (value) => {
                             {{ mediaData.title || 'Unbenanntes Medium' }}
                         </div>
                     </div>
-                    <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key || index">
-                            <div class="flex justify-between items-center py-3">
-                                <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <div class="m-0 font-medium text-base text-right text-gray-900 dark:text-gray-100">
-                                    <p class="break-all">
-                                        {{ formatFieldValue(field.formatter ? field.formatter(mediaData[field.key]) : mediaData[field.key]) }}
-                                    </p>
-                                </div>
-                            </div>
-                            <Divider v-if="index < detailFields.length - 1" class="compact-divider" />
-                        </div>
-                    </div>
+
+                    <DetailFields :fields="detailFields" :data="mediaData" />
                 </div>
             </div>
 

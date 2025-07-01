@@ -9,10 +9,11 @@ import TabPanel from 'primevue/tabpanel';
 import { Map, TileLayer, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { onMounted, ref, computed } from 'vue';
-import router from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
+import { getDisplayLabelForFact } from '../../../utils/tag-utils.js';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
@@ -105,40 +106,6 @@ const detailFields = [
     { label: 'Breitengrad', key: 'latitude' },
     { label: 'Längengrad', key: 'longitude' }
 ];
-
-const formatFieldValue = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return '-';
-    }
-    return value;
-};
-
-function navigateToEntity(entityId, entityType) {
-    if (entityId) {
-        if (entityType === 'individual') {
-            router.push({ name: 'IndividualDetail', params: { id: entityId } });
-        } else if (entityType === 'family') {
-            router.push({ name: 'FamilyDetail', params: { id: entityId } });
-        }
-    }
-}
-
-function getFactTypeLabel(tag) {
-    const tagLabels = {
-        BIRT: 'Geburt',
-        DEAT: 'Tod',
-        MARR: 'Heirat',
-        DIV: 'Scheidung',
-        BURI: 'Bestattung',
-        RESI: 'Wohnort',
-        OCCU: 'Beruf',
-        EDUC: 'Bildung',
-        EVEN: 'Ereignis',
-        ENGA: 'Verlobung',
-        DIVF: 'Scheidungsantrag'
-    };
-    return tagLabels[tag] || tag;
-}
 </script>
 
 <template>
@@ -155,18 +122,7 @@ function getFactTypeLabel(tag) {
                         </div>
                     </div>
 
-                    <!-- Detail Fields List (Original) -->
-                    <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key">
-                            <div class="flex justify-between items-center py-3">
-                                <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <p class="m-0 text-base font-medium text-gray-900 dark:text-gray-100">
-                                    {{ formatFieldValue(props.location[field.key]) }}
-                                </p>
-                            </div>
-                            <Divider v-if="index < detailFields.length - 1" class="compact-divider" />
-                        </div>
-                    </div>
+                    <DetailFields :fields="detailFields" :data="location" />
 
                     <!-- Maps Section -->
                     <div class="flex flex-col mt-6">
@@ -215,16 +171,18 @@ function getFactTypeLabel(tag) {
                             <div class="space-y-4">
                                 <div v-for="reference in props.location.locationReferences" :key="reference.id" class="mb-4 p-4 border rounded-lg">
                                     <h4 class="font-normal mb-0">
-                                        <strong>{{ getFactTypeLabel(reference.tag) }}: </strong>
-                                        <a v-if="reference.parentEntity" @click="navigateToEntity(reference.parentEntity.id, reference.entityType)" class="link font-medium">
-                                            <span v-if="reference.parentEntity.name">{{ reference.parentEntity.name }}</span>
-                                            <span v-else>{{ reference.parentEntity.givenName }} {{ reference.parentEntity.surname }}</span>
-                                        </a>
+                                        <strong>{{ getDisplayLabelForFact(reference) }}: </strong>
+                                        <RouterLink v-if="reference.parentEntity" :to="generateRoute(reference.parentEntity.id, reference.entityType)" class="link font-medium">
+                                            <span v-if="reference.entityType === 'individual'"> {{ reference.parentEntity.givenName }} {{ reference.parentEntity.surname }} </span>
+                                            <span v-else-if="reference.entityType === 'family'">
+                                                {{ reference.parentEntity.name || `Familie ${reference.parentEntity.id}` }}
+                                            </span>
+                                        </RouterLink>
                                         <span v-else class="text-gray-500 italic">Unbekannte Entität ({{ reference.parent }})</span>
                                     </h4>
 
                                     <!-- Datum -->
-                                    <p v-if="reference.date?.formattedDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ reference.date?.formattedDate || '-' }}</p>
+                                    <p v-if="reference.displayDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ reference.displayDate }}</p>
 
                                     <!-- Zusätzliche Details -->
                                     <p v-if="reference.value" class="text-sm text-gray-600 mb-1">{{ reference.value }}</p>

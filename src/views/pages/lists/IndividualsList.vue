@@ -4,7 +4,7 @@ import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
-import router from '@/router/index.js';
+import router, { generateRoute } from '@/router/index.js';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
@@ -86,7 +86,11 @@ onMounted(() => {
 
             <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewIndividualDetails(data)" v-tooltip.top="'Details anzeigen'" />
+                    <RouterLink :to="generateRoute(data.id, 'individual')" custom v-slot="{ navigate, href }">
+                        <a :href="href">
+                            <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="navigate" v-tooltip.top="'Details anzeigen'" />
+                        </a>
+                    </RouterLink>
                 </template>
             </Column>
 

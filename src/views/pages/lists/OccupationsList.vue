@@ -8,7 +8,7 @@ import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { getFormattedDate } from '@/utils/date-utils.js';
-import router from '@/router/index.js';
+import router, { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -57,10 +57,13 @@ function getPersonCount(occupation) {
                 <div class="text-center p-5">Keine Berufe gefunden.</div>
             </template>
 
-            <!-- Aktionen Spalte -->
             <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="viewOccupationDetails(data)" v-tooltip.top="'Berufsdetails anzeigen'" />
+                    <RouterLink :to="generateRoute(data.id, 'occupation')" custom v-slot="{ navigate, href }">
+                        <a :href="href">
+                            <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="navigate" v-tooltip.top="'Details anzeigen'" />
+                        </a>
+                    </RouterLink>
                 </template>
             </Column>
 

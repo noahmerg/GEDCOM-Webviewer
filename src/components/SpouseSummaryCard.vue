@@ -61,7 +61,7 @@ defineProps({
             <h4 class="text-base font-medium mb-2">Kinder:</h4>
             <div class="flex flex-wrap -mx-2">
                 <div v-for="child in relationship.children" :key="child.id" class="w-full md:w-1/2 px-2 mb-4 flex">
-                    <PersonSummaryCard :person="child" showGender="true" />
+                    <PersonSummaryCard :person="child" showGender />
                 </div>
             </div>
         </div>

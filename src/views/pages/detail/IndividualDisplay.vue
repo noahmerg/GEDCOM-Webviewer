@@ -10,6 +10,7 @@ import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
 import SpouseSummaryCard from '@/components/SpouseSummaryCard.vue';
+import FactsTab from '@/views/pages/tabs/FactsTab.vue';
 
 const props = defineProps({
     person: {
@@ -25,7 +26,8 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 const detailFields = [
     {
         label: 'Geschlecht',
-        key: 'genderSymbol'
+        key: 'genderSymbol',
+        tooltip: 'genderText'
     },
     {
         label: 'Geburtstag',
@@ -59,13 +61,6 @@ const detailFields = [
     }
 ];
 
-const formatFieldValue = (value) => {
-    if (value === null || value === undefined || value === '') {
-        return '-';
-    }
-    return value;
-};
-
 onMounted(async () => {
     console.log('[IndividualDisplay] personData:');
     console.log(personData);
@@ -93,31 +88,7 @@ onMounted(async () => {
                         </div>
                     </div>
 
-                    <div class="flex flex-col mt-4">
-                        <div v-for="(field, index) in detailFields" :key="field.key || index">
-                            <div class="flex justify-between items-center py-3">
-                                <p class="m-0 text-base text-gray-700 dark:text-gray-300">{{ field.label }}</p>
-                                <div class="m-0 font-medium text-base text-right text-gray-900 dark:text-gray-100">
-                                    <template v-if="field.linkKey && personData[field.linkKey]">
-                                        <RouterLink :to="generateRoute(personData[field.linkKey], field.linkType)" class="link">
-                                            {{ formatFieldValue(personData[field.key]) }}
-                                        </RouterLink>
-                                    </template>
-                                    <template v-else-if="field.key === 'genderSymbol'">
-                                        <p v-tooltip="personData.genderText">
-                                            {{ personData.genderSymbol }}
-                                        </p>
-                                    </template>
-                                    <template v-else>
-                                        <p>
-                                            {{ formatFieldValue(personData[field.key]) }}
-                                        </p>
-                                    </template>
-                                </div>
-                            </div>
-                            <Divider v-if="index < detailFields.length - 1" class="compact-divider" />
-                        </div>
-                    </div>
+                    <DetailFields :fields="detailFields" :data="personData" />
                 </div>
             </div>
 
@@ -157,7 +128,7 @@ onMounted(async () => {
                                 <h3 class="mb-2">Geschwister</h3>
                                 <div v-if="personData.siblingsObjects?.length > 0" class="flex flex-wrap -mx-2">
                                     <div v-for="sibling in personData.siblingsObjects" :key="sibling.id" class="w-full sm:w-1/2 px-2 mb-4 flex">
-                                        <PersonSummaryCard :person="sibling" showGender="true" />
+                                        <PersonSummaryCard :person="sibling" showGender />
                                     </div>
                                 </div>
                                 <p v-else class="text-gray-600">Keine Geschwister verzeichnet.</p>
@@ -200,48 +171,7 @@ onMounted(async () => {
 
                     <!-- FAKTEN -->
                     <TabPanel value="1" class="pt-3 mt-2">
-                        <h3 class="mb-2">Fakten</h3>
-                        <div v-if="personData.processedFacts?.length > 0">
-                            <div class="space-y-4">
-                                <div v-for="fact in personData.processedFacts" :key="`${fact.id}`" class="border rounded-lg p-4">
-                                    <h4 class="font-normal mb-0">
-                                        <strong>{{ fact.displayLabel || 'Unbenannter Fakt' }}</strong>
-                                        <span v-if="fact.id && fact.tag.toUpperCase() === 'OCCU'"
-                                            >: <RouterLink :to="generateRoute(fact.id, 'occupation')" class="link"> {{ fact.displayValue }} </RouterLink></span
-                                        >
-                                        <span v-if="fact.displayValue !== '-' && fact.tag.toUpperCase() !== 'OCCU'">: {{ fact.displayValue || 'Unbenannter Fakt' }}</span>
-                                    </h4>
-
-                                    <!-- Datum -->
-                                    <p v-if="fact.displayDate && fact.displayDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ fact.displayDate }}</p>
-
-                                    <!-- Ort -->
-                                    <p v-if="fact.displayLocation && fact.displayLocation !== '-'" class="text-sm text-gray-600 mb-1">
-                                        <strong>Ort: </strong>
-                                        <RouterLink v-if="fact.location" :to="generateRoute(fact.location, 'location')" class="link">{{ fact.displayLocation }}</RouterLink>
-                                        <span v-else>{{ fact.displayLocation }}</span>
-                                    </p>
-
-                                    <!--URSACHE-->
-                                    <p v-if="fact.cause && fact.cause !== '-'" class="text-sm text-gray-600 mb-1"><strong>Ursache:</strong> {{ fact.cause }}</p>
-
-                                    <div v-if="fact.witnesses?.length > 0" class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        <strong>Zeugen: </strong>
-                                        <span>{{ fact.witnesses.join(', ') }}</span>
-                                    </div>
-                                    <div v-if="fact.godparents?.length > 0" class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        <strong>Taufpaten: </strong>
-                                        <span>{{ fact.godparents.join(', ') }}</span>
-                                    </div>
-
-                                    <!-- Qualität -->
-                                    <span v-if="fact.quality !== 'UNKNOWN'" class="inline-block px-2 py-1 bg-gray-100 dark:bg-gray-700 text-xs rounded">
-                                        {{ fact.quality }}
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <p v-else class="text-center p-4 text-gray-500">Keine Fakten für diese Person erfasst.</p>
+                        <FactsTab :facts="personData.processedFacts" title="Fakten" empty-text="Keine Fakten für diese Person erfasst." />
                     </TabPanel>
 
                     <!-- MEDIEN -->

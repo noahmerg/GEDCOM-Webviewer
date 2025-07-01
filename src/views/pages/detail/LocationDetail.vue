@@ -4,6 +4,8 @@ import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateFullUrl } from '@/utils/url-utils.js';
 import { useEntityLoader } from '@/composables/useEntityLoader.js';
+import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
 
 const gedcomStore = useGedcomStore();
 
@@ -16,28 +18,31 @@ function processLocationReferences(rawLocation, processedLocation) {
 
     const references = [];
 
-    const individuals = gedcomStore.allIndividualsArray.value || [];
-    individuals.forEach((individual) => {
+    // Helferfunktion, um einen Fakt aufzubereiten
+    const processFactReference = (fact, parentEntity, entityType) => {
+        return {
+            ...fact,
+            displayLabel: getDisplayLabelForFact(fact),
+            displayDate: getFormattedDate(fact.date),
+            parentEntity,
+            entityType
+        };
+    };
+
+    // Individuen durchsuchen
+    (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
         (individual.facts || []).forEach((fact) => {
             if (fact.location === locationId) {
-                references.push({
-                    ...fact,
-                    parentEntity: individual,
-                    entityType: 'individual'
-                });
+                references.push(processFactReference(fact, individual, 'individual'));
             }
         });
     });
 
-    const families = gedcomStore.allFamiliesArray.value || [];
-    families.forEach((family) => {
+    // Familien durchsuchen
+    (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
         (family.facts || []).forEach((fact) => {
             if (fact.location === locationId) {
-                references.push({
-                    ...fact,
-                    parentEntity: family,
-                    entityType: 'family'
-                });
+                references.push(processFactReference(fact, family, 'family'));
             }
         });
     });
