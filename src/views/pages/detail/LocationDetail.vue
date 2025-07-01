@@ -1,96 +1,70 @@
 <script setup>
 import LocationDisplay from '@/views/pages/detail/LocationDisplay.vue';
-import { computed, onMounted, ref, watch } from 'vue';
+import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
-import { useRoute } from 'vue-router';
+import { generateFullUrl } from '@/utils/url-utils.js';
+import { useEntityLoader } from '@/composables/useEntityLoader.js';
 
 const gedcomStore = useGedcomStore();
-const isLoading = ref(true);
-const locationIdFromRoute = computed(() => useRoute().params.id);
-const currentLocationProcessed = ref(null);
 
-// Computed property to generate location references dynamically
-const generateLocationReferences = computed(() => {
-    return (locationId) => {
-        if (!locationId) return [];
-
-        const references = [];
-
-        // Search through all individuals
-        const individuals = gedcomStore.allIndividualsArray.value; // You'll need this method in your store
-        individuals.forEach(individual => {
-            if (individual.facts) {
-                individual.facts.forEach(fact => {
-                    if (fact.location === locationId) {
-                        references.push({
-                            ...fact,
-                            parentEntity: individual,
-                            entityType: 'individual'
-                        });
-                    }
-                });
-            }
-        });
-
-        // Search through all families
-        const families = gedcomStore.allFamiliesArray.value; // You'll need this method in your store
-        families.forEach(family => {
-            if (family.facts) {
-                family.facts.forEach(fact => {
-                    if (fact.location === locationId) {
-                        references.push({
-                            ...fact,
-                            parentEntity: family,
-                            entityType: 'family'
-                        });
-                    }
-                });
-            }
-        });
-        return references;
-    };
-});
-
-function fetchAndSetLocation(id) {
-    if (!id) {
-        currentLocationProcessed.value = null;
-        isLoading.value = false;
+function processLocationReferences(rawLocation, processedLocation) {
+    const locationId = rawLocation.id;
+    if (!locationId) {
+        processedLocation.locationReferences = [];
         return;
     }
-    isLoading.value = true;
 
-    const rawLocationData = gedcomStore.getLocationById(id);
+    const references = [];
 
-    if (rawLocationData) {
-        const processedLocation = {
-            ...rawLocationData,
-            // Generate references dynamically
-            locationReferences: generateLocationReferences.value(id)
-        };
+    const individuals = gedcomStore.allIndividualsArray.value || [];
+    individuals.forEach((individual) => {
+        (individual.facts || []).forEach((fact) => {
+            if (fact.location === locationId) {
+                references.push({
+                    ...fact,
+                    parentEntity: individual,
+                    entityType: 'individual'
+                });
+            }
+        });
+    });
 
-        currentLocationProcessed.value = processedLocation;
-    } else {
-        currentLocationProcessed.value = null;
-    }
+    const families = gedcomStore.allFamiliesArray.value || [];
+    families.forEach((family) => {
+        (family.facts || []).forEach((fact) => {
+            if (fact.location === locationId) {
+                references.push({
+                    ...fact,
+                    parentEntity: family,
+                    entityType: 'family'
+                });
+            }
+        });
+    });
 
-    isLoading.value = false;
+    processedLocation.locationReferences = references;
 }
 
-onMounted(() => {
-    console.log(['LocationDetail'], locationIdFromRoute.value);
-    fetchAndSetLocation(locationIdFromRoute.value);
-})
+function processStandardTabs(rawLocation, processedLocation) {
+    const id = rawLocation.id;
+    processedLocation.displayMedia = (gedcomStore.getMediaForLocation(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
+    processedLocation.displaySources = gedcomStore.getSourcesForLocation(id) || [];
+    processedLocation.displayNotes = gedcomStore.getNotesForLocation(id) || [];
+}
 
-watch(locationIdFromRoute, (newId) => {
-    console.log('[LocationDetail] FOUND NEW ID' + newId);
-    if (newId) {
-        fetchAndSetLocation(newId);
-    }
-});
+const locationProcessingPipeline = [processLocationReferences, processStandardTabs];
+
+const { isLoading, processedEntity: currentLocationProcessed } = useEntityLoader(gedcomStore.getLocationById, locationProcessingPipeline);
 </script>
 
 <template>
-    <LocationDisplay v-if="currentLocationProcessed" :location="currentLocationProcessed" />
-</template>
+    <div v-if="isLoading" class="text-center">
+        <DetailSkeleton />
+    </div>
 
-<style scoped></style>
+    <LocationDisplay v-else-if="currentLocationProcessed" :location="currentLocationProcessed" />
+
+    <div v-else class="text-center p-10">
+        <p>Ort nicht gefunden.</p>
+    </div>
+</template>

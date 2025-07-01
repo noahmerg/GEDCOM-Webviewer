@@ -1,18 +1,14 @@
 <script setup>
 import NoteDisplay from '@/views/pages/detail/NoteDisplay.vue';
+import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import Skeleton from 'primevue/skeleton';
-import Divider from 'primevue/divider';
+import { generateFullUrl } from '@/utils/url-utils.js';
+import { useEntityLoader } from '@/composables/useEntityLoader.js';
 
 const gedcomStore = useGedcomStore();
-const isLoading = ref(true);
-const noteIdFromRoute = computed(() => useRoute().params.id);
-const currentNoteProcessed = ref(null);
 
-// Funktion um Referenzen zu sammeln
-function collectNoteReferences(noteId) {
+function processNoteReferences(rawNote, processedNote) {
+    const noteId = rawNote.id;
     const references = {
         individuals: [],
         families: [],
@@ -23,184 +19,88 @@ function collectNoteReferences(noteId) {
         occupations: []
     };
 
+    if (!noteId) {
+        processedNote.noteReferences = references;
+        return;
+    }
+
     // Prüfe alle Individuals
-    gedcomStore.allIndividualsArray.value.forEach(individual => {
+    (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
         let hasReference = false;
         const reasons = [];
-
-        // Direkte Notiz-Referenzen
-        if (individual.notes && Array.isArray(individual.notes)) {
-            if (individual.notes.includes(noteId)) {
+        if (individual.notes?.includes(noteId)) {
+            hasReference = true;
+            reasons.push('Direkte Referenz');
+        }
+        (individual.facts || []).forEach((fact) => {
+            if (fact.notes?.includes(noteId)) {
                 hasReference = true;
-                reasons.push('Direkte Referenz');
+                reasons.push(`Fact: ${fact.tag}`);
             }
-        }
-
-        // Facts mit Notiz-Referenzen
-        if (individual.facts && Array.isArray(individual.facts)) {
-            individual.facts.forEach(fact => {
-                if (fact.notes && Array.isArray(fact.notes)) {
-                    if (fact.notes.includes(noteId)) {
-                        hasReference = true;
-                        reasons.push(`Fact: ${fact.tag} (${fact.type || 'Standard'})`);
-                    }
-                }
-            });
-        }
-
+        });
         if (hasReference) {
-            references.individuals.push({
-                ...individual,
-                referenceReasons: reasons
-            });
+            references.individuals.push({ ...individual, referenceReasons: reasons });
         }
     });
 
     // Prüfe alle Families
-    gedcomStore.allFamiliesArray.value.forEach(family => {
+    (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
         let hasReference = false;
         const reasons = [];
-
-        // Direkte Notiz-Referenzen
-        if (family.notes && Array.isArray(family.notes)) {
-            if (family.notes.includes(noteId)) {
+        if (family.notes?.includes(noteId)) {
+            hasReference = true;
+            reasons.push('Direkte Referenz');
+        }
+        (family.facts || []).forEach((fact) => {
+            if (fact.notes?.includes(noteId)) {
                 hasReference = true;
-                reasons.push('Direkte Referenz');
+                reasons.push(`Fact: ${fact.tag}`);
             }
-        }
-
-        // Facts mit Notiz-Referenzen
-        if (family.facts && Array.isArray(family.facts)) {
-            family.facts.forEach(fact => {
-                if (fact.notes && Array.isArray(fact.notes)) {
-                    if (fact.notes.includes(noteId)) {
-                        hasReference = true;
-                        reasons.push(`Fact: ${fact.tag} (${fact.type || 'Standard'})`);
-                    }
-                }
-            });
-        }
-
+        });
         if (hasReference) {
-            references.families.push({
-                ...family,
-                referenceReasons: reasons
-            });
+            references.families.push({ ...family, referenceReasons: reasons });
         }
     });
 
-    // Prüfe alle Media
-    gedcomStore.allMediaArray.value.forEach(media => {
-        if (media.notes && Array.isArray(media.notes)) {
-            if (media.notes.includes(noteId)) {
-                references.media.push(media);
+    // Prüfe andere Entitäten (einfachere Prüfung)
+    const checkEntityList = (entityArray, key) => {
+        (entityArray.value || []).forEach((entity) => {
+            if (entity.notes?.includes(noteId)) {
+                references[key].push(entity);
             }
-        }
-    });
+        });
+    };
 
-    // Prüfe alle Sources
-    gedcomStore.allSourcesArray.value.forEach(source => {
-        if (source.notes && Array.isArray(source.notes)) {
-            if (source.notes.includes(noteId)) {
-                references.sources.push(source);
-            }
-        }
-    });
+    checkEntityList(gedcomStore.allMediaArray, 'media');
+    checkEntityList(gedcomStore.allSourcesArray, 'sources');
+    checkEntityList(gedcomStore.allLocationsArray, 'locations');
+    checkEntityList(gedcomStore.allRepositoriesArray, 'repositories');
+    checkEntityList(gedcomStore.allOccupationsArray, 'occupations');
 
-    // Prüfe alle Locations
-    gedcomStore.allLocationsArray.value.forEach(location => {
-        if (location.notes && Array.isArray(location.notes)) {
-            if (location.notes.includes(noteId)) {
-                references.locations.push(location);
-            }
-        }
-    });
-
-    // Prüfe alle Repositories
-    gedcomStore.allRepositoriesArray.value.forEach(repository => {
-        if (repository.notes && Array.isArray(repository.notes)) {
-            if (repository.notes.includes(noteId)) {
-                references.repositories.push(repository);
-            }
-        }
-    });
-
-    // Prüfe alle Occupations
-    gedcomStore.allOccupationsArray.value.forEach(occupation => {
-        if (occupation.notes && Array.isArray(occupation.notes)) {
-            if (occupation.notes.includes(noteId)) {
-                references.occupations.push(occupation);
-            }
-        }
-    });
-
-    return references;
+    processedNote.noteReferences = references;
 }
 
-function fetchAndSetNote(id) {
-    if (!id) {
-        currentNoteProcessed.value = null;
-        isLoading.value = false;
-        return;
-    }
-    isLoading.value = true;
-
-    const rawNoteData = gedcomStore.getNoteById(id);
-
-    if (rawNoteData) {
-        const processedNote = { ...rawNoteData };
-
-        // Medien und Quellen hinzufügen
-        processedNote.resolvedMedia = gedcomStore.getResolvedMediaForEntity(rawNoteData);
-        processedNote.resolvedSources = gedcomStore.getResolvedSourcesForEntity(rawNoteData);
-
-        // Referenzen sammeln
-        processedNote.noteReferences = collectNoteReferences(id);
-
-        currentNoteProcessed.value = processedNote;
-    } else {
-        currentNoteProcessed.value = null;
-    }
-
-    isLoading.value = false;
+// --- STANDARDISIERTE PROCESS-FUNKTION FÜR GEMEINSAME TABS ---
+/**
+ * Lädt die Standard-Daten für die Medien- und Quellen-Tabs.
+ * Eine Notiz kann keine weiteren Notizen haben, daher wird `displayNotes` hier weggelassen.
+ */
+function processStandardTabs(rawNote, processedNote) {
+    const id = rawNote.id;
+    processedNote.displayMedia = (gedcomStore.getMediaForNote(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
+    processedNote.displaySources = gedcomStore.getSourcesForNote(id) || [];
+    processedNote.displayNotes = gedcomStore.getNotesForNote(id) || [];
 }
 
-onMounted(() => {
-    console.log('[NoteDetail]', noteIdFromRoute.value);
-    fetchAndSetNote(noteIdFromRoute.value);
-});
+const noteProcessingPipeline = [processNoteReferences, processStandardTabs];
 
-watch(noteIdFromRoute, (newId) => {
-    console.log('[NoteDetail] FOUND NEW ID', newId);
-    if (newId) {
-        fetchAndSetNote(newId);
-    }
-});
+const { isLoading, processedEntity: currentNoteProcessed } = useEntityLoader(gedcomStore.getNoteById, noteProcessingPipeline);
 </script>
 
 <template>
     <div>
         <div v-if="isLoading" class="text-center">
-            <div class="card p-4 md:p-6">
-                <div class="mb-6">
-                    <Skeleton width="40%" height="1.75rem"></Skeleton>
-                </div>
-
-                <div class="flex flex-col md:flex-row gap-6">
-                    <div class="w-full md:w-1/3 lg:w-1/4">
-                        <div class="flex flex-col gap-6">
-                            <Skeleton width="100%" height="80px" class="rounded-lg"></Skeleton>
-                            <Skeleton width="100%" height="120px" class="rounded-lg"></Skeleton>
-                        </div>
-                    </div>
-                    <Divider layout="vertical" />
-                    <div class="flex-1">
-                        <div class="h-full">
-                            <Skeleton width="100%" height="100%"></Skeleton>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <DetailSkeleton />
         </div>
 
         <NoteDisplay v-else-if="currentNoteProcessed" :note="currentNoteProcessed" />
@@ -210,5 +110,3 @@ watch(noteIdFromRoute, (newId) => {
         </div>
     </div>
 </template>
-
-<style scoped></style>

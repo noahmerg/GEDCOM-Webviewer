@@ -1,18 +1,14 @@
 <script setup>
 import SourceDisplay from '@/views/pages/detail/SourceDisplay.vue';
+import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import Skeleton from 'primevue/skeleton';
-import Divider from 'primevue/divider';
+import { generateFullUrl } from '@/utils/url-utils.js';
+import { useEntityLoader } from '@/composables/useEntityLoader.js';
 
 const gedcomStore = useGedcomStore();
-const isLoading = ref(true);
-const sourceIdFromRoute = computed(() => useRoute().params.id);
-const currentSourceProcessed = ref(null);
 
-// Funktion um Referenzen zu sammeln
-function collectSourceReferences(sourceId) {
+function processSourceReferences(rawSource, processedSource) {
+    const sourceId = rawSource.id;
     const references = {
         individuals: [],
         families: [],
@@ -23,190 +19,92 @@ function collectSourceReferences(sourceId) {
         occupations: []
     };
 
+    if (!sourceId) {
+        processedSource.sourceReferences = references;
+        return;
+    }
+
+    // Helferfunktion, um zu prüfen, ob ein `sources`-Array die gesuchte ID enthält
+    const hasSourceRef = (entity) => entity.sources?.some((ref) => ref.sourceId === sourceId);
+
     // Prüfe alle Individuals
-    gedcomStore.allIndividualsArray.value.forEach(individual => {
+    (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
         let hasReference = false;
         const reasons = [];
-
-        // Direkte Quellen-Referenzen
-        if (individual.sources && Array.isArray(individual.sources)) {
-            if (individual.sources.some(ref => ref.sourceId === sourceId)) {
+        if (hasSourceRef(individual)) {
+            hasReference = true;
+            reasons.push('Direkte Referenz');
+        }
+        (individual.facts || []).forEach((fact) => {
+            if (hasSourceRef(fact)) {
                 hasReference = true;
-                reasons.push('Direkte Referenz');
+                reasons.push(`Fact: ${fact.tag}`);
             }
-        }
-
-        // Facts mit Quellen-Referenzen
-        if (individual.facts && Array.isArray(individual.facts)) {
-            individual.facts.forEach(fact => {
-                if (fact.sources && Array.isArray(fact.sources)) {
-                    if (fact.sources.some(ref => ref.sourceId === sourceId)) {
-                        hasReference = true;
-                        reasons.push(`Fact: ${fact.tag} (${fact.type || 'Standard'})`);
-                    }
-                }
-            });
-        }
-
+        });
         if (hasReference) {
-            references.individuals.push({
-                ...individual,
-                referenceReasons: reasons
-            });
+            references.individuals.push({ ...individual, referenceReasons: reasons });
         }
     });
 
     // Prüfe alle Families
-    gedcomStore.allFamiliesArray.value.forEach(family => {
+    (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
         let hasReference = false;
         const reasons = [];
-
-        // Direkte Quellen-Referenzen
-        if (family.sources && Array.isArray(family.sources)) {
-            if (family.sources.some(ref => ref.sourceId === sourceId)) {
+        if (hasSourceRef(family)) {
+            hasReference = true;
+            reasons.push('Direkte Referenz');
+        }
+        (family.facts || []).forEach((fact) => {
+            if (hasSourceRef(fact)) {
                 hasReference = true;
-                reasons.push('Direkte Referenz');
+                reasons.push(`Fact: ${fact.tag}`);
             }
-        }
-
-        // Facts mit Quellen-Referenzen
-        if (family.facts && Array.isArray(family.facts)) {
-            family.facts.forEach(fact => {
-                if (fact.sources && Array.isArray(fact.sources)) {
-                    if (fact.sources.some(ref => ref.sourceId === sourceId)) {
-                        hasReference = true;
-                        reasons.push(`Fact: ${fact.tag} (${fact.type || 'Standard'})`);
-                    }
-                }
-            });
-        }
-
+        });
         if (hasReference) {
-            references.families.push({
-                ...family,
-                referenceReasons: reasons
-            });
+            references.families.push({ ...family, referenceReasons: reasons });
         }
     });
 
-    // Prüfe alle Media
-    gedcomStore.allMediaArray.value.forEach(media => {
-        if (media.sources && Array.isArray(media.sources)) {
-            if (media.sources.some(ref => ref.sourceId === sourceId)) {
-                references.media.push(media);
+    // Prüfe andere Entitäten
+    const checkEntityList = (entityArray, key) => {
+        (entityArray.value || []).forEach((entity) => {
+            if (hasSourceRef(entity)) {
+                references[key].push(entity);
             }
-        }
-    });
+        });
+    };
 
-    // Prüfe alle Locations
-    gedcomStore.allLocationsArray.value.forEach(location => {
-        if (location.sources && Array.isArray(location.sources)) {
-            if (location.sources.some(ref => ref.sourceId === sourceId)) {
-                references.locations.push(location);
-            }
-        }
-    });
+    checkEntityList(gedcomStore.allMediaArray, 'media');
+    checkEntityList(gedcomStore.allLocationsArray, 'locations');
+    checkEntityList(gedcomStore.allRepositoriesArray, 'repositories');
+    checkEntityList(gedcomStore.allNotesArray, 'notes');
+    checkEntityList(gedcomStore.allOccupationsArray, 'occupations');
 
-    // Prüfe alle Repositories
-    gedcomStore.allRepositoriesArray.value.forEach(repository => {
-        if (repository.sources && Array.isArray(repository.sources)) {
-            if (repository.sources.some(ref => ref.sourceId === sourceId)) {
-                references.repositories.push(repository);
-            }
-        }
-    });
-
-    // Prüfe alle Notes
-    gedcomStore.allNotesArray.value.forEach(note => {
-        if (note.sources && Array.isArray(note.sources)) {
-            if (note.sources.some(ref => ref.sourceId === sourceId)) {
-                references.notes.push(note);
-            }
-        }
-    });
-
-    // Prüfe alle Occupations
-    gedcomStore.allOccupationsArray.value.forEach(occupation => {
-        if (occupation.sources && Array.isArray(occupation.sources)) {
-            if (occupation.sources.some(ref => ref.sourceId === sourceId)) {
-                references.occupations.push(occupation);
-            }
-        }
-    });
-
-    return references;
+    processedSource.sourceReferences = references;
 }
 
-function fetchAndSetSource(id) {
-    if (!id) {
-        currentSourceProcessed.value = null;
-        isLoading.value = false;
-        return;
+function processRepository(rawSource, processedSource) {
+    if (rawSource.repository) {
+        processedSource.repositoryObject = gedcomStore.getRepositoryOfSource(rawSource.id);
     }
-    isLoading.value = true;
-
-    const rawSourceData = gedcomStore.getSourceById(id);
-
-    if (rawSourceData) {
-        const processedSource = { ...rawSourceData };
-
-        // Repository-Daten hinzufügen
-        if (processedSource.repository) {
-            processedSource.repositoryObject = gedcomStore.getRepositoryOfSource(id);
-        }
-
-        // Notizen, Medien und Quellen hinzufügen
-        processedSource.resolvedNotes = gedcomStore.getNotesForSource(id);
-        processedSource.resolvedMedia = gedcomStore.getMediaForSource(id);
-        processedSource.resolvedSources = gedcomStore.getSourcesForSource ? gedcomStore.getSourcesForSource(id) : [];
-
-        // Referenzen sammeln
-        processedSource.sourceReferences = collectSourceReferences(id);
-
-        currentSourceProcessed.value = processedSource;
-    } else {
-        currentSourceProcessed.value = null;
-    }
-
-    isLoading.value = false;
 }
 
-onMounted(() => {
-    console.log('[SourceDetail]', sourceIdFromRoute.value);
-    fetchAndSetSource(sourceIdFromRoute.value);
-});
+function processStandardTabs(rawSource, processedSource) {
+    const id = rawSource.id;
+    processedSource.displayMedia = (gedcomStore.getMediaForSource(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
+    processedSource.displayNotes = gedcomStore.getNotesForSource(id) || [];
+    processedSource.displaySources = gedcomStore.getSourcesForSource(id) || [];
+}
 
-watch(sourceIdFromRoute, (newId) => {
-    console.log('[SourceDetail] FOUND NEW ID', newId);
-    if (newId) {
-        fetchAndSetSource(newId);
-    }
-});
+const sourceProcessingPipeline = [processRepository, processSourceReferences, processStandardTabs];
+
+const { isLoading, processedEntity: currentSourceProcessed } = useEntityLoader(gedcomStore.getSourceById, sourceProcessingPipeline);
 </script>
 
 <template>
     <div>
         <div v-if="isLoading" class="text-center">
-            <div class="card p-4 md:p-6">
-                <div class="mb-6">
-                    <Skeleton width="40%" height="1.75rem"></Skeleton>
-                </div>
-
-                <div class="flex flex-col md:flex-row gap-6">
-                    <div class="w-full md:w-1/3 lg:w-1/4">
-                        <div class="flex flex-col gap-6">
-                            <Skeleton width="100%" height="80px" class="rounded-lg"></Skeleton>
-                            <Skeleton width="100%" height="120px" class="rounded-lg"></Skeleton>
-                        </div>
-                    </div>
-                    <Divider layout="vertical" />
-                    <div class="flex-1">
-                        <div class="h-full">
-                            <Skeleton width="100%" height="100%"></Skeleton>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <DetailSkeleton />
         </div>
 
         <SourceDisplay v-else-if="currentSourceProcessed" :source="currentSourceProcessed" />

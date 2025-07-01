@@ -1,48 +1,36 @@
 <script setup>
 import MediaDisplay from '@/views/pages/detail/MediaDisplay.vue';
+import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
-import { computed, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
+import { generateFullUrl } from '@/utils/url-utils.js';
+import { useEntityLoader } from '@/composables/useEntityLoader.js';
 
 const gedcomStore = useGedcomStore();
-const isLoading = ref(true);
-const mediaIdFromRoute = computed(() => useRoute().params.id);
-const currentMediaProcessed = ref(null);
 
-function fetchAndSetMedia(id) {
-    if (!id) {
-        currentMediaProcessed.value = null;
-        isLoading.value = false;
-        return;
-    }
-    isLoading.value = true;
+function processMediaTabs(rawMedia, processedMedia) {
+    const id = rawMedia.id;
 
-    const rawMediaData = gedcomStore.getMediaById(id);
-
-    if (rawMediaData) {
-        currentMediaProcessed.value = { ...rawMediaData };
-    } else {
-        currentMediaProcessed.value = null;
-    }
-
-    isLoading.value = false;
+    processedMedia.fullUrl = generateFullUrl(rawMedia.relativePath);
+    processedMedia.displayMedia = (gedcomStore.getMediaForMedia(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
+    processedMedia.displaySources = gedcomStore.getSourcesForMedia(id) || [];
+    processedMedia.displayNotes = gedcomStore.getNotesForMedia(id) || [];
 }
 
-onMounted(() => {
-    console.log(['MediaDetail'], mediaIdFromRoute.value);
-    fetchAndSetMedia(mediaIdFromRoute.value);
-});
+const mediaProcessingPipeline = [processMediaTabs];
 
-watch(mediaIdFromRoute, (newId) => {
-    console.log('[MediaDetail] FOUND NEW ID' + newId);
-    if (newId) {
-        fetchAndSetMedia(newId);
-    }
-});
+const { isLoading, processedEntity: currentMediaProcessed } = useEntityLoader(gedcomStore.getMediaById, mediaProcessingPipeline);
 </script>
 
 <template>
-    <MediaDisplay v-if="currentMediaProcessed" :media="currentMediaProcessed" />
-</template>
+    <div>
+        <div v-if="isLoading" class="text-center">
+            <DetailSkeleton />
+        </div>
 
-<style scoped></style>
+        <MediaDisplay v-else-if="currentMediaProcessed" :media="currentMediaProcessed" />
+
+        <div v-else class="text-center p-10">
+            <p>Medium nicht gefunden.</p>
+        </div>
+    </div>
+</template>
