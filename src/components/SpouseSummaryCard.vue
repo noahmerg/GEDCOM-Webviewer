@@ -3,6 +3,7 @@ import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 import Divider from 'primevue/divider';
+import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
 // Optional: importiere die ChildSummaryCard, wenn du sie auch auslagerst
 // import ChildSummaryCard from './ChildSummaryCard.vue';
 
@@ -60,7 +61,7 @@ defineProps({
             <h4 class="text-base font-medium mb-2">Kinder:</h4>
             <div class="flex flex-wrap -mx-2">
                 <div v-for="child in relationship.children" :key="child.id" class="w-full md:w-1/2 px-2 mb-4 flex">
-                    <PersonSummaryCard :person="child" show-gender="true" />
+                    <PersonSummaryCard :person="child" showGender="true" />
                 </div>
             </div>
         </div>

@@ -157,7 +157,7 @@ onMounted(async () => {
                                 <h3 class="mb-2">Geschwister</h3>
                                 <div v-if="personData.siblingsObjects?.length > 0" class="flex flex-wrap -mx-2">
                                     <div v-for="sibling in personData.siblingsObjects" :key="sibling.id" class="w-full sm:w-1/2 px-2 mb-4 flex">
-                                        <PersonSummaryCard :person="sibling" show-gender="true" />
+                                        <PersonSummaryCard :person="sibling" showGender="true" />
                                     </div>
                                 </div>
                                 <p v-else class="text-gray-600">Keine Geschwister verzeichnet.</p>
