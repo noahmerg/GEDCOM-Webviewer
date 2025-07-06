@@ -76,8 +76,10 @@ const researchLinks = computed(() => [
 ]);
 
 const geocode = async (place) => {
+    const request = `https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`
+    console.log(request)
     const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`
+        request
     )
     const data = await response.json()
     return data[0] ? [parseFloat(data[0].lat), parseFloat(data[0].lon)] : null
@@ -226,7 +228,6 @@ function getFactTypeLabel(tag) {
                                     <span class="text-sm text-gray-500">{{ reference.date?.formattedDate || '–' }}</span>
                                 </div>
 
-                                <!-- Verknüpfte Person/Familie -->
                                 <div v-if="reference.parentEntity" class="mb-2">
                                     <a @click="navigateToEntity(reference.parentEntity.id, reference.entityType)"
                                        class="text-primary-600 hover:underline cursor-pointer font-medium">
@@ -235,7 +236,6 @@ function getFactTypeLabel(tag) {
                                     </a>
                                 </div>
 
-                                <!-- Falls Parent Entity nicht gefunden wurde -->
                                 <div v-else class="mb-2">
                                     <span class="text-gray-500 italic">Unbekannte Entität ({{ reference.parent }})</span>
                                 </div>
@@ -243,7 +243,6 @@ function getFactTypeLabel(tag) {
                                 <!-- Zusätzliche Details -->
                                 <p v-if="reference.value" class="text-sm text-gray-600 mb-1">{{ reference.value }}</p>
                                 <p v-if="reference.placeString" class="text-sm text-gray-500">{{ reference.placeString }}</p>
-                                <p v-if="reference.type" class="text-sm text-gray-500">{{ reference.type }}</p>
                             </div>
                         </div>
                         <p v-else class="text-gray-600">Keine Referenzen verzeichnet.</p>
