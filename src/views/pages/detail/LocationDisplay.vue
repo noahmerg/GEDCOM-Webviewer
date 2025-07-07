@@ -9,11 +9,7 @@ import TabPanel from 'primevue/tabpanel';
 import { Map, TileLayer, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { onMounted, ref, computed } from 'vue';
-import { generateRoute } from '@/router/index.js';
-import MediaTab from '@/views/pages/tabs/MediaTab.vue';
-import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
-import NotesTab from '@/views/pages/tabs/NotesTab.vue';
-import { getDisplayLabelForFact } from '../../../utils/tag-utils.js';
+import router from '@/router/index.js';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
@@ -78,16 +74,6 @@ const researchLinks = computed(() => [
         url: `https://s.meyersgaz.org/search?search=${urlEncodedName.value}`
     }
 ]);
-
-const entityTypeLabels = {
-    individual: 'Person',
-    family: 'Familie',
-    media: 'Medium',
-    location: 'Ort',
-    repository: 'Repository',
-    note: 'Notiz',
-    occupation: 'Beruf'
-};
 
 const geocode = async (place) => {
     const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`);

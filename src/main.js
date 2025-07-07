@@ -2,17 +2,17 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
 
-import Aura from '@primeuix/themes/aura'; // Stelle sicher, dass dieser Pfad korrekt ist
+import Aura from '@primeuix/themes/aura';
 import PrimeVue from 'primevue/config';
 import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 
-import '@/assets/styles.scss'; // Stelle sicher, dass dieser Pfad korrekt ist
-import { StyleClass } from 'primevue'; // Korrekter Import für die Direktive
+import '@/assets/styles.scss';
+import { StyleClass } from 'primevue';
 
-import { useGedcomStore } from '@/utils/gedcom-store.js'; // Pfad zu deiner Store-Datei
+import { useGedcomStore } from '@/utils/gedcom-store.js';
 
-import gedcomJsonDataFromFile from '/public/data/gedcom_data.json'; // Pfad zu deiner JSON-Datei
+import gedcomJsonDataFromFile from '/public/data/gedcom_data.json';
 
 const app = createApp(App);
 
