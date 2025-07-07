@@ -90,7 +90,7 @@ const detailFields = [
                 <Tabs value="0">
                     <TabList>
                         <Tab value="0">Kinder</Tab>
-                        <Tab value="1">Ereignisse</Tab>
+                        <Tab value="1">Fakten</Tab>
                         <Tab value="2">Medien</Tab>
                         <Tab value="3">Quellen</Tab>
                         <Tab value="4">Notizen</Tab>
@@ -108,7 +108,7 @@ const detailFields = [
 
                     <!-- EREIGNISSE -->
                     <TabPanel value="1" class="pt-3 mt-2">
-                        <FactsTab :facts="familyData.processedFacts" title="Familienereignisse" empty-text="Keine Ereignisse für diese Familie erfasst." />
+                        <FactsTab :facts="familyData.processedFacts" title="Fakten" empty-text="Keine Ereignisse für diese Familie erfasst." />
                     </TabPanel>
 
                     <!-- MEDIEN -->
