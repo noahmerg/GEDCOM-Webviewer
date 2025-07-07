@@ -67,7 +67,7 @@ const detailFields = [
                             <div class="space-y-4">
                                 <div v-for="source in props.repository.sourcesInRepository" :key="source.id" class="border rounded-lg p-4">
                                     <h4 class="mb-2">
-                                        <RouterLink :to="generateRoute(source.sourceId, 'source')" class="font-medium link">
+                                        <RouterLink :to="generateRoute(source.id, 'source')" class="font-medium link">
                                             {{ source.title || 'Unbenannte Quelle' }}
                                         </RouterLink>
                                     </h4>
