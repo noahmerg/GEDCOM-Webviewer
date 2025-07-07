@@ -1,7 +1,5 @@
-// FamilyList.vue // Erstelle diese Datei z.B. im selben Verzeichnis wie IndividualsList.vue // oder in einem components/ Verzeichnis.
-
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 
 import DataTable from 'primevue/datatable';
@@ -9,12 +7,10 @@ import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
-import FamilyDetail from '@/views/pages/detail/FamilyDetail.vue';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { formatIndividualName } from '@/utils/name-utils.js';
 
-// Pinia Store Instanz
 const gedcomStore = useGedcomStore();
 
 const familiesList = computed(() => {
@@ -35,11 +31,6 @@ const familiesList = computed(() => {
 });
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
-
-function viewFamilyDetails(family) {
-    console.log('Details anzeigen für Familie:', family.id, family);
-    router.push({ name: 'FamilyDetail', params: { id: family.id } });
-}
 </script>
 
 <template>
@@ -129,15 +120,4 @@ function viewFamilyDetails(family) {
     </div>
 </template>
 
-<style scoped>
-:deep(.p-tag) {
-    font-size: 0.8rem;
-    padding: 0.2rem 0.4rem;
-}
-
-:deep(.p-datatable-loading-overlay) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-</style>
+<style scoped></style>

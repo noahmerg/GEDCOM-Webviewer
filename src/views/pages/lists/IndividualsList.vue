@@ -1,11 +1,11 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
-import {Select} from 'primevue';
+import { Select } from 'primevue';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
@@ -68,7 +68,7 @@ const tableHeader = computed(() => {
     if (!selectedIndividual.value) {
         return 'Bitte eine Person auswählen';
     }
-    const modeLabel = viewModeOptions.value.find(opt => opt.value === selectedMode.value)?.label || '';
+    const modeLabel = viewModeOptions.value.find((opt) => opt.value === selectedMode.value)?.label || '';
     return `${modeLabel} für:`;
 });
 
@@ -77,17 +77,12 @@ function formatName(individual) {
     if (typeof individual.name === 'string') {
         return individual.name.replace(/\//g, '');
     }
-    if (typeof individual.name === 'object' && individual.name !== null) {
+    if (typeof individual.name === 'object') {
         const given = individual.name.given || '';
         const surname = (individual.name.surname || '').toUpperCase();
         return `${given} ${surname}`.trim();
     }
     return 'Unbekannter Name';
-}
-
-function viewIndividualDetails(individual) {
-    console.log('[IndividualList] Details anzeigen für:', individual.id, individual);
-    router.push({ name: 'IndividualDetail', params: { id: individual.id } });
 }
 
 onMounted(() => {
@@ -100,38 +95,30 @@ watch(selectedLineageEntryDataTable, (newSelection) => {
     }
 });
 
-
 watch(selectedIndividual, (newIndividual) => {
     if (!newIndividual) {
         selectedLineageEntryDataTable.value = null;
         return;
     }
 
-    const correspondingEntry = lineageList.value.find(
-        (entry) => entry.individual.id === newIndividual.id
-    );
+    const correspondingEntry = lineageList.value.find((entry) => entry.individual.id === newIndividual.id);
 
     if (selectedIndividual.value?.individual?.id !== newIndividual.id) {
         selectedLineageEntryDataTable.value = correspondingEntry || null;
     }
 
-    console.log("selectedIndividual", selectedIndividual.value);
+    console.log('selectedIndividual', selectedIndividual.value);
 });
 
-function romanize (num) {
-    if (isNaN(num))
-        return NaN;
+function romanize(num) {
+    if (isNaN(num)) return NaN;
     let digits = String(+num).split(''),
-        key = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM',
-            '', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC',
-            '', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'],
+        key = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM', '', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC', '', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'],
         roman = '',
         i = 3;
-    while (i--)
-        roman = (key[+digits.pop() + (i * 10)] || "") + roman;
-    return Array(+digits.join("") + 1).join("M") + roman;
+    while (i--) roman = (key[+digits.pop() + i * 10] || '') + roman;
+    return Array(+digits.join('') + 1).join('M') + roman;
 }
-
 </script>
 
 <template>
@@ -179,7 +166,7 @@ function romanize (num) {
 
             <Column field="formattedName" header="Name" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
-                    {{data.formattedName}}
+                    {{ data.formattedName }}
                 </template>
             </Column>
 
@@ -238,40 +225,22 @@ function romanize (num) {
                 </div>
                 <div class="flex justify-start items-center gap-2">
                     <span class="text-lg font-light">{{ tableHeader }}</span>
-                    <Select
-                        v-model="selectedIndividual"
-                        :options="individualsList"
-                        optionLabel="formattedName"
-                        placeholder="Person auswählen"
-                        show-clear
-                        :filter="true"
-                        data-key="id"
-                    />
-                    <SelectButton
-                        v-model="selectedMode"
-                        :options="viewModeOptions"
-                        optionLabel="label"
-                        optionValue="value"
-                        :disabled="!selectedIndividual"
-                        :allow-empty="false"
-                    />
+                    <Select v-model="selectedIndividual" :options="individualsList" optionLabel="formattedName" placeholder="Person auswählen" show-clear :filter="true" data-key="id" />
+                    <SelectButton v-model="selectedMode" :options="viewModeOptions" optionLabel="label" optionValue="value" :disabled="!selectedIndividual" :allow-empty="false" />
                 </div>
             </template>
 
             <template #empty>
-                <div class="text-center p-5">
-                    Bitte wählen Sie oben eine Person und einen Anzeigemodus aus.
-                </div>
+                <div class="text-center p-5">Bitte wählen Sie oben eine Person und einen Anzeigemodus aus.</div>
             </template>
 
             <Column style="text-align: center; width: 1rem" bodyClass="text-center">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm mr-2"
-                        @click="viewIndividualDetails(data.individual)"
-                        v-tooltip.top="'Details anzeigen'"
-                    />
+                    <RouterLink :to="generateRoute(data.individual, 'individual')" custom v-slot="{ navigate, href }">
+                        <a :href="href">
+                            <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm" @click="navigate" v-tooltip.top="'Details anzeigen'" />
+                        </a>
+                    </RouterLink>
                 </template>
             </Column>
 
@@ -306,20 +275,8 @@ function romanize (num) {
                     <span v-if="data.individual?.deathDate?.timeStamp">{{ data.individual.deathDate.timeStamp[0] }}</span>
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
-<style scoped>
-:deep(.p-tag) {
-    font-size: 0.8rem;
-    padding: 0.2rem 0.4rem;
-}
-
-:deep(.p-datatable-loading-overlay) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-</style>
+<style scoped></style>

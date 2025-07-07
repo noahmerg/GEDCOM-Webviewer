@@ -1,5 +1,3 @@
-// OccupationsList.vue
-
 <script setup>
 import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
@@ -8,7 +6,7 @@ import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { getFormattedDate } from '@/utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -17,12 +15,6 @@ const occupationsList = computed(() => gedcomStore.allOccupationsArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-function viewOccupationDetails(occupation) {
-    console.log('Details anzeigen für Beruf:', occupation.id, occupation);
-    router.push({ name: 'OccupationDetail', params: { id: occupation.id } });
-}
-
-// Hilfsfunktion zur Berechnung der Personenanzahl mit diesem Beruf
 function getPersonCount(occupation) {
     return occupation.count || 0;
 }
@@ -67,13 +59,10 @@ function getPersonCount(occupation) {
                 </template>
             </Column>
 
-            <!-- ID Spalte -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 12rem"></Column>
 
-            <!-- Berufsbezeichnung Spalte -->
             <Column field="occupationName" header="Berufsbezeichnung" :sortable="true" style="min-width: 15rem"></Column>
 
-            <!-- Anzahl Personen Spalte -->
             <Column field="count" header="Anzahl Personen" :sortable="true" style="width: 10rem">
                 <template #body="{ data }">
                     {{ getPersonCount(data) }}

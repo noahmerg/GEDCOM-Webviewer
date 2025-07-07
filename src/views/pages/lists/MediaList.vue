@@ -1,5 +1,3 @@
-// MediaList.vue
-
 <script setup>
 import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
@@ -9,7 +7,7 @@ import Button from 'primevue/button';
 import Image from 'primevue/image';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { getFormattedDate } from '@/utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -18,12 +16,6 @@ const mediaList = computed(() => gedcomStore.allMediaArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-function viewMediaDetails(media) {
-    console.log('Details anzeigen für Medium:', media.id, media);
-    router.push({ name: 'MediaDetail', params: { id: media.id } });
-}
-
-// Hilfsfunktion zur Formatierung des Medientyps
 function getMediaTypeLabel(mediaType) {
     const types = {
         PHOTO: 'Foto',
@@ -35,16 +27,13 @@ function getMediaTypeLabel(mediaType) {
     return types[mediaType] || mediaType || 'Unbekannt';
 }
 
-// Hilfsfunktion zur Behandlung des korrekten Bildpfads
 function getImagePath(relativePath) {
     if (!relativePath) return '/placeholder-image.png';
 
-    // Pfad anpassen, damit er auf den public/data/media-Ordner zeigt
     const path = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
     return `/data${path}`;
 }
 
-// Prüft, ob die Datei ein unterstütztes Bildformat hat
 function isImageFile(media) {
     if (!media.relativePath) return false;
 
@@ -94,7 +83,6 @@ function isImageFile(media) {
                 </template>
             </Column>
 
-            <!-- Vorschau Spalte -->
             <Column header="Vorschau" style="width: 100px" bodyClass="text-center">
                 <template #body="{ data }">
                     <div v-if="isImageFile(data)" class="media-preview">
@@ -106,23 +94,18 @@ function isImageFile(media) {
                 </template>
             </Column>
 
-            <!-- ID Spalte -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
 
-            <!-- Titel Spalte -->
             <Column field="title" header="Titel" :sortable="true" style="min-width: 15rem"></Column>
 
-            <!-- Typ Spalte -->
             <Column field="type" header="Typ" :sortable="true" style="width: 10rem">
                 <template #body="{ data }">
                     {{ getMediaTypeLabel(data.type) }}
                 </template>
             </Column>
 
-            <!-- Format Spalte -->
             <Column field="format" header="Format" :sortable="true" style="width: 10rem"></Column>
 
-            <!-- Pfad Spalte -->
             <!--
             <Column field="relativePath" header="Pfad" :sortable="true" style="min-width: 15rem;">
                 <template #body="{ data }">
@@ -141,12 +124,6 @@ function isImageFile(media) {
 </template>
 
 <style scoped>
-.truncate {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .media-preview {
     display: flex;
     justify-content: center;
@@ -154,12 +131,6 @@ function isImageFile(media) {
     width: 80px;
     height: 60px;
     margin: 0 auto;
-}
-
-.preview-image {
-    max-width: 80px;
-    max-height: 60px;
-    object-fit: contain;
 }
 
 .media-icon {

@@ -1,14 +1,12 @@
-// LocationList.vue
-
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { getFormattedDate } from '@/utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -16,11 +14,6 @@ const gedcomStore = useGedcomStore();
 const notesList = computed(() => gedcomStore.allNotesArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
-
-function viewNotesDetails(note) {
-    console.log('Details anzeigen für Notizen:', note.id, note);
-    router.push({ name: 'NoteDetail', params: { id: note.id } });
-}
 </script>
 
 <template>

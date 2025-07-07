@@ -1,5 +1,3 @@
-// SourcesList.vue
-
 <script setup>
 import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
@@ -7,8 +5,8 @@ import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
-import { getFormattedDate } from '../../../utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -17,12 +15,6 @@ const sourcesList = computed(() => gedcomStore.allSourcesArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-function viewSourceDetails(source) {
-    console.log('Details anzeigen für Quelle:', source.id, source);
-    router.push({ name: 'SourceDetail', params: { id: source.id } });
-}
-
-// Hilfsfunktion für Repository-Link
 function getRepositoryName(source) {
     if (!source.repository) return '-';
 

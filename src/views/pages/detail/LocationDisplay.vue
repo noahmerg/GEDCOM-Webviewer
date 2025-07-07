@@ -9,8 +9,9 @@ import TabPanel from 'primevue/tabpanel';
 import { Map, TileLayer, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { onMounted, ref, computed } from 'vue';
-import router from '@/router/index.js';
-
+import MediaTab from '@/views/pages/tabs/MediaTab.vue';
+import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
+import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 const props = defineProps(['location']);

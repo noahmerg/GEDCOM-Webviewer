@@ -1,5 +1,3 @@
-// LocationList.vue
-
 <script setup>
 import { computed } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
@@ -8,7 +6,7 @@ import Column from 'primevue/column';
 import Button from 'primevue/button';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import { getFormattedDate } from '@/utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
+import { generateRoute } from '@/router/index.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
 const gedcomStore = useGedcomStore();
@@ -16,11 +14,6 @@ const gedcomStore = useGedcomStore();
 const locationsList = computed(() => gedcomStore.allLocationsArray).value;
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
-
-function viewLocationDetails(location) {
-    console.log('Details anzeigen für Ort:', location.id, location);
-    router.push({ name: 'LocationDetail', params: { id: location.id } });
-}
 </script>
 
 <template>
