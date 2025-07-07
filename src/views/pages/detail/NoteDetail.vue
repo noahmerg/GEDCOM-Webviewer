@@ -7,83 +7,95 @@ import { useEntityLoader } from '@/composables/useEntityLoader.js';
 
 const gedcomStore = useGedcomStore();
 
+/**
+ * Erstellt eine einheitliche, flache Liste aller Referenzen auf eine Notiz.
+ * Diese Funktion ist analog zur `processSourceReferences` aufgebaut.
+ */
 function processNoteReferences(rawNote, processedNote) {
     const noteId = rawNote.id;
-    const references = {
-        individuals: [],
-        families: [],
-        media: [],
-        locations: [],
-        repositories: [],
-        sources: [],
-        occupations: []
-    };
+    const references = [];
 
     if (!noteId) {
-        processedNote.noteReferences = references;
+        processedNote.noteReferences = [];
         return;
     }
 
-    // Prüfe alle Individuals
+    const hasNoteRef = (entity) => entity.notes?.includes(noteId);
+
+    const createReferenceObject = (baseObject, entityType, parentEntity) => {
+        const ref = {
+            ...baseObject,
+            entityType: entityType,
+            parentEntity: parentEntity,
+            displayDate: baseObject.date?.formattedDate || '-',
+            place: baseObject.placeString ? { name: baseObject.placeString } : null
+        };
+        if (!ref.id) {
+            ref.id = `${parentEntity.id}-${baseObject.tag}-${Math.random()}`;
+        }
+        return ref;
+    };
+
     (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
-        let hasReference = false;
-        const reasons = [];
-        if (individual.notes?.includes(noteId)) {
-            hasReference = true;
-            reasons.push('Direkte Referenz');
+        if (hasNoteRef(individual)) {
+            references.push(createReferenceObject({ id: `${individual.id}-direct`, tag: 'INDI' }, 'individual', individual));
         }
         (individual.facts || []).forEach((fact) => {
-            if (fact.notes?.includes(noteId)) {
-                hasReference = true;
-                reasons.push(`Fact: ${fact.tag}`);
+            if (hasNoteRef(fact)) {
+                references.push(createReferenceObject(fact, 'individual', individual));
             }
         });
-        if (hasReference) {
-            references.individuals.push({ ...individual, referenceReasons: reasons });
-        }
     });
 
-    // Prüfe alle Families
     (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
-        let hasReference = false;
-        const reasons = [];
-        if (family.notes?.includes(noteId)) {
-            hasReference = true;
-            reasons.push('Direkte Referenz');
+        if (hasNoteRef(family)) {
+            references.push(createReferenceObject({ id: `${family.id}-direct`, tag: 'FAM' }, 'family', family));
         }
         (family.facts || []).forEach((fact) => {
-            if (fact.notes?.includes(noteId)) {
-                hasReference = true;
-                reasons.push(`Fact: ${fact.tag}`);
+            if (hasNoteRef(fact)) {
+                references.push(createReferenceObject(fact, 'family', family));
             }
         });
-        if (hasReference) {
-            references.families.push({ ...family, referenceReasons: reasons });
-        }
     });
 
-    // Prüfe andere Entitäten (einfachere Prüfung)
-    const checkEntityList = (entityArray, key) => {
+    const checkEntityList = (entityArray, entityType, nameKey = 'name', idKey = 'id') => {
         (entityArray.value || []).forEach((entity) => {
-            if (entity.notes?.includes(noteId)) {
-                references[key].push(entity);
+            if (hasNoteRef(entity)) {
+                let displayName;
+                if (entityType === 'note') {
+                    displayName = `Notiz ${entity[idKey]}`;
+                } else {
+                    displayName = entity[nameKey] || `Unbenanntes ${entityType}`;
+                }
+
+                references.push(
+                    createReferenceObject(
+                        {
+                            id: `${entityType}-${entity[idKey]}`,
+                            tag: 'Direkte Referenz',
+                            parentEntity: { ...entity, name: displayName }
+                        },
+                        entityType,
+                        { ...entity, name: displayName }
+                    )
+                );
             }
         });
     };
 
-    checkEntityList(gedcomStore.allMediaArray, 'media');
-    checkEntityList(gedcomStore.allSourcesArray, 'sources');
-    checkEntityList(gedcomStore.allLocationsArray, 'locations');
-    checkEntityList(gedcomStore.allRepositoriesArray, 'repositories');
-    checkEntityList(gedcomStore.allOccupationsArray, 'occupations');
+    // Alle relevanten Listen prüfen
+    checkEntityList(gedcomStore.allMediaArray, 'media', 'title');
+    checkEntityList(gedcomStore.allSourcesArray, 'source', 'title'); // Quellen hinzugefügt
+    checkEntityList(gedcomStore.allLocationsArray, 'location');
+    checkEntityList(gedcomStore.allNotesArray, 'note', 'text', 'id');
+    checkEntityList(gedcomStore.allRepositoriesArray, 'repository');
+    checkEntityList(gedcomStore.allOccupationsArray, 'occupation', 'occupationName');
 
     processedNote.noteReferences = references;
 }
 
-// --- STANDARDISIERTE PROCESS-FUNKTION FÜR GEMEINSAME TABS ---
 /**
  * Lädt die Standard-Daten für die Medien- und Quellen-Tabs.
- * Eine Notiz kann keine weiteren Notizen haben, daher wird `displayNotes` hier weggelassen.
  */
 function processStandardTabs(rawNote, processedNote) {
     const id = rawNote.id;
@@ -102,9 +114,7 @@ const { isLoading, processedEntity: currentNoteProcessed } = useEntityLoader(ged
         <div v-if="isLoading" class="text-center">
             <DetailSkeleton />
         </div>
-
         <NoteDisplay v-else-if="currentNoteProcessed" :note="currentNoteProcessed" />
-
         <div v-else class="text-center p-10">
             <p>Notiz nicht gefunden.</p>
         </div>

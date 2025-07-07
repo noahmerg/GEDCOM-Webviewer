@@ -152,7 +152,19 @@ export function getDisplayLabelForFact(fact) {
     const tagKey = fact.tag.toUpperCase();
     const typeKey = fact.type ? fact.type.toUpperCase() : '';
 
-    // Neue Sonderbehandlung für den MARR-Tag (Eheschließung)
+    // --- NEUE SONDERBEHANDLUNG für unsere Referenz-Tags ---
+    // Dies wird zuerst geprüft, bevor die allgemeine Logik greift.
+    switch (tagKey) {
+        case 'INDI':
+            return 'Person'; // Oder spezifischer: 'Direkte Referenz (Person)'
+        case 'FAM':
+            return 'Familie'; // Oder spezifischer: 'Direkte Referenz (Familie)'
+        case 'DIREKTE REFERENZ': // Fängt den String-Tag ab
+            return 'Direkte Referenz';
+    }
+    // --------------------------------------------------------
+
+    // Sonderbehandlung für den MARR-Tag (Eheschließung)
     if (tagKey === 'MARR') {
         if (typeKey === 'CIVIL') {
             return 'Standesamtliche Trauung';
@@ -171,5 +183,5 @@ export function getDisplayLabelForFact(fact) {
     }
 
     // 2. Wenn kein 'type' vorhanden ist, verwende das Mapping für den TAG.
-    return GEDCOM_TAG_LABELS[tagKey] || tagKey; // Fallback auf den rohen TAG, wenn nicht im Mapping
+    return GEDCOM_TAG_LABELS[tagKey] || fact.tag; // Fallback auf den rohen fact.tag (wichtig!)
 }

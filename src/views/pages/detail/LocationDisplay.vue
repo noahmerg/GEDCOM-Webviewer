@@ -79,6 +79,16 @@ const researchLinks = computed(() => [
     }
 ]);
 
+const entityTypeLabels = {
+    individual: 'Person',
+    family: 'Familie',
+    media: 'Medium',
+    location: 'Ort',
+    repository: 'Repository',
+    note: 'Notiz',
+    occupation: 'Beruf'
+};
+
 const geocode = async (place) => {
     const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`);
     const data = await response.json();
@@ -169,9 +179,13 @@ const detailFields = [
                         <h3 class="mb-2">Referenzen</h3>
                         <div v-if="props.location.locationReferences?.length > 0">
                             <div class="space-y-4">
-                                <div v-for="reference in props.location.locationReferences" :key="reference.id" class="mb-4 p-4 border rounded-lg">
-                                    <h4 class="font-normal mb-0">
-                                        <strong>{{ getDisplayLabelForFact(reference) }}: </strong>
+                                <div v-for="reference in props.location.locationReferences" :key="reference.id" class="p-4 border rounded-lg">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <span class="font-medium">{{ getDisplayLabelForFact(reference) }}</span>
+                                        <span class="text-sm text-gray-500">{{ entityTypeLabels[reference.entityType] || 'Unbekannt' }}</span>
+                                    </div>
+
+                                    <div class="mb-2">
                                         <RouterLink v-if="reference.parentEntity" :to="generateRoute(reference.parentEntity.id, reference.entityType)" class="link font-medium">
                                             <span v-if="reference.entityType === 'individual'"> {{ reference.parentEntity.givenName }} {{ reference.parentEntity.surname }} </span>
                                             <span v-else-if="reference.entityType === 'family'">
@@ -179,14 +193,11 @@ const detailFields = [
                                             </span>
                                         </RouterLink>
                                         <span v-else class="text-gray-500 italic">Unbekannte Entität ({{ reference.parent }})</span>
-                                    </h4>
+                                    </div>
 
-                                    <!-- Datum -->
                                     <p v-if="reference.displayDate !== '-'" class="text-sm text-gray-600 mb-1"><strong>Datum:</strong> {{ reference.displayDate }}</p>
-
-                                    <!-- Zusätzliche Details -->
                                     <p v-if="reference.value" class="text-sm text-gray-600 mb-1">{{ reference.value }}</p>
-                                    <p v-if="reference.type" class="text-sm text-gray-500">{{ reference.type }}</p>
+                                    <p v-if="reference.type" class="text-sm text-gray-600">{{ reference.type }}</p>
                                 </div>
                             </div>
                         </div>

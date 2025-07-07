@@ -4,88 +4,106 @@ import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateFullUrl } from '@/utils/url-utils.js';
 import { useEntityLoader } from '@/composables/useEntityLoader.js';
+import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
 
 const gedcomStore = useGedcomStore();
 
 function processSourceReferences(rawSource, processedSource) {
     const sourceId = rawSource.id;
-    const references = {
-        individuals: [],
-        families: [],
-        media: [],
-        locations: [],
-        repositories: [],
-        notes: [],
-        occupations: []
-    };
+    const references = [];
 
     if (!sourceId) {
-        processedSource.sourceReferences = references;
+        processedSource.sourceReferences = [];
         return;
     }
 
-    // Helferfunktion, um zu prüfen, ob ein `sources`-Array die gesuchte ID enthält
     const hasSourceRef = (entity) => entity.sources?.some((ref) => ref.sourceId === sourceId);
 
-    // Prüfe alle Individuals
-    (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
-        let hasReference = false;
-        const reasons = [];
-        if (hasSourceRef(individual)) {
-            hasReference = true;
-            reasons.push('Direkte Referenz');
+    const createReferenceObject = (baseObject, entityType, parentEntity) => {
+        const ref = {
+            ...baseObject,
+            entityType: entityType,
+            parentEntity: parentEntity,
+            displayDate: baseObject.date?.formattedDate || '-',
+            place: baseObject.placeString ? { name: baseObject.placeString } : null
+        };
+
+        if (!ref.id) {
+            ref.id = `${parentEntity.id}-${ref.tag}-${Math.random()}`;
         }
+        return ref;
+    };
+
+    // 1. Referenzen von Personen und deren Fakten
+    (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
+        // Direkte Referenz auf die Person (hat typischerweise kein Datum)
+        if (hasSourceRef(individual)) {
+            references.push(createReferenceObject({ id: `${individual.id}-direct`, tag: 'INDI' }, 'individual', individual));
+        }
+        // Referenzen auf Fakten der Person
         (individual.facts || []).forEach((fact) => {
             if (hasSourceRef(fact)) {
-                hasReference = true;
-                reasons.push(`Fact: ${fact.tag}`);
+                references.push(createReferenceObject(fact, 'individual', individual));
             }
         });
-        if (hasReference) {
-            references.individuals.push({ ...individual, referenceReasons: reasons });
-        }
     });
 
-    // Prüfe alle Families
+    // 2. Referenzen von Familien und deren Fakten
     (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
-        let hasReference = false;
-        const reasons = [];
         if (hasSourceRef(family)) {
-            hasReference = true;
-            reasons.push('Direkte Referenz');
+            references.push(createReferenceObject({ id: `${family.id}-direct`, tag: 'FAM' }, 'family', family));
         }
         (family.facts || []).forEach((fact) => {
             if (hasSourceRef(fact)) {
-                hasReference = true;
-                reasons.push(`Fact: ${fact.tag}`);
+                references.push(createReferenceObject(fact, 'family', family));
             }
         });
-        if (hasReference) {
-            references.families.push({ ...family, referenceReasons: reasons });
-        }
     });
 
-    // Prüfe andere Entitäten
-    const checkEntityList = (entityArray, key) => {
+    // 3. Direkte Referenzen von anderen Entitäten (haben typischerweise kein Datum)
+    const checkEntityList = (entityArray, entityType, nameKey = 'name', idKey = 'id') => {
         (entityArray.value || []).forEach((entity) => {
             if (hasSourceRef(entity)) {
-                references[key].push(entity);
+                // BESTIMME DEN NAMEN FÜR DIE ANZEIGE
+                let displayName;
+                if (entityType === 'note') {
+                    // Spezifische Logik für Notizen
+                    displayName = `Notiz ${entity[idKey]}`;
+                } else {
+                    // Bisherige Logik für alle anderen Typen
+                    displayName = entity[nameKey] || `Unbenanntes ${entityType}`;
+                }
+
+                references.push(
+                    createReferenceObject(
+                        {
+                            id: `${entityType}-${entity[idKey]}`,
+                            tag: 'Direkte Referenz',
+                            // parentEntity ist hier die Entität selbst.
+                            parentEntity: { ...entity, name: displayName }
+                        },
+                        entityType,
+                        { ...entity, name: displayName }
+                    )
+                );
             }
         });
     };
 
-    checkEntityList(gedcomStore.allMediaArray, 'media');
-    checkEntityList(gedcomStore.allLocationsArray, 'locations');
-    checkEntityList(gedcomStore.allRepositoriesArray, 'repositories');
-    checkEntityList(gedcomStore.allNotesArray, 'notes');
-    checkEntityList(gedcomStore.allOccupationsArray, 'occupations');
+    // ... Aufrufe von checkEntityList ...
+    checkEntityList(gedcomStore.allMediaArray, 'media', 'title');
+    checkEntityList(gedcomStore.allLocationsArray, 'location');
+    checkEntityList(gedcomStore.allRepositoriesArray, 'repository');
+    checkEntityList(gedcomStore.allNotesArray, 'note', 'text', 'id');
+    checkEntityList(gedcomStore.allOccupationsArray, 'occupation', 'occupationName', 'id');
 
     processedSource.sourceReferences = references;
 }
-
 function processRepository(rawSource, processedSource) {
     if (rawSource.repository) {
-        processedSource.repositoryObject = gedcomStore.getRepositoryOfSource(rawSource.id);
+        const repo = gedcomStore.getRepositoryOfSource(rawSource.id);
+        processedSource.repositoryObject = repo;
+        processedSource.repositoryName = repo?.name || '-';
     }
 }
 
