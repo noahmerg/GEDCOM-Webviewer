@@ -1,0 +1,13 @@
+<svg width="260" height="214" viewBox="0 0 260 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="26" y="120" width="209" height="13" fill="#8FD6BD"/>
+<rect x="124" y="25" width="13" height="189" fill="#8FD6BD"/>
+<rect x="44" y="60.8481" width="13" height="102" transform="rotate(-49.2486 44 60.8481)" fill="#8FD6BD"/>
+<rect width="13" height="102" transform="matrix(0.652778 0.75755 0.75755 -0.652778 129 117.583)" fill="#8FD6BD"/>
+<path d="M153 133.033C152.669 133.011 152.336 133 152 133C144.052 133 137.549 139.182 137.034 147H123.966C123.451 139.182 116.948 133 109 133C108.664 133 108.331 133.011 108 133.033V133H153V133.033Z" fill="#8FD6BD"/>
+<path d="M103 206.681C114.905 204.766 124 194.445 124 182C124 181.665 123.991 181.332 123.978 181L137.021 181C137.008 181.332 137 181.665 137 182C137 194.445 146.094 204.766 158 206.681L158 214L103 214L103 206.681Z" fill="#8FD6BD"/>
+<circle cx="130" cy="25" r="25" fill="#8FD6BD"/>
+<circle cx="50" cy="55" r="25" fill="#8FD6BD"/>
+<circle cx="25" cy="127" r="25" fill="#8FD6BD"/>
+<circle cx="235" cy="127" r="25" fill="#8FD6BD"/>
+<circle cx="210" cy="55" r="25" fill="#8FD6BD"/>
+</svg>

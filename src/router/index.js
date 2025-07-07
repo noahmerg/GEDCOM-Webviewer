@@ -1,19 +1,11 @@
-// Es wird die Hauptlayout-Komponente importiert
 import AppLayout from '@/layout/AppLayout.vue';
-// und die Router-Funktionen aus Vue Router
 import { createRouter, createWebHistory } from 'vue-router';
 import { formatIndividualName } from '@/utils/name-utils.js';
 
 const router = createRouter({
-    // nutzt den HTML5-History-Modus, um die URL sauber zu halten ohne Hash
     history: createWebHistory(),
-
-    // die Anwendung hat eine hierarchische Struktur mit verschachtelten Routen
-    // Hauptteil der App verwendet das AppLayout
-    // spezielle Seiten wie Login haben kein gemeinsames Layout
     routes: [
         {
-            // Hauptroute mit verschachtelten Kindern
             path: '/',
             component: AppLayout,
             children: [
@@ -40,7 +32,6 @@ const router = createRouter({
                     component: () => import('@/views/pages/detail/IndividualDetail.vue'),
                     meta: {
                         breadcrumb: {
-                            // Label ist jetzt eine Funktion
                             label: (params, store) => {
                                 const individual = store.getIndividualById(params.id);
                                 return formatIndividualName(individual);
@@ -220,12 +211,6 @@ const router = createRouter({
     ]
 });
 
-/**
- * Generiert ein Vue Router-Routenobjekt für die Navigation.
- * @param {string} entityId - Die ID der Entität.
- * @param {string} entityType - Der Typ der Entität (z.B. 'individual', 'location').
- * @returns {object} Ein gültiges Routenobjekt für <RouterLink> oder ein leeres Objekt.
- */
 export function generateRoute(entityId, entityType) {
     if (!entityId || !entityType) return {};
 
