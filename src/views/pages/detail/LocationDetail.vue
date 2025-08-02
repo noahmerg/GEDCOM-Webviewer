@@ -9,6 +9,11 @@ import { getFormattedDate } from '@/utils/date-utils.js';
 
 const gedcomStore = useGedcomStore();
 
+function processCoordinates(rawLocation, processedLocation) {
+    processedLocation.displayLatitude = rawLocation.latitude === 0 ? '-' : rawLocation.latitude;
+    processedLocation.displayLongitude = rawLocation.longitude === 0 ? '-' : rawLocation.longitude;
+}
+
 function processLocationReferences(rawLocation, processedLocation) {
     const locationId = rawLocation.id;
     if (!locationId) {
@@ -57,7 +62,7 @@ function processStandardTabs(rawLocation, processedLocation) {
     processedLocation.displayNotes = gedcomStore.getNotesForLocation(id) || [];
 }
 
-const locationProcessingPipeline = [processLocationReferences, processStandardTabs];
+const locationProcessingPipeline = [processCoordinates, processLocationReferences, processStandardTabs];
 
 const { isLoading, processedEntity: currentLocationProcessed } = useEntityLoader(gedcomStore.getLocationById, locationProcessingPipeline);
 </script>

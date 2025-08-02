@@ -60,8 +60,8 @@ const detailFields = [
 
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Personen mit diesem Beruf</h3>
-                        <div v-if="props.occupation.peopleWithOccupation?.length > 0">
-                            <div v-for="person in props.occupation.peopleWithOccupation" :key="person.id">
+                        <div v-if="props.occupation.peopleWithOccupation?.length > 0" class="flex flex-wrap -mx-2">
+                            <div v-for="person in props.occupation.peopleWithOccupation" :key="person.id" class="w-full sm:w-1/2 px-2 mb-4 flex">
                                 <PersonSummaryCard :person="person" />
                             </div>
                         </div>

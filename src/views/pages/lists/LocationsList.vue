@@ -67,13 +67,13 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
             <Column field="latitude" header="Breitengrad" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
-                    {{ typeof data.latitude === 'number' ? data.latitude.toFixed(4) : '–' }}
+                    {{ typeof data.latitude === 'number' && data.latitude ? data.latitude.toFixed(4) : '-' }}
                 </template>
             </Column>
 
             <Column field="longitude" header="Längengrad" :sortable="true" style="min-width: 8rem; width: 10rem">
                 <template #body="{ data }">
-                    {{ typeof data.longitude === 'number' ? data.longitude.toFixed(4) : '–' }}
+                    {{ typeof data.longitude === 'number' && data.longitude !== 0 ? data.longitude.toFixed(4) : '-' }}
                 </template>
             </Column>
 

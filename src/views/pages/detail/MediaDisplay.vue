@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, computed } from 'vue';
+import { computed } from 'vue';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';

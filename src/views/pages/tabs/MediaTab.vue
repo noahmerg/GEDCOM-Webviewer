@@ -1,6 +1,5 @@
 <!-- src/components/tabs/MediaListTab.vue -->
 <script setup>
-import { defineProps } from 'vue';
 import Image from 'primevue/image';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js'; // Oder wo auch immer du es platziert hast
@@ -20,10 +19,7 @@ defineProps({
             <div class="space-y-4">
                 <div v-for="mediaItem in media" :key="mediaItem.id" class="border rounded-lg p-4">
                     <h4 class="mb-3">
-                        <RouterLink
-                            :to="generateRoute(mediaItem.id, 'media')"
-                            class="font-medium link"
-                        >
+                        <RouterLink :to="generateRoute(mediaItem.id, 'media')" class="font-medium link">
                             {{ mediaItem.title || 'Unbenanntes Medium' }}
                         </RouterLink>
                     </h4>

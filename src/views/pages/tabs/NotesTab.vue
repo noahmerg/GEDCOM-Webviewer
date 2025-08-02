@@ -1,6 +1,5 @@
 <!-- src/components/tabs/NoteListTab.vue -->
 <script setup>
-import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 import Divider from 'primevue/divider';
@@ -28,12 +27,9 @@ defineProps({
 
                     <!-- Link zur Detailseite der Notiz -->
                     <div class="mt-2">
-                        <RouterLink
-                            :to="generateRoute(note.id, 'note')"
-                            class="link text-sm"
-                        >
-                            <i class="pi pi-arrow-up-right" style="font-size: 0.8rem; vertical-align: middle;"></i>
-                            <span class="ml-1" style="vertical-align: middle;">Mehr Informationen zur Notiz</span>
+                        <RouterLink :to="generateRoute(note.id, 'note')" class="link text-sm">
+                            <i class="pi pi-arrow-up-right" style="font-size: 0.8rem; vertical-align: middle"></i>
+                            <span class="ml-1" style="vertical-align: middle">Mehr Informationen zur Notiz</span>
                         </RouterLink>
                     </div>
                 </div>

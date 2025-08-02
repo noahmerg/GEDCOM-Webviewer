@@ -1,6 +1,5 @@
 <!-- src/components/tabs/SourcesTab.vue -->
 <script setup>
-import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 
@@ -18,12 +17,8 @@ defineProps({
         <div v-if="sources?.length > 0">
             <div class="space-y-4">
                 <div v-for="sourceRef in sources" :key="`${sourceRef.sourceId}-${sourceRef.page || 'no-page'}`" class="border rounded-lg p-4">
-
                     <h4 class="mb-2">
-                        <RouterLink
-                            :to="generateRoute(sourceRef.sourceId, 'source')"
-                            class="font-medium link"
-                        >
+                        <RouterLink :to="generateRoute(sourceRef.sourceId, 'source')" class="font-medium link">
                             {{ sourceRef.sourceObject?.title || 'Unbenannte Quelle' }}
                         </RouterLink>
                     </h4>
