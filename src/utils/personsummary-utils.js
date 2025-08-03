@@ -33,6 +33,6 @@ export function createPersonSummary(personRaw) {
         displayBirthLocation: getDisplayLocation(personRaw.birthLocation, personRaw.birthPlace),
         displayDeathDate: getFormattedDate(personRaw.deathDate),
         displayDeathLocation: getDisplayLocation(personRaw.deathLocation, personRaw.deathPlace),
-        genderSymbol: personRaw.isMale ? MALE_SYMBOL : personRaw.isMale === false ? FEMALE_SYMBOL : UNKNOWN_SYMBOL
+        genderSymbol: personRaw.male ? MALE_SYMBOL : personRaw.male === false ? FEMALE_SYMBOL : UNKNOWN_SYMBOL
     };
 }

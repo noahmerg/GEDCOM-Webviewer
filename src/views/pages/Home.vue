@@ -57,8 +57,8 @@ const summaryTableData = computed(() => {
     const individuals = gedcomStore.allIndividualsArray.value;
     const families = gedcomStore.allFamiliesArray.value;
 
-    const men = individuals.filter((p) => p.isMale);
-    const women = individuals.filter((p) => !p.isMale);
+    const men = individuals.filter((p) => p.male);
+    const women = individuals.filter((p) => !p.male);
 
     const living = individuals.filter((p) => !p.deathDate).length;
     const deceased = individuals.length - living;
@@ -153,7 +153,7 @@ const givenNamesData = computed(() => {
     individuals.forEach((p) => {
         const name = p.givenName?.split(',')[0].split(' ')[0]; // Nur der erste Vorname
         if (name) {
-            if (p.isMale) maleNames[name] = (maleNames[name] || 0) + 1;
+            if (p.male) maleNames[name] = (maleNames[name] || 0) + 1;
             else femaleNames[name] = (femaleNames[name] || 0) + 1;
         }
     });
@@ -192,8 +192,8 @@ const birthplacesData = computed(() => {
 const genderChartData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return { labels: [], datasets: [] };
     const individuals = gedcomStore.allIndividualsArray.value;
-    const men = individuals.filter((p) => p.isMale).length;
-    const women = individuals.filter((p) => !p.isMale).length;
+    const men = individuals.filter((p) => p.male).length;
+    const women = individuals.filter((p) => !p.male).length;
     const unknown = individuals.length - men - women;
     return {
         labels: ['Männer', 'Frauen', 'Unbekannt'],

@@ -27,7 +27,7 @@ defineProps({
                     <div class="flex flex-col sm:flex-row gap-4">
                         <div class="w-full sm:w-1/3">
                             <!-- Das Image löst nur die Vorschau aus, keinen Link -->
-                            <Image v-if="mediaItem.isImage && mediaItem.fullUrl" :src="mediaItem.fullUrl" :alt="mediaItem.title" imageClass="w-full rounded-md cursor-pointer" preview />
+                            <Image v-if="mediaItem.image && mediaItem.fullUrl" :src="mediaItem.fullUrl" :alt="mediaItem.title" imageClass="w-full rounded-md cursor-pointer" preview />
 
                             <!-- Der Platzhalter für Nicht-Bilder ist ein <RouterLink> -->
                             <RouterLink v-else :to="generateRoute(mediaItem.id, 'media')">
@@ -41,7 +41,7 @@ defineProps({
                                 <div v-if="mediaItem.format"><strong>Format:</strong> {{ mediaItem.format }}</div>
                                 <div v-if="mediaItem.type"><strong>Typ:</strong> {{ mediaItem.type }}</div>
                                 <div v-if="mediaItem.relativePath" class="break-all"><strong>Dateipfad:</strong> {{ mediaItem.relativePath }}</div>
-                                <div v-if="mediaItem.isImage !== undefined"><strong>Ist Bild:</strong> {{ mediaItem.isImage ? 'Ja' : 'Nein' }}</div>
+                                <div v-if="mediaItem.image !== undefined"><strong>Ist Bild:</strong> {{ mediaItem.image ? 'Ja' : 'Nein' }}</div>
                             </div>
                         </div>
                     </div>

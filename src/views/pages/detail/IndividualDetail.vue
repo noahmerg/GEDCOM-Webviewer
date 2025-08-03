@@ -40,10 +40,10 @@ function processImageUrl(rawPerson, processedPerson) {
 }
 
 function processGender(rawPerson, processedPerson) {
-    if (rawPerson.isMale === true) {
+    if (rawPerson.male === true) {
         processedPerson.genderSymbol = MALE_SYMBOL;
         processedPerson.genderText = MALE_TEXT;
-    } else if (rawPerson.isMale === false) {
+    } else if (rawPerson.male === false) {
         processedPerson.genderSymbol = FEMALE_SYMBOL;
         processedPerson.genderText = FEMALE_TEXT;
     } else {

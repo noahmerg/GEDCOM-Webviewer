@@ -40,7 +40,7 @@ function isImageFile(media) {
     const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
     const extension = media.relativePath.split('.').pop().toLowerCase();
 
-    return media.isImage || imageExtensions.includes(extension);
+    return media.image || imageExtensions.includes(extension);
 }
 </script>
 
