@@ -9,25 +9,42 @@ import TabPanel from 'primevue/tabpanel';
 import { Map, TileLayer, Marker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { onMounted, ref, computed } from 'vue';
-import router from '@/router/index.js';
-
+import MediaTab from '@/views/pages/tabs/MediaTab.vue';
+import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
+import NotesTab from '@/views/pages/tabs/NotesTab.vue';
+import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
+import { generateRoute } from '@/router/index.js';
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
 const props = defineProps(['location']);
+const locationData = computed(() => props.location);
 
-const locationName = ref(props.location.name);
-const locationCoords = ref([props.location.latitude, props.location.longitude]);
+const hasValidCoordinates = computed(() => {
+    return Math.sign(locationData.value.latitude) !== 0 || Math.sign(locationData.value.longitude) !== 0;
+});
+
+const activeTab = ref(hasValidCoordinates.value ? '0' : '1');
 
 // Computed für URL-encodierten Namen
-const urlEncodedName = computed(() => encodeURIComponent(locationName.value || ''));
+const urlEncodedName = computed(() => encodeURIComponent(locationData.value.name || ''));
+
+const entityTypeLabels = {
+    individual: 'Person',
+    family: 'Familie',
+    media: 'Medium',
+    location: 'Ort',
+    repository: 'Repository',
+    note: 'Notiz',
+    occupation: 'Beruf',
+    source: 'Quelle'
+};
 
 // Computed für Links
 const mapLinks = computed(() => {
-    const hasCoords = Math.sign(locationCoords.value[0]) !== 0 && Math.sign(locationCoords.value[1]) !== 0;
-    const lat = locationCoords.value[0];
-    const lng = locationCoords.value[1];
+    const lat = locationData.value.latitude;
+    const lng = locationData.value.longitude;
 
-    if (hasCoords) {
+    if (hasValidCoordinates.value) {
         return [
             {
                 label: 'Google Maps',
@@ -82,25 +99,29 @@ const geocode = async (place) => {
 };
 
 onMounted(async () => {
-    console.log(locationName.value);
-    console.log(locationCoords.value);
+    if (hasValidCoordinates.value) {
+        console.log(locationData.value.name);
+        console.log(locationData.value.latitude + ' ' + locationData.value.longitude);
 
-    const coords = Math.sign(locationCoords.value[0]) !== 0 && Math.sign(locationCoords.value[1]) !== 0 ? locationCoords.value : await geocode(locationName.value);
+        const lat = locationData.value.latitude;
+        const lng = locationData.value.longitude;
 
-    const map = new Map('map').setView(coords, 13);
+        const coords = Math.sign(lat) !== 0 || Math.sign(lng) !== 0 ? [lat, lng] : await geocode(locationData.value.name);
+        const map = new Map('map').setView(coords, 13);
 
-    new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap'
-    }).addTo(map);
+        new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
 
-    new Marker(coords).addTo(map);
+        new Marker(coords).addTo(map);
 
-    console.log('coords', coords);
+        console.log('coords', coords);
+    }
 });
 
 const detailFields = [
-    { label: 'Breitengrad', key: 'latitude' },
-    { label: 'Längengrad', key: 'longitude' }
+    { label: 'Breitengrad', key: 'displayLatitude' },
+    { label: 'Längengrad', key: 'displayLongitude' }
 ];
 </script>
 
@@ -114,7 +135,7 @@ const detailFields = [
                     <!-- Location Name -->
                     <div class="flex flex-col text-center md:text-left mt-4">
                         <div class="font-semibold text-2xl leading-8">
-                            {{ locationName || 'Ortsname' }}
+                            {{ locationData.name || 'Ortsname' }}
                         </div>
                     </div>
 
@@ -147,16 +168,16 @@ const detailFields = [
 
             <!-- Right Column with Tabs -->
             <div class="flex-1">
-                <Tabs value="0">
+                <Tabs v-model:value="activeTab">
                     <TabList>
-                        <Tab value="0">Karte</Tab>
+                        <Tab v-if="hasValidCoordinates" value="0">Karte</Tab>
                         <Tab value="1">Referenzen</Tab>
                         <Tab value="2">Medien</Tab>
                         <Tab value="3">Quellen</Tab>
                         <Tab value="4">Notizen</Tab>
                     </TabList>
 
-                    <TabPanel value="0" class="pt-3 mt-2">
+                    <TabPanel v-if="hasValidCoordinates" value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Karte</h3>
                         <div id="map" style="height: 400px; border-radius: 8px"></div>
                     </TabPanel>

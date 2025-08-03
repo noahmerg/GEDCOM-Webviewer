@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, computed } from 'vue';
+import { computed } from 'vue';
 import Divider from 'primevue/divider';
 import Tabs from 'primevue/tabs';
 import TabList from 'primevue/tablist';

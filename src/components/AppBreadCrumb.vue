@@ -1,6 +1,5 @@
 <script setup>
 import Breadcrumb from 'primevue/breadcrumb'; // Importiere die PrimeVue Breadcrumb Komponente
-import { defineProps } from 'vue';
 
 // Definiere die 'model'-Prop, die das Array der Breadcrumb-Items erwartet
 defineProps({
@@ -33,7 +32,7 @@ defineProps({
 </template>
 
 <style scoped>
-:deep(.p-breadcrumb .p-menuitem-link[aria-current='page'] .p-menuitem-text) {
-    font-weight: 600; /* Beispiel: Aktiven Link fett machen */
+:deep(.p-breadcrumb .p-menuitem-link[aria-current='page']) {
+    font-weight: 600;
 }
 </style>

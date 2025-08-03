@@ -1,5 +1,4 @@
 <script setup>
-import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 import Divider from 'primevue/divider';

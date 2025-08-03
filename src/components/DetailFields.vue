@@ -1,11 +1,10 @@
 <script setup>
-import { defineProps } from 'vue';
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 import Divider from 'primevue/divider';
 import { getFormattedDate } from '../utils/date-utils.js';
 
-const props = defineProps({
+defineProps({
     fields: {
         type: Array,
         required: true
@@ -86,10 +85,3 @@ const formatFieldValue = (value) => {
         </div>
     </div>
 </template>
-
-<style scoped>
-:deep(.compact-divider.p-divider.p-divider-horizontal) {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-}
-</style>

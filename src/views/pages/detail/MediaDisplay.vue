@@ -1,5 +1,5 @@
 <script setup>
-import { defineProps, computed } from 'vue';
+import { computed } from 'vue';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
@@ -33,7 +33,7 @@ const detailFields = [
     },
     {
         label: 'Ist Bild',
-        key: 'isImage',
+        key: 'image',
         formatter: (value) => (value ? 'Ja' : 'Nein')
     }
 ];
@@ -71,7 +71,7 @@ const detailFields = [
 
                     <!-- Haupt-Medium -->
                     <TabPanel value="0" class="pt-3 mt-2">
-                        <div v-if="mediaData.isImage && mediaData.fullUrl">
+                        <div v-if="mediaData.image && mediaData.fullUrl">
                             <Image :src="mediaData.fullUrl" :alt="mediaData.title || 'Media-Objekt'" imageClass="w-full rounded-lg" preview />
                         </div>
                         <div v-else class="text-center p-10 border rounded-lg">
