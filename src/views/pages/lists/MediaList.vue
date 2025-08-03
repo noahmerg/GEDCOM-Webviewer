@@ -1,29 +1,61 @@
-// MediaList.vue
-
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
+import { generateRoute } from '@/router/index.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
+import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
+
+// --- PrimeVue Komponenten ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
 import Image from 'primevue/image';
+import InputText from 'primevue/inputtext';
+import IconField from 'primevue/iconfield';
+import InputIcon from 'primevue/inputicon';
+import Select from 'primevue/select';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
-import { getFormattedDate } from '@/utils/date-utils.js';
-import router, { generateRoute } from '@/router/index.js';
-import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
+// --- Pinia Store & Breadcrumbs ---
 const gedcomStore = useGedcomStore();
-
-const mediaList = computed(() => gedcomStore.allMediaArray).value;
-
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-function viewMediaDetails(media) {
-    console.log('Details anzeigen für Medium:', media.id, media);
-    router.push({ name: 'MediaDetail', params: { id: media.id } });
-}
+const filters = ref();
 
-// Hilfsfunktion zur Formatierung des Medientyps
+// Defines the options for the type filter dropdown
+const mediaTypes = ref(['PHOTO', 'DOCUMENT', 'AUDIO', 'VIDEO', 'other']);
+
+const initFilters = () => {
+    filters.value = {
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        id: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+        title: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        type: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.EQUALS }] },
+        format: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        lastChangeForFilter: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] }
+    };
+};
+initFilters();
+
+// --- Datenaufbereitung ---
+
+const createDateObjectFromArray = (dateArray) => {
+    if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
+        return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
+    }
+    return null;
+};
+
+const mediaList = computed(() => {
+    return gedcomStore.allMediaArray.value.map(media => ({
+        ...media,
+        lastChangeForFilter: createDateObjectFromArray(media.lastChange)
+    }));
+});
+
+// --- Hilfsfunktionen für die Anzeige ---
+
 function getMediaTypeLabel(mediaType) {
     const types = {
         PHOTO: 'Foto',
@@ -35,22 +67,16 @@ function getMediaTypeLabel(mediaType) {
     return types[mediaType] || mediaType || 'Unbekannt';
 }
 
-// Hilfsfunktion zur Behandlung des korrekten Bildpfads
 function getImagePath(relativePath) {
     if (!relativePath) return '/placeholder-image.png';
-
-    // Pfad anpassen, damit er auf den public/data/media-Ordner zeigt
     const path = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
     return `/data${path}`;
 }
 
-// Prüft, ob die Datei ein unterstütztes Bildformat hat
 function isImageFile(media) {
     if (!media.relativePath) return false;
-
     const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'bmp', 'webp'];
     const extension = media.relativePath.split('.').pop().toLowerCase();
-
     return media.isImage || imageExtensions.includes(extension);
 }
 </script>
@@ -60,6 +86,9 @@ function isImageFile(media) {
         <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="mediaList"
+            v-model:filters="filters"
+            filterDisplay="menu"
+            :globalFilterFields="['id', 'title', 'type', 'format']"
             :paginator="true"
             :rows="15"
             :rowsPerPageOptions="[10, 15, 25, 50, 100]"
@@ -77,6 +106,15 @@ function isImageFile(media) {
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Medien</span>
+                    <div class="flex gap-2">
+                        <Button type="button" icon="pi pi-filter-slash" label="Filter löschen" outlined @click="clearFilter()" />
+                        <IconField>
+                            <InputIcon>
+                                <i class="pi pi-search" />
+                            </InputIcon>
+                            <InputText v-model="filters['global'].value" placeholder="Globale Suche" />
+                        </IconField>
+                    </div>
                 </div>
             </template>
 
@@ -84,7 +122,7 @@ function isImageFile(media) {
                 <div class="text-center p-5">Keine Medien gefunden.</div>
             </template>
 
-            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
+            <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'media')" custom v-slot="{ navigate, href }">
                         <a :href="href">
@@ -94,7 +132,6 @@ function isImageFile(media) {
                 </template>
             </Column>
 
-            <!-- Vorschau Spalte -->
             <Column header="Vorschau" style="width: 100px" bodyClass="text-center">
                 <template #body="{ data }">
                     <div v-if="isImageFile(data)" class="media-preview">
@@ -106,34 +143,43 @@ function isImageFile(media) {
                 </template>
             </Column>
 
-            <!-- ID Spalte -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 10rem">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
+                </template>
+            </Column>
 
-            <!-- Titel Spalte -->
-            <Column field="title" header="Titel" :sortable="true" style="min-width: 15rem"></Column>
+            <Column field="title" header="Titel" :sortable="true" style="min-width: 15rem">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche Titel..." />
+                </template>
+            </Column>
 
-            <!-- Typ Spalte -->
-            <Column field="type" header="Typ" :sortable="true" style="width: 10rem">
+            <Column field="type" header="Typ" :sortable="true" style="width: 12rem" :show-filter-match-modes="false">
                 <template #body="{ data }">
                     {{ getMediaTypeLabel(data.type) }}
                 </template>
-            </Column>
-
-            <!-- Format Spalte -->
-            <Column field="format" header="Format" :sortable="true" style="width: 10rem"></Column>
-
-            <!-- Pfad Spalte -->
-            <!--
-            <Column field="relativePath" header="Pfad" :sortable="true" style="min-width: 15rem;">
-                <template #body="{ data }">
-                    <div class="truncate max-w-xs">{{ data.relativePath || 'Kein Pfad verfügbar' }}</div>
+                <template #filter="{ filterModel }">
+                    <Select v-model="filterModel.value" :options="mediaTypes" placeholder="Typ auswählen" showClear>
+                        <template #option="slotProps">
+                            {{ getMediaTypeLabel(slotProps.option) }}
+                        </template>
+                    </Select>
                 </template>
             </Column>
-            -->
 
-            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
+            <Column field="format" header="Format" :sortable="true" style="width: 10rem" :show-filter-match-modes="false">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche Format..." />
+                </template>
+            </Column>
+
+            <Column field="lastChangeForFilter" header="Letzte Änderung" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <DatePicker v-model="filterModel.value" dateFormat="dd.mm.yy" placeholder="dd.mm.jjjj" :show-clear="true" />
                 </template>
             </Column>
         </DataTable>
@@ -141,12 +187,6 @@ function isImageFile(media) {
 </template>
 
 <style scoped>
-.truncate {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
 .media-preview {
     display: flex;
     justify-content: center;
@@ -155,13 +195,6 @@ function isImageFile(media) {
     height: 60px;
     margin: 0 auto;
 }
-
-.preview-image {
-    max-width: 80px;
-    max-height: 60px;
-    object-fit: contain;
-}
-
 .media-icon {
     display: flex;
     justify-content: center;

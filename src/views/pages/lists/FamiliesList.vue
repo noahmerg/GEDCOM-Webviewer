@@ -1,21 +1,53 @@
-// FamilyList.vue // Erstelle diese Datei z.B. im selben Verzeichnis wie IndividualsList.vue // oder in einem components/ Verzeichnis.
-
 <script setup>
-import { computed, onMounted } from 'vue';
+import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
+import { generateRoute } from '@/router/index.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
+import { formatIndividualName } from '@/utils/name-utils.js';
+import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 
+// --- PrimeVue Komponenten ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import InputText from 'primevue/inputtext';
+import IconField from 'primevue/iconfield';
+import InputIcon from 'primevue/inputicon';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
-import { createSortableDate, getFormattedDate } from '@/utils/date-utils.js';
-import FamilyDetail from '@/views/pages/detail/FamilyDetail.vue';
-import router, { generateRoute } from '@/router/index.js';
-import { useBreadcrumbs } from '@/utils/breadcrumps.js';
-import { formatIndividualName } from '@/utils/name-utils.js';
 
-// Pinia Store Instanz
+// --- Pinia Store & Breadcrumbs ---
 const gedcomStore = useGedcomStore();
+const breadcrumbs = useBreadcrumbs().breadcrumbItems;
+
+// --- Filter Logik ---
+const filters = ref();
+
+const initFilters = () => {
+    filters.value = {
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        id: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+        husband: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        wife: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        marriageLocation: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        marriageDateForFilter: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] }
+    };
+};
+
+initFilters();
+
+const clearFilter = () => {
+    initFilters();
+};
+
+// --- Datenaufbereitung ---
+
+const createDateObject = (gedcomDate) => {
+    if (gedcomDate && gedcomDate.timeStamp && gedcomDate.timeStamp.length >= 3) {
+        return new Date(gedcomDate.timeStamp[0], gedcomDate.timeStamp[1] - 1, gedcomDate.timeStamp[2]);
+    }
+    return null;
+};
 
 const familiesList = computed(() => {
     return gedcomStore.allFamiliesArray.value.map((family) => {
@@ -24,22 +56,15 @@ const familiesList = computed(() => {
 
         return {
             ...family,
-            husband: formatIndividualName(gedcomStore.getIndividualById(family.husband)),
-            wife: formatIndividualName(gedcomStore.getIndividualById(family.wife)),
-            marriageDateSort: createSortableDate(family.marriageDate),
+            husband: formatIndividualName(gedcomStore.getIndividualById(family.husband)) || 'N/A',
+            wife: formatIndividualName(gedcomStore.getIndividualById(family.wife)) || 'N/A',
             marriageLocation: mariageLocation?.name || family.marriagePlace || '-',
             divorceLocation: divorceLocation?.name || family.divorcePlace || '-',
-            divorceDateSort: createSortableDate(family.divorceDate)
+            marriageDateForFilter: createDateObject(family.marriageDate)
         };
     });
 });
 
-const breadcrumbs = useBreadcrumbs().breadcrumbItems;
-
-function viewFamilyDetails(family) {
-    console.log('Details anzeigen für Familie:', family.id, family);
-    router.push({ name: 'FamilyDetail', params: { id: family.id } });
-}
 </script>
 
 <template>
@@ -47,6 +72,9 @@ function viewFamilyDetails(family) {
         <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="familiesList"
+            v-model:filters="filters"
+            filterDisplay="menu"
+            :globalFilterFields="['id', 'husband', 'wife', 'marriageLocation']"
             :paginator="true"
             :rows="15"
             :rowsPerPageOptions="[10, 15, 25, 50, 100]"
@@ -64,14 +92,23 @@ function viewFamilyDetails(family) {
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Familien</span>
+                    <div class="flex gap-2">
+                        <Button type="button" icon="pi pi-filter-slash" label="Filter löschen" outlined @click="clearFilter()" />
+                        <IconField>
+                            <InputIcon>
+                                <i class="pi pi-search" />
+                            </InputIcon>
+                            <InputText v-model="filters['global'].value" placeholder="Globale Suche" />
+                        </IconField>
+                    </div>
                 </div>
             </template>
 
             <template #empty>
-                <div class="text-center p-5">Keine Familien gefunden. Stelle sicher, dass die GEDCOM-Daten geladen sind.</div>
+                <div class="text-center p-5">Keine Familien gefunden.</div>
             </template>
 
-            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
+            <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'family')" custom v-slot="{ navigate, href }">
                         <a :href="href">
@@ -81,60 +118,44 @@ function viewFamilyDetails(family) {
                 </template>
             </Column>
 
-            <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 6rem; width: 8rem"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
+                </template>
+            </Column>
 
             <Column field="husband" header="Ehemann" :sortable="true" style="min-width: 12rem">
-                <template #body="{ data }">
-                    {{ data.husband }}
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche Ehemann..." />
                 </template>
             </Column>
 
             <Column field="wife" header="Ehefrau" :sortable="true" style="min-width: 12rem">
-                <template #body="{ data }">
-                    {{ data.wife }}
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche Ehefrau..." />
                 </template>
             </Column>
 
-            <Column field="marriageDateSort" header="Hochzeitsdatum" :sortable="true" style="min-width: 10rem; width: 11rem">
+            <Column field="marriageDateForFilter" header="Hochzeitsdatum" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.marriageDate) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <DatePicker v-model="filterModel.value" dateFormat="dd.mm.yy" placeholder="dd.mm.jjjj" :show-clear="true" />
                 </template>
             </Column>
 
             <Column field="marriageLocation" header="Hochzeitsort" :sortable="true" style="min-width: 12rem">
-                <template #body="{ data }">
-                    {{ data.marriageLocation }}
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche Ort..." />
                 </template>
             </Column>
 
-            <!--
-            Falls man das dazu haben will
-
-            <Column header="Kinder" style="min-width: 6rem; width: 7rem;" bodyClass="text-center">
-                <template #body="{ data }">
-                    {{ data.children ? data.children.length : 0 }}
-                </template>
-            </Column>
-
-            <Column field="divorceDate" header="Scheidungsdatum" :sortable="true" style="min-width: 10rem; width: 11rem;">
-                <template #body="{ data }">
-                    {{ formatDate(data.divorceDate) }}
-                </template>
-            </Column>
-            -->
-
-            <!-- Optional: Spalte für Aktionen -->
         </DataTable>
     </div>
 </template>
 
 <style scoped>
-:deep(.p-tag) {
-    font-size: 0.8rem;
-    padding: 0.2rem 0.4rem;
-}
-
 :deep(.p-datatable-loading-overlay) {
     display: flex;
     align-items: center;
