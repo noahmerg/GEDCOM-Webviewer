@@ -15,7 +15,6 @@ const props = defineProps({
     }
 });
 
-// mediaData is now just a direct reference to the complete, pre-processed prop
 const mediaData = computed(() => props.media);
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
