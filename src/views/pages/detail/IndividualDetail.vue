@@ -1,6 +1,8 @@
 <script setup>
-import IndividualDisplay from '@/views/pages/detail/IndividualDisplay.vue';
+// This component is responsible for loading and processing the data for a single individual.
+// It uses a processing pipeline to enrich the raw individual data before passing it to the IndividualDisplay component.
 
+import IndividualDisplay from '@/views/pages/detail/IndividualDisplay.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { getFormattedDate } from '@/utils/date-utils.js';
 import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
@@ -11,6 +13,7 @@ import { createPersonSummary } from '@/utils/personsummary-utils.js';
 
 const gedcomStore = useGedcomStore();
 
+// Constants for gender representation.
 const MALE_SYMBOL = '\u2642';
 const FEMALE_SYMBOL = '\u2640';
 const UNKNOWN_SYMBOL = '-';
@@ -18,20 +21,30 @@ const MALE_TEXT = 'männlich';
 const FEMALE_TEXT = 'weiblich';
 const UNKNOWN_TEXT = 'nicht spezifiziert';
 
+/**
+ * Generates the full path for an image.
+ * @param {string} relativePath - The relative path of the image.
+ * @returns {string|null} The full image path or null.
+ */
 function generateImagePath(relativePath) {
     if (!relativePath) return null;
     const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
     return `/data/${path}`;
 }
 
+// --- Data Processing Pipeline ---
+
+/**
+ * Processes the primary image URL for the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processImageUrl(rawPerson, processedPerson) {
     if (!rawPerson.primaryImage) {
         processedPerson.displayPrimaryImageUrl = null;
         return;
     }
-
     const mediaObject = gedcomStore.getMediaById(rawPerson.primaryImage);
-
     if (mediaObject && mediaObject.relativePath) {
         processedPerson.displayPrimaryImageUrl = generateImagePath(mediaObject.relativePath);
     } else {
@@ -39,6 +52,11 @@ function processImageUrl(rawPerson, processedPerson) {
     }
 }
 
+/**
+ * Processes the gender information for the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processGender(rawPerson, processedPerson) {
     if (rawPerson.male === true) {
         processedPerson.genderSymbol = MALE_SYMBOL;
@@ -52,6 +70,11 @@ function processGender(rawPerson, processedPerson) {
     }
 }
 
+/**
+ * Processes the birth data for the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processBirthData(rawPerson, processedPerson) {
     const formattedBirthDate = getFormattedDate(rawPerson.birthDate);
     processedPerson.displayBirthDate = formattedBirthDate !== '-' ? '*' + formattedBirthDate : '-';
@@ -66,6 +89,11 @@ function processBirthData(rawPerson, processedPerson) {
     }
 }
 
+/**
+ * Processes the death data for the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processDeathData(rawPerson, processedPerson) {
     const formattedDate = getFormattedDate(rawPerson.deathDate);
     processedPerson.displayDeathDate = formattedDate !== '-' ? '†' + formattedDate : '-';
@@ -83,20 +111,20 @@ function processDeathData(rawPerson, processedPerson) {
     processedPerson.deathCause = deathFact?.cause || null;
 }
 
+/**
+ * Processes the occupation data for the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processOccupationData(rawPerson, processedPerson) {
-    // Wenn die Person keine Berufe hat, gibt es nichts zu tun.
     if (!rawPerson.occupations || rawPerson.occupations.length === 0) {
         processedPerson.displayOccupation = null;
         processedPerson.occupation = null;
         return;
     }
-
-    // Wir nehmen den ersten Beruf in der Liste als den primären.
     const primaryOccupationId = rawPerson.occupations[0];
     const occupationObject = gedcomStore.getOccupationById(primaryOccupationId);
-
     if (occupationObject) {
-        // Setze die beiden Properties, die die Anzeige-Komponente erwartet.
         processedPerson.displayOccupation = occupationObject.occupationName;
         processedPerson.occupation = occupationObject.id;
     } else {
@@ -105,18 +133,38 @@ function processOccupationData(rawPerson, processedPerson) {
     }
 }
 
+/**
+ * Processes the mother of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processMother(rawPerson, processedPerson) {
     processedPerson.motherObject = createPersonSummary(gedcomStore.getMotherOfIndividual(rawPerson.id));
 }
 
+/**
+ * Processes the father of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processFather(rawPerson, processedPerson) {
     processedPerson.fatherObject = createPersonSummary(gedcomStore.getFatherOfIndividual(rawPerson.id));
 }
 
+/**
+ * Processes the siblings of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processSiblings(rawPerson, processedPerson) {
     processedPerson.siblingsObjects = (gedcomStore.getSiblingsOfIndividual(rawPerson.id) || []).map(createPersonSummary);
 }
 
+/**
+ * Processes the spouses and children of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processSpouses(rawPerson, processedPerson) {
     const id = rawPerson.id;
     const familiesAsSpouse = gedcomStore.getFamiliesAsSpouse(id) || [];
@@ -139,17 +187,13 @@ function processSpouses(rawPerson, processedPerson) {
             return {
                 familyId: family.id,
                 spouse: createPersonSummary(spouseRaw),
-
                 children: (gedcomStore.getChildrenOfFamily(family.id) || []).map(createPersonSummary),
-
                 marriageDate: getFormattedDate(family.marriageDate),
                 marriageLocation: marriageEvent?.displayLocation || '-',
                 marriageLocationId: marriageEvent?.location || null,
-
                 divorceDate: getFormattedDate(family.divorceDate),
                 divorceLocation: divorceEvent?.displayLocation || '-',
                 divorceLocationId: divorceEvent?.location || null,
-
                 familyEvents: familyEvents
             };
         })
@@ -163,6 +207,11 @@ function processSpouses(rawPerson, processedPerson) {
         .filter(Boolean);
 }
 
+/**
+ * Processes the associations of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processAssociations(rawPerson, processedPerson) {
     if (!rawPerson.associations || !Array.isArray(rawPerson.associations)) {
         processedPerson.associationsObjects = [];
@@ -185,6 +234,11 @@ function processAssociations(rawPerson, processedPerson) {
         .filter(Boolean);
 }
 
+/**
+ * Processes the facts of the person.
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processFacts(rawPerson, processedPerson) {
     if (!rawPerson.facts && !Array.isArray(rawPerson.facts)) {
         processedPerson.processedFacts = [];
@@ -208,15 +262,17 @@ function processFacts(rawPerson, processedPerson) {
                 displayLabel: getDisplayLabelForFact(fact),
                 displayValue: displayValue,
                 displayDate: getFormattedDate(fact.date),
-
                 displayLocation: locationObject?.name || fact.placeString || '-'
             };
         })
         .filter((fact) => ![].includes(fact.tag.toUpperCase()));
-    // Um bestimmte Fakten herauszufiltern, um zum Beispiel Redundanz zu vermeiden:
-    // .filter((fact) => !['BIRT', 'DEAT', 'SEX', 'NAME'].includes(fact.tag.toUpperCase()))
 }
 
+/**
+ * Processes the standard tabs for the person (media, sources, notes).
+ * @param {object} rawPerson - The raw person object from the store.
+ * @param {object} processedPerson - The person object being processed.
+ */
 function processStandardTabs(rawPerson, processedPerson) {
     const id = rawPerson.id;
     processedPerson.displayMedia = (gedcomStore.getMediaForIndividual(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
@@ -224,19 +280,24 @@ function processStandardTabs(rawPerson, processedPerson) {
     processedPerson.displayNotes = gedcomStore.getNotesForIndividual(id) || [];
 }
 
+// The pipeline of functions to be executed to process the individual data.
 const personProcessingPipeline = [processImageUrl, processGender, processBirthData, processDeathData, processOccupationData, processMother, processFather, processSiblings, processSpouses, processAssociations, processFacts, processStandardTabs];
 
+// Use the entity loader to load and process the individual data.
 const { isLoading, processedEntity: currentPersonProcessed } = useEntityLoader(gedcomStore.getIndividualById, personProcessingPipeline);
 </script>
 
 <template>
     <div>
+        <!-- Show a skeleton loader while the data is loading. -->
         <div v-if="isLoading" class="text-center">
             <DetailSkeleton />
         </div>
 
+        <!-- Show the individual display component if the data is loaded. -->
         <IndividualDisplay v-else-if="currentPersonProcessed" :person="currentPersonProcessed" />
 
+        <!-- Show a not found message if the person could not be loaded. -->
         <div v-else class="text-center p-10">
             <p>Person nicht gefunden.</p>
         </div>

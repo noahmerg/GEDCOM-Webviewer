@@ -1,13 +1,22 @@
 <script setup>
+// This component is responsible for loading and processing the data for a single source.
+// It finds all references to this source from other entities and passes the processed data to the SourceDisplay component.
+
 import SourceDisplay from '@/views/pages/detail/SourceDisplay.vue';
 import DetailSkeleton from '@/components/DetailSkeleton.vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateFullUrl } from '@/utils/url-utils.js';
 import { useEntityLoader } from '@/composables/useEntityLoader.js';
-import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
 
 const gedcomStore = useGedcomStore();
 
+// --- Data Processing Pipeline ---
+
+/**
+ * Finds all references to this source from other entities.
+ * @param {object} rawSource - The raw source object from the store.
+ * @param {object} processedSource - The source object being processed.
+ */
 function processSourceReferences(rawSource, processedSource) {
     const sourceId = rawSource.id;
     const references = [];
@@ -17,8 +26,10 @@ function processSourceReferences(rawSource, processedSource) {
         return;
     }
 
+    // Helper function to check if an entity has a reference to the source.
     const hasSourceRef = (entity) => entity.sources?.some((ref) => ref.sourceId === sourceId);
 
+    // Helper function to create a reference object.
     const createReferenceObject = (baseObject, entityType, parentEntity) => {
         const ref = {
             ...baseObject,
@@ -34,13 +45,13 @@ function processSourceReferences(rawSource, processedSource) {
         return ref;
     };
 
-    // 1. Referenzen von Personen und deren Fakten
+    // 1. References from individuals and their facts
     (gedcomStore.allIndividualsArray.value || []).forEach((individual) => {
-        // Direkte Referenz auf die Person (hat typischerweise kein Datum)
+        // Direct reference to the person (typically has no date)
         if (hasSourceRef(individual)) {
             references.push(createReferenceObject({ id: `${individual.id}-direct`, tag: 'INDI' }, 'individual', individual));
         }
-        // Referenzen auf Fakten der Person
+        // References to facts of the person
         (individual.facts || []).forEach((fact) => {
             if (hasSourceRef(fact)) {
                 references.push(createReferenceObject(fact, 'individual', individual));
@@ -48,7 +59,7 @@ function processSourceReferences(rawSource, processedSource) {
         });
     });
 
-    // 2. Referenzen von Familien und deren Fakten
+    // 2. References from families and their facts
     (gedcomStore.allFamiliesArray.value || []).forEach((family) => {
         if (hasSourceRef(family)) {
             references.push(createReferenceObject({ id: `${family.id}-direct`, tag: 'FAM' }, 'family', family));
@@ -60,17 +71,17 @@ function processSourceReferences(rawSource, processedSource) {
         });
     });
 
-    // 3. Direkte Referenzen von anderen Entitäten (haben typischerweise kein Datum)
+    // 3. Direct references from other entities (typically have no date)
     const checkEntityList = (entityArray, entityType, nameKey = 'name', idKey = 'id') => {
         (entityArray.value || []).forEach((entity) => {
             if (hasSourceRef(entity)) {
-                // BESTIMME DEN NAMEN FÜR DIE ANZEIGE
+                // Determine the display name
                 let displayName;
                 if (entityType === 'note') {
-                    // Spezifische Logik für Notizen
+                    // Specific logic for notes
                     displayName = `Notiz ${entity[idKey]}`;
                 } else {
-                    // Bisherige Logik für alle anderen Typen
+                    // Previous logic for all other types
                     displayName = entity[nameKey] || `Unbenanntes ${entityType}`;
                 }
 
@@ -79,7 +90,7 @@ function processSourceReferences(rawSource, processedSource) {
                         {
                             id: `${entityType}-${entity[idKey]}`,
                             tag: 'Direkte Referenz',
-                            // parentEntity ist hier die Entität selbst.
+                            // parentEntity is the entity itself here.
                             parentEntity: { ...entity, name: displayName }
                         },
                         entityType,
@@ -90,7 +101,7 @@ function processSourceReferences(rawSource, processedSource) {
         });
     };
 
-    // ... Aufrufe von checkEntityList ...
+    // Check all relevant entity lists.
     checkEntityList(gedcomStore.allMediaArray, 'media', 'title');
     checkEntityList(gedcomStore.allLocationsArray, 'location');
     checkEntityList(gedcomStore.allRepositoriesArray, 'repository');
@@ -99,6 +110,12 @@ function processSourceReferences(rawSource, processedSource) {
 
     processedSource.sourceReferences = references;
 }
+
+/**
+ * Processes the repository of the source.
+ * @param {object} rawSource - The raw source object from the store.
+ * @param {object} processedSource - The source object being processed.
+ */
 function processRepository(rawSource, processedSource) {
     if (rawSource.repository) {
         const repo = gedcomStore.getRepositoryOfSource(rawSource.id);
@@ -107,6 +124,11 @@ function processRepository(rawSource, processedSource) {
     }
 }
 
+/**
+ * Processes the standard tabs for the source (media, notes, other sources).
+ * @param {object} rawSource - The raw source object from the store.
+ * @param {object} processedSource - The source object being processed.
+ */
 function processStandardTabs(rawSource, processedSource) {
     const id = rawSource.id;
     processedSource.displayMedia = (gedcomStore.getMediaForSource(id) || []).map((media) => ({ ...media, fullUrl: generateFullUrl(media.relativePath) }));
@@ -114,19 +136,24 @@ function processStandardTabs(rawSource, processedSource) {
     processedSource.displaySources = gedcomStore.getSourcesForSource(id) || [];
 }
 
+// The pipeline of functions to be executed to process the source data.
 const sourceProcessingPipeline = [processRepository, processSourceReferences, processStandardTabs];
 
+// Use the entity loader to load and process the source data.
 const { isLoading, processedEntity: currentSourceProcessed } = useEntityLoader(gedcomStore.getSourceById, sourceProcessingPipeline);
 </script>
 
 <template>
     <div>
+        <!-- Show a skeleton loader while the data is loading. -->
         <div v-if="isLoading" class="text-center">
             <DetailSkeleton />
         </div>
 
+        <!-- Show the source display component if the data is loaded. -->
         <SourceDisplay v-else-if="currentSourceProcessed" :source="currentSourceProcessed" />
 
+        <!-- Show a not found message if the source could not be loaded. -->
         <div v-else class="text-center p-10">
             <p>Quelle nicht gefunden.</p>
         </div>

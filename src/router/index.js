@@ -31,6 +31,7 @@ const router = createRouter({
                     name: 'IndividualDetail',
                     component: () => import('@/views/pages/detail/IndividualDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the name of the individual
                         breadcrumb: {
                             label: (params, store) => {
                                 const individual = store.getIndividualById(params.id);
@@ -54,6 +55,7 @@ const router = createRouter({
                     name: 'FamilyDetail',
                     component: () => import('@/views/pages/detail/FamilyDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the name of the family
                         breadcrumb: {
                             label: (params, store) => {
                                 const family = store.getFamilyById(params.id);
@@ -77,6 +79,7 @@ const router = createRouter({
                     name: 'LocationDetail',
                     component: () => import('@/views/pages/detail/LocationDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the name of the location
                         breadcrumb: {
                             label: (params, store) => {
                                 const location = store.getLocationById(params.id);
@@ -100,6 +103,7 @@ const router = createRouter({
                     name: 'OccupationDetail',
                     component: () => import('@/views/pages/detail/OccupationDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the name of the occupation
                         breadcrumb: {
                             label: (params, store) => {
                                 const occupation = store.getOccupationById(params.id);
@@ -123,6 +127,7 @@ const router = createRouter({
                     name: 'MediaDetail',
                     component: () => import('@/views/pages/detail/MediaDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the title of the media
                         breadcrumb: {
                             label: (params, store) => {
                                 const media = store.getMediaById(params.id);
@@ -146,6 +151,7 @@ const router = createRouter({
                     name: 'SourceDetail',
                     component: () => import('@/views/pages/detail/SourceDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the title of the source
                         breadcrumb: {
                             label: (params, store) => {
                                 const source = store.getSourceById(params.id);
@@ -169,6 +175,7 @@ const router = createRouter({
                     name: 'RepositoryDetail',
                     component: () => import('@/views/pages/detail/RepositoryDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the name of the repository
                         breadcrumb: {
                             label: (params, store) => {
                                 const repo = store.getRepositoryById(params.id);
@@ -192,6 +199,7 @@ const router = createRouter({
                     name: 'NoteDetail',
                     component: () => import('@/views/pages/detail/NoteDetail.vue'),
                     meta: {
+                        // Dynamic breadcrumb that shows the id of the note
                         breadcrumb: {
                             label: (params, store) => {
                                 const note = store.getNoteById(params.id);
@@ -211,6 +219,14 @@ const router = createRouter({
     ]
 });
 
+/**
+ * Generates a route object for a given entity ID and type.
+ * This is used to dynamically navigate to the correct detail page.
+ *
+ * @param {string} entityId - The ID of the entity.
+ * @param {string} entityType - The type of the entity (e.g., 'individual', 'family').
+ * @returns {object} A Vue Router route object.
+ */
 export function generateRoute(entityId, entityType) {
     if (!entityId || !entityType) return {};
 

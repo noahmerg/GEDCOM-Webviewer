@@ -1,4 +1,6 @@
 <script setup>
+// This component displays a list of all notes in a sortable and filterable table.
+
 import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateRoute } from '@/router/index.js';
@@ -6,7 +8,7 @@ import { getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 
-// --- PrimeVue Komponenten ---
+// --- PrimeVue Components ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
@@ -19,9 +21,12 @@ import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 const gedcomStore = useGedcomStore();
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-// --- Filter Logik ---
+// --- Filter Logic ---
 const filters = ref();
 
+/**
+ * Initializes the filters for the data table.
+ */
 const initFilters = () => {
     filters.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -32,12 +37,20 @@ const initFilters = () => {
 };
 initFilters();
 
+/**
+ * Clears all active filters.
+ */
 const clearFilter = () => {
     initFilters();
 };
 
-// --- Datenaufbereitung ---
+// --- Data Preparation ---
 
+/**
+ * Creates a JavaScript Date object from a date array.
+ * @param {Array} dateArray - The date array.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObjectFromArray = (dateArray) => {
     if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
         return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
@@ -45,13 +58,13 @@ const createDateObjectFromArray = (dateArray) => {
     return null;
 };
 
+// Computed property to get the list of notes with processed data for display.
 const notesList = computed(() => {
-    return gedcomStore.allNotesArray.value.map(note => ({
+    return gedcomStore.allNotesArray.value.map((note) => ({
         ...note,
         lastChangeForFilter: createDateObjectFromArray(note.lastChange)
     }));
 });
-
 </script>
 
 <template>
@@ -95,6 +108,7 @@ const notesList = computed(() => {
                 <div class="text-center p-5">Keine Notizen gefunden.</div>
             </template>
 
+            <!-- Action column with a button to view details -->
             <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'note')" custom v-slot="{ navigate, href }">
@@ -105,18 +119,21 @@ const notesList = computed(() => {
                 </template>
             </Column>
 
+            <!-- ID Column -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 10rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
                 </template>
             </Column>
 
+            <!-- Text Column -->
             <Column field="text" header="Text" :sortable="true" style="min-width: 15rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche im Text..." />
                 </template>
             </Column>
 
+            <!-- Last Change Column -->
             <Column field="lastChangeForFilter" header="Letzte Änderung" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
@@ -128,5 +145,3 @@ const notesList = computed(() => {
         </DataTable>
     </div>
 </template>
-
-<style scoped></style>

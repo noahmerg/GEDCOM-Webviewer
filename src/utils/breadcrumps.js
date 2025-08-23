@@ -1,62 +1,61 @@
-// src/utils/breadcrumbs.js
+// This file contains the `useBreadcrumbs` composable, which generates breadcrumb items based on the current route.
+
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { useGedcomStore } from '@/utils/gedcom-store'; // Pfad anpassen, falls nötig
+import { useGedcomStore } from '@/utils/gedcom-store';
 
 export function useBreadcrumbs() {
     const route = useRoute();
     const router = useRouter();
-    const store = useGedcomStore(); // Store-Instanz hier holen
+    const store = useGedcomStore();
 
     const breadcrumbItems = computed(() => {
         const items = [];
-        const currentRouteParams = route.params; // Parameter der aktuellen Route
+        const currentRouteParams = route.params;
 
+        /**
+         * Recursively adds breadcrumb items to the `items` array.
+         * It starts with the given route and traverses up to its parent routes.
+         * @param {string} routeName - The name of the route to add.
+         * @param {object} paramsForLabel - The parameters to use for generating the label of the breadcrumb item.
+         */
         function addBreadcrumb(routeName, paramsForLabel = currentRouteParams) {
             if (!routeName) return;
 
             const routeConfig = router
                 .getRoutes()
-                .flatMap((r) => [r, ...(r.children || [])]) // Flache Liste aller Routen
+                .flatMap((r) => [r, ...(r.children || [])]) // Flatten the routes array to include children
                 .find((r) => r.name === routeName);
 
             if (!routeConfig) return;
 
-            // Erst Parent hinzufügen
+            // First, add the parent route recursively.
             if (routeConfig.meta?.parentRoute) {
-                // Für Parent-Routen übergeben wir aktuell keine spezifischen Parameter,
-                // da diese meist statisch sind oder ihre eigenen Parameter hätten,
-                // was die Logik hier komplexer machen würde. Für die meisten Fälle ist das ok.
-                // Wenn ein Parent auch dynamisch sein soll, müsste man die Parameter hier ermitteln.
-                addBreadcrumb(routeConfig.meta.parentRoute, {}); // Leere Params für Eltern, da deren Label meist statisch
+                addBreadcrumb(routeConfig.meta.parentRoute, {});
             }
 
             if (routeConfig.meta?.breadcrumb) {
                 const isCurrentPage = routeName === route.name;
                 let labelText = routeConfig.meta.breadcrumb.label;
 
-                // Wenn das Label eine Funktion ist, rufe sie mit den Parametern und dem Store auf
+                // If the label is a function, call it with the route parameters and the store.
+                // This is used for dynamic breadcrumbs, e.g., showing the name of the current entity.
                 if (typeof labelText === 'function') {
-                    // Wichtig: Die Label-Funktion für die *aktuelle* Seite sollte die aktuellen Routenparameter verwenden.
-                    // Für Parent-Breadcrumbs ist dies seltener, aber wenn, bräuchte man die relevanten Parameter des Parents.
-                    // Für diese Implementierung verwenden wir paramsForLabel, was für die aktuelle Seite currentRouteParams ist.
                     labelText = labelText(paramsForLabel, store);
                 }
 
                 items.push({
                     label: labelText,
                     icon: routeConfig.meta.breadcrumb.icon,
-                    // Für die Navigation zum Breadcrumb-Item:
-                    // Wenn es die aktuelle Seite ist, kein Link.
-                    // Sonst: Route mit Namen. Wenn die Zielroute Parameter erwartet (z.B. eine andere Detailseite im Pfad),
-                    // müssten diese hier übergeben werden. Für typische Hierarchien (Liste -> Detail) ist { name: routeName } meist ausreichend.
-                    // Die `params` hier sind für die *Navigation*, nicht für die Label-Generierung des Ziel-Breadcrumbs.
+                    // The `route` property is used for navigation.
+                    // It is undefined for the current page to prevent navigation.
                     route: isCurrentPage ? undefined : { name: routeName }
                 });
             }
         }
 
-        addBreadcrumb(route.name, currentRouteParams); // Starte mit der aktuellen Route und ihren Parametern
+        // Start the process with the current route.
+        addBreadcrumb(route.name, currentRouteParams);
         return items;
     });
 

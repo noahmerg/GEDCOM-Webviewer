@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of a media object.
+// It shows a preview if the media is an image, and provides tabs for additional information.
+
 import { computed } from 'vue';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
@@ -8,6 +11,8 @@ import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 
+// Defines the component's props.
+// `media`: The processed media object to display.
 const props = defineProps({
     media: {
         type: Object,
@@ -18,6 +23,7 @@ const props = defineProps({
 const mediaData = computed(() => props.media);
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Configuration for the detail fields to be displayed in the left column.
 const detailFields = [
     {
         label: 'Format',
@@ -44,7 +50,7 @@ const detailFields = [
         <AppBreadCrumb :model="breadcrumbs" class="mb-6" />
 
         <div class="flex flex-col md:flex-row gap-6">
-            <!-- Left Column -->
+            <!-- Left Column: Media Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
                 <div class="flex flex-col gap-4 h-full">
                     <div class="flex flex-col text-center md:text-left">
@@ -59,7 +65,7 @@ const detailFields = [
 
             <Divider layout="vertical" class="hidden md:flex" />
 
-            <!-- Right Column: Tabs -->
+            <!-- Right Column: Tabs with media preview and other information -->
             <div class="flex-1">
                 <Tabs value="0" :scrollable="true">
                     <TabList>
@@ -69,7 +75,7 @@ const detailFields = [
                         <Tab value="3">Notizen</Tab>
                     </TabList>
 
-                    <!-- Haupt-Medium -->
+                    <!-- Main Media Preview Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <div v-if="mediaData.image && mediaData.fullUrl">
                             <Image :src="mediaData.fullUrl" :alt="mediaData.title || 'Media-Objekt'" imageClass="w-full rounded-lg" preview />
@@ -80,17 +86,17 @@ const detailFields = [
                         </div>
                     </TabPanel>
 
-                    <!-- MEDIEN -->
+                    <!-- Other Media Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <MediaTab :media="mediaData.displayMedia" />
                     </TabPanel>
 
-                    <!-- QUELLEN -->
+                    <!-- Sources Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <SourcesTab :sources="mediaData.displaySources" />
                     </TabPanel>
 
-                    <!-- NOTIZEN -->
+                    <!-- Notes Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <NotesTab :notes="mediaData.displayNotes" />
                     </TabPanel>
@@ -101,6 +107,7 @@ const detailFields = [
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;

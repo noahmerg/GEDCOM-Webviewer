@@ -1,4 +1,6 @@
 <script setup>
+// This component displays a list of all locations in a sortable and filterable table.
+
 import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateRoute } from '@/router/index.js';
@@ -6,7 +8,7 @@ import { getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 
-// --- PrimeVue Komponenten ---
+// --- PrimeVue Components ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
@@ -20,9 +22,12 @@ import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 const gedcomStore = useGedcomStore();
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-// --- Filter Logik ---
+// --- Filter Logic ---
 const filters = ref();
 
+/**
+ * Initializes the filters for the data table.
+ */
 const initFilters = () => {
     filters.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -36,12 +41,20 @@ const initFilters = () => {
 
 initFilters();
 
+/**
+ * Clears all active filters.
+ */
 const clearFilter = () => {
     initFilters();
 };
 
-// --- Datenaufbereitung ---
+// --- Data Preparation ---
 
+/**
+ * Creates a JavaScript Date object from a date array.
+ * @param {Array} dateArray - The date array.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObjectFromArray = (dateArray) => {
     if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
         return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
@@ -49,13 +62,13 @@ const createDateObjectFromArray = (dateArray) => {
     return null;
 };
 
+// Computed property to get the list of locations with processed data for display.
 const locationsList = computed(() => {
-    return gedcomStore.allLocationsArray.value.map(location => ({
+    return gedcomStore.allLocationsArray.value.map((location) => ({
         ...location,
         lastChangeForFilter: createDateObjectFromArray(location.lastChange)
     }));
 });
-
 </script>
 
 <template>
@@ -100,6 +113,7 @@ const locationsList = computed(() => {
                 <div class="text-center p-5">Keine Orte gefunden.</div>
             </template>
 
+            <!-- Action column with a button to view details -->
             <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'location')" custom v-slot="{ navigate, href }">
@@ -110,12 +124,14 @@ const locationsList = computed(() => {
                 </template>
             </Column>
 
+            <!-- ID Column -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 10rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
                 </template>
             </Column>
 
+            <!-- Name Column -->
             <Column field="name" header="Name des Ortes" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.name || 'N/A' }}
@@ -125,6 +141,7 @@ const locationsList = computed(() => {
                 </template>
             </Column>
 
+            <!-- Latitude Column -->
             <Column field="latitude" header="Breitengrad" :sortable="true" dataType="numeric" style="min-width: 10rem">
                 <template #body="{ data }">
                     {{ typeof data.latitude === 'number' ? data.latitude.toFixed(4) : '–' }}
@@ -134,6 +151,7 @@ const locationsList = computed(() => {
                 </template>
             </Column>
 
+            <!-- Longitude Column -->
             <Column field="longitude" header="Längengrad" :sortable="true" dataType="numeric" style="min-width: 10rem">
                 <template #body="{ data }">
                     {{ typeof data.longitude === 'number' ? data.longitude.toFixed(4) : '–' }}
@@ -143,6 +161,7 @@ const locationsList = computed(() => {
                 </template>
             </Column>
 
+            <!-- Last Change Column -->
             <Column field="lastChangeForFilter" header="Letzte Änderung" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
@@ -154,5 +173,3 @@ const locationsList = computed(() => {
         </DataTable>
     </div>
 </template>
-
-<style scoped></style>

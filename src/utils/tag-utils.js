@@ -1,4 +1,6 @@
-// Mapping von GEDCOM-Tags (Großbuchstaben) zu deutschen Bezeichnungen
+// This file provides utilities for handling GEDCOM tags.
+
+// Mapping of GEDCOM tags (uppercase) to German labels.
 export const GEDCOM_TAG_LABELS = {
     ABBR: 'Abkürzung',
     ADDR: 'Adresse',
@@ -141,30 +143,30 @@ export const GEDCOM_TAG_LABELS = {
 };
 
 /**
- * Gibt ein lesbares deutsches Label für einen GEDCOM-Fakt zurück.
- * Berücksichtigt zuerst den TYPE-Wert des Fakts, dann das Mapping für den TAG.
- * @param {object} fact - Das Faktenobjekt (sollte mind. 'tag' und optional 'type' haben)
- * @returns {string} Das deutsche Label oder der ursprüngliche Tag als Fallback.
+ * Returns a readable German label for a GEDCOM fact.
+ * It prioritizes the fact's TYPE value, then the mapping for the TAG.
+ * @param {object} fact - The fact object (should have at least 'tag' and optionally 'type').
+ * @returns {string} The German label or the original tag as a fallback.
  */
 export function getDisplayLabelForFact(fact) {
-    if (!fact || !fact.tag) return ''; // Ungültiger Fakt
+    if (!fact || !fact.tag) return ''; // Invalid fact
 
     const tagKey = fact.tag.toUpperCase();
     const typeKey = fact.type ? fact.type.toUpperCase() : '';
 
-    // --- NEUE SONDERBEHANDLUNG für unsere Referenz-Tags ---
-    // Dies wird zuerst geprüft, bevor die allgemeine Logik greift.
+    // --- Special handling for our reference tags ---
+    // This is checked before the general logic.
     switch (tagKey) {
         case 'INDI':
-            return 'Person'; // Oder spezifischer: 'Direkte Referenz (Person)'
+            return 'Person'; // Or more specific: 'Direct Reference (Person)'
         case 'FAM':
-            return 'Familie'; // Oder spezifischer: 'Direkte Referenz (Familie)'
-        case 'DIREKTE REFERENZ': // Fängt den String-Tag ab
+            return 'Familie'; // Or more specific: 'Direct Reference (Family)'
+        case 'DIREKTE REFERENZ': // Catches the string tag
             return 'Direkte Referenz';
     }
     // --------------------------------------------------------
 
-    // Sonderbehandlung für den MARR-Tag (Eheschließung)
+    // Special handling for the MARR tag (marriage)
     if (tagKey === 'MARR') {
         if (typeKey === 'CIVIL') {
             return 'Standesamtliche Trauung';
@@ -172,16 +174,15 @@ export function getDisplayLabelForFact(fact) {
         if (typeKey === 'RELI') {
             return 'Kirchliche Trauung';
         }
-        // Fallback für MARR ohne spezifischen Typ
+        // Fallback for MARR without a specific type
         return GEDCOM_TAG_LABELS.MARR || 'Heirat';
     }
 
-    // Deine bisherige Logik für alle anderen Tags
-    // 1. Prüfe, ob der Fakt einen spezifischen 'type' hat, der als Label dienen kann.
+    // 1. Check if the fact has a specific 'type' that can serve as a label.
     if (fact.type && fact.type.trim() !== '') {
         return fact.type;
     }
 
-    // 2. Wenn kein 'type' vorhanden ist, verwende das Mapping für den TAG.
-    return GEDCOM_TAG_LABELS[tagKey] || fact.tag; // Fallback auf den rohen fact.tag (wichtig!)
+    // 2. If no 'type' is present, use the mapping for the TAG.
+    return GEDCOM_TAG_LABELS[tagKey] || fact.tag; // Fallback to the raw fact.tag (important!)
 }

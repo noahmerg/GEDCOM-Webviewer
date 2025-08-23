@@ -1,7 +1,13 @@
 // store/gedcomStore.js
 import { shallowRef, readonly, computed } from 'vue';
 
-// ---- Hilfsfunktionen für Beziehungsauflösungen ----
+// ---- Helper functions for relationship resolution ----
+/**
+ * Resolves an array of IDs into an array of the corresponding objects.
+ * @param {Array} idArray - An array of entity IDs.
+ * @param {Function} getByIdFunction - The store function to retrieve an entity by its ID.
+ * @returns {Array} An array of the resolved entity objects.
+ */
 function resolveIdArray(idArray, getByIdFunction) {
     if (idArray && Array.isArray(idArray)) {
         return idArray.map((id) => getByIdFunction(id)).filter(Boolean);
@@ -9,6 +15,12 @@ function resolveIdArray(idArray, getByIdFunction) {
     return [];
 }
 
+/**
+ * Resolves an array of source references, embedding the full source object in each reference.
+ * @param {Array} sourceRefArray - An array of source reference objects.
+ * @param {Function} getSourceByIdFunc - The store function to retrieve a source by its ID.
+ * @returns {Array} An array of resolved source references with the `sourceObject` property.
+ */
 function resolveSourceReferences(sourceRefArray, getSourceByIdFunc) {
     if (sourceRefArray && Array.isArray(sourceRefArray)) {
         return sourceRefArray
@@ -27,6 +39,13 @@ function resolveSourceReferences(sourceRefArray, getSourceByIdFunc) {
     return [];
 }
 
+/**
+ * Resolves a single lineage entry from its array representation into a structured object.
+ * @param {Array} entry - The lineage entry array.
+ * @param {Function} getIndividualByIdFunc - The store function to retrieve an individual by ID.
+ * @param {Function} getFamilyByIdFunc - The store function to retrieve a family by ID.
+ * @returns {object|null} A structured lineage object or null if invalid.
+ */
 function resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc) {
     if (!entry || !Array.isArray(entry) || entry.length < 5) return null;
     return {
@@ -38,6 +57,13 @@ function resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc) {
     };
 }
 
+/**
+ * Resolves a list of lineage entries.
+ * @param {Array} lineageListArray - An array of lineage entry arrays.
+ * @param {Function} getIndividualByIdFunc - The store function to retrieve an individual by ID.
+ * @param {Function} getFamilyByIdFunc - The store function to retrieve a family by ID.
+ * @returns {Array} An array of resolved, structured lineage objects.
+ */
 function resolveLineageList(lineageListArray, getIndividualByIdFunc, getFamilyByIdFunc) {
     if (lineageListArray && Array.isArray(lineageListArray)) {
         return lineageListArray.map((entry) => resolveLineageEntry(entry, getIndividualByIdFunc, getFamilyByIdFunc)).filter(Boolean);
@@ -45,6 +71,12 @@ function resolveLineageList(lineageListArray, getIndividualByIdFunc, getFamilyBy
     return [];
 }
 
+/**
+ * Resolves all references within a single fact object (notes, media, sources, location).
+ * @param {object} fact - The fact object to resolve.
+ * @param {object} store - The main store instance.
+ * @returns {object|null} The resolved fact object with embedded references.
+ */
 function resolveFactObject(fact, store) {
     if (!fact) return null;
     const resolvedFact = { ...fact };
@@ -75,16 +107,20 @@ function resolveFactObject(fact, store) {
     return resolvedFact;
 }
 
-// ---- Hauptstore-Implementierung ----
+// ---- Main store implementation ----
+/**
+ * Creates the singleton GEDCOM store instance.
+ * @returns {object} The created store object.
+ */
 function createGedcomStore() {
-    // Ein einzelnes Ref für das gesamte Datenmodell
+    // A single shallowRef holds the entire data model for performance.
     const gedcomData = shallowRef({
-        // Metadaten
+        // Metadata
         gedcomFileName: null,
         hasUnsavedChanges: false,
         author: null,
 
-        // Entitäts-Maps
+        // Entity Maps for fast lookups
         submitters: new Map(),
         notes: new Map(),
         repositories: new Map(),
@@ -96,17 +132,17 @@ function createGedcomStore() {
         occupations: new Map()
     });
 
-    // Store-Objekt für API
+    // The public API of the store.
     const store = {};
 
-    // ---- Grundlegende Getter ----
+    // ---- Basic Getters ----
     store.isDataLoaded = computed(() => gedcomData.value.gedcomFileName !== null && gedcomData.value.individuals.size > 0);
 
     store.fileNameDisplay = computed(() => (gedcomData.value.gedcomFileName ? `Datei: ${gedcomData.value.gedcomFileName}` : 'Keine Datei geladen'));
 
     store.getMainAuthor = computed(() => gedcomData.value.author);
 
-    // ---- Direkter Entitätszugriff ----
+    // ---- Direct Entity Access by ID ----
     store.getSubmitterById = (id) => gedcomData.value.submitters.get(id);
     store.getNoteById = (id) => gedcomData.value.notes.get(id);
     store.getRepositoryById = (id) => gedcomData.value.repositories.get(id);
@@ -117,7 +153,8 @@ function createGedcomStore() {
     store.getFamilyById = (id) => gedcomData.value.families.get(id);
     store.getOccupationById = (id) => gedcomData.value.occupations.get(id);
 
-    // ---- Array-Konvertierungen ----
+    // ---- Array Conversions ----
+    // Computed properties that provide all entities of a type as an array.
     store.allSubmittersArray = computed(() => Array.from(gedcomData.value.submitters.values()));
     store.allNotesArray = computed(() => Array.from(gedcomData.value.notes.values()));
     store.allRepositoriesArray = computed(() => Array.from(gedcomData.value.repositories.values()));
@@ -128,7 +165,7 @@ function createGedcomStore() {
     store.allFamiliesArray = computed(() => Array.from(gedcomData.value.families.values()));
     store.allOccupationsArray = computed(() => Array.from(gedcomData.value.occupations.values()));
 
-    // ---- Allgemeine Beziehungsgetter ----
+    // ---- General Relationship Getters ----
     store.getResolvedNotesForEntity = (entityObject) => {
         if (entityObject && entityObject.notes) {
             return resolveIdArray(entityObject.notes, store.getNoteById);
@@ -157,7 +194,7 @@ function createGedcomStore() {
         return [];
     };
 
-    // ---- Individual-Getter ----
+    // ---- Individual-Specific Getters ----
     store.getMotherOfIndividual = (individualId) => {
         const individual = store.getIndividualById(individualId);
         if (individual && individual.mother) {
@@ -209,18 +246,18 @@ function createGedcomStore() {
         const individual = store.getIndividualById(individualId);
         if (!individual) return [];
 
-        // Finde die Elternfamilie des Individuums
+        // Find the parents' family of the individual
         const parentsFamily = store.getParentsFamilyOfIndividual(individualId);
         if (!parentsFamily || !parentsFamily.children || !Array.isArray(parentsFamily.children)) {
-            // Keine Elternfamilie gefunden oder Familie hat keine Kinderliste
+            // No parents' family found or family has no children list
             return [];
         }
 
-        // Hole alle Kinder dieser Elternfamilie und filtere das Individuum selbst heraus
+        // Get all children of this parents' family and filter out the individual themselves
         const siblingIds = parentsFamily.children.filter((childId) => childId !== individualId);
 
-        // Wandle die IDs der Geschwister in vollständige Individuenobjekte um
-        return siblingIds.map((id) => store.getIndividualById(id)).filter(Boolean); // filter(Boolean) entfernt null/undefined, falls eine ID nicht auflösbar ist
+        // Convert the sibling IDs to full individual objects
+        return siblingIds.map((id) => store.getIndividualById(id)).filter(Boolean); // filter(Boolean) removes null/undefined if an ID cannot be resolved
     };
 
     store.getFamiliesAsSpouse = (individualId) => {
@@ -348,7 +385,7 @@ function createGedcomStore() {
         return [];
     };
 
-    // ---- Family-Getter ----
+    // ---- Family-Specific Getters ----
     store.getHusbandOfFamily = (familyId) => {
         const family = store.getFamilyById(familyId);
         if (family && family.husband) {
@@ -417,7 +454,7 @@ function createGedcomStore() {
         return [];
     };
 
-    // ---- Media-Getter ----
+    // ---- Media-Specific Getters ----
     store.getNotesForMedia = (mediaId) => {
         const media = store.getMediaById(mediaId);
         return store.getResolvedNotesForEntity(media);
@@ -433,7 +470,7 @@ function createGedcomStore() {
         return store.getResolvedSourcesForEntity(media);
     };
 
-    // ---- Location-Getter ----
+    // ---- Location-Specific Getters ----
     store.getNotesForLocation = (locationId) => {
         const location = store.getLocationById(locationId);
         return store.getResolvedNotesForEntity(location);
@@ -454,7 +491,7 @@ function createGedcomStore() {
         return store.getResolvedSourcesForEntity(location);
     };
 
-    // ---- Occupation-Getter ----
+    // ---- Occupation-Specific Getters ----
     store.getNotesForOccupation = (occupationId) => {
         const occupation = store.getOccupationById(occupationId);
         return store.getResolvedNotesForEntity(occupation);
@@ -470,7 +507,7 @@ function createGedcomStore() {
         return store.getResolvedSourcesForEntity(occupation);
     };
 
-    // ---- Repository-Getter ----
+    // ---- Repository-Specific Getters ----
     store.getNotesForRepository = (repositoryId) => {
         const repository = store.getRepositoryById(repositoryId);
         return store.getResolvedNotesForEntity(repository);
@@ -491,7 +528,7 @@ function createGedcomStore() {
         return store.getResolvedSourcesForEntity(repository);
     };
 
-    // ---- Source-Getter ----
+    // ---- Source-Specific Getters ----
     store.getNotesForSource = (sourceId) => {
         const source = store.getSourceById(sourceId);
         return store.getResolvedNotesForEntity(source);
@@ -520,7 +557,7 @@ function createGedcomStore() {
         return undefined;
     };
 
-    // ---- Note-Getter ----
+    // ---- Note-Specific Getters ----
     store.getNotesForNote = (noteId) => {
         const note = store.getNoteById(noteId);
         return store.getResolvedNotesForEntity(note);
@@ -536,7 +573,10 @@ function createGedcomStore() {
         return store.getResolvedSourcesForEntity(note);
     };
 
-    // ---- Aktionen ----
+    // ---- Actions ----
+    /**
+     * Resets the store to its initial, empty state.
+     */
     store.resetStore = () => {
         gedcomData.value = {
             gedcomFileName: null,
@@ -554,8 +594,12 @@ function createGedcomStore() {
         };
     };
 
+    /**
+     * Loads data from a JSON object into the store.
+     * @param {object} jsonData - The parsed JSON data from the GEDCOM file.
+     */
     store.loadGedcomJson = (jsonData) => {
-        // Bereite einen neuen Zustand vor
+        // Prepare a new state object
         const newData = {
             gedcomFileName: jsonData.fileName || null,
             hasUnsavedChanges: jsonData.hasUnsavedChanges || false,
@@ -571,7 +615,7 @@ function createGedcomStore() {
             occupations: new Map()
         };
 
-        // Verarbeite alle Listen
+        // Process all lists and populate the maps
         const processList = (list, map) => {
             if (list && Array.isArray(list)) {
                 list.forEach((item) => {
@@ -597,13 +641,14 @@ function createGedcomStore() {
         gedcomData.value = newData;
     };
 
+    // Expose the state as a readonly computed property.
     store.$state = readonly(computed(() => gedcomData.value));
 
     return store;
 }
 
-// Singleton-Instanz erstellen
+// Create a singleton instance of the store.
 const gedcomStore = createGedcomStore();
 
-// API zum Verwenden des Stores
+// Export a composable function to use the store.
 export const useGedcomStore = () => gedcomStore;

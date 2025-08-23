@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of an occupation.
+// It shows a list of people with this occupation and provides tabs for additional information.
+
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import Divider from 'primevue/divider';
@@ -13,6 +16,8 @@ import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Defines the component's props.
+// `occupation`: The processed occupation object to display.
 const props = defineProps({
     occupation: {
         type: Object,
@@ -20,6 +25,7 @@ const props = defineProps({
     }
 });
 
+// Configuration for the detail fields to be displayed in the left column.
 const detailFields = [
     { label: 'Berufsbezeichnung', key: 'occupationName' },
     { label: 'Anzahl Personen', key: 'count' }
@@ -58,6 +64,7 @@ const detailFields = [
                         <Tab value="3">Notizen</Tab>
                     </TabList>
 
+                    <!-- People Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Personen mit diesem Beruf</h3>
                         <div v-if="props.occupation.peopleWithOccupation?.length > 0" class="flex flex-wrap -mx-2">
@@ -68,14 +75,17 @@ const detailFields = [
                         <p v-else class="text-gray-600">Keine Personen mit diesem Beruf verzeichnet.</p>
                     </TabPanel>
 
+                    <!-- Media Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <MediaTab :media="occupation.displayMedia" />
                     </TabPanel>
 
+                    <!-- Sources Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <SourcesTab :sources="occupation.displaySources" />
                     </TabPanel>
 
+                    <!-- Notes Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <NotesTab :notes="occupation.displayNotes" />
                     </TabPanel>
@@ -86,6 +96,7 @@ const detailFields = [
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;

@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of a location.
+// It includes a map, research links, and tabs for references, media, sources, and notes.
+
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import Divider from 'primevue/divider';
@@ -14,20 +17,26 @@ import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
 import { generateRoute } from '@/router/index.js';
+
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Defines the component's props.
+// `location`: The processed location object to display.
 const props = defineProps(['location']);
 const locationData = computed(() => props.location);
 
+// Checks if the location has valid coordinates.
 const hasValidCoordinates = computed(() => {
     return Math.sign(locationData.value.latitude) !== 0 || Math.sign(locationData.value.longitude) !== 0;
 });
 
+// Sets the active tab based on whether there are valid coordinates.
 const activeTab = ref(hasValidCoordinates.value ? '0' : '1');
 
-// Computed für URL-encodierten Namen
+// URL-encoded name for use in links.
 const urlEncodedName = computed(() => encodeURIComponent(locationData.value.name || ''));
 
+// Labels for different entity types.
 const entityTypeLabels = {
     individual: 'Person',
     family: 'Familie',
@@ -39,7 +48,7 @@ const entityTypeLabels = {
     source: 'Quelle'
 };
 
-// Computed für Links
+// Computed property for map links.
 const mapLinks = computed(() => {
     const lat = locationData.value.latitude;
     const lng = locationData.value.longitude;
@@ -69,6 +78,7 @@ const mapLinks = computed(() => {
     }
 });
 
+// Computed property for research links.
 const researchLinks = computed(() => [
     {
         label: 'Google',
@@ -92,12 +102,18 @@ const researchLinks = computed(() => [
     }
 ]);
 
+/**
+ * Geocodes a place name using the Nominatim API.
+ * @param {string} place - The name of the place to geocode.
+ * @returns {Promise<Array<number>|null>} A promise that resolves to an array of [latitude, longitude] or null.
+ */
 const geocode = async (place) => {
     const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${place}&limit=1`);
     const data = await response.json();
     return data[0] ? [parseFloat(data[0].lat), parseFloat(data[0].lon)] : null;
 };
 
+// Initializes the Leaflet map when the component is mounted.
 onMounted(async () => {
     if (hasValidCoordinates.value) {
         console.log(locationData.value.name);
@@ -119,6 +135,7 @@ onMounted(async () => {
     }
 });
 
+// Configuration for the detail fields.
 const detailFields = [
     { label: 'Breitengrad', key: 'displayLatitude' },
     { label: 'Längengrad', key: 'displayLongitude' }
@@ -177,11 +194,13 @@ const detailFields = [
                         <Tab value="4">Notizen</Tab>
                     </TabList>
 
+                    <!-- Map Tab -->
                     <TabPanel v-if="hasValidCoordinates" value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Karte</h3>
                         <div id="map" style="height: 400px; border-radius: 8px"></div>
                     </TabPanel>
 
+                    <!-- References Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <h3 class="mb-2">Referenzen</h3>
                         <div v-if="props.location.locationReferences?.length > 0">
@@ -211,14 +230,17 @@ const detailFields = [
                         <p v-else class="text-center p-4 text-gray-500">Keine Referenzen für diesen Ort erfasst.</p>
                     </TabPanel>
 
+                    <!-- Media Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <MediaTab :media="location.displayMedia" />
                     </TabPanel>
 
+                    <!-- Sources Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <SourcesTab :sources="location.displaySources" />
                     </TabPanel>
 
+                    <!-- Notes Tab -->
                     <TabPanel value="4" class="pt-3 mt-2">
                         <NotesTab :notes="location.displayNotes" />
                     </TabPanel>
@@ -229,6 +251,7 @@ const detailFields = [
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;
