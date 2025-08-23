@@ -8,7 +8,7 @@ import ConfirmationService from 'primevue/confirmationservice';
 import ToastService from 'primevue/toastservice';
 
 import '@/assets/styles.scss';
-import { StyleClass } from 'primevue';
+import { StyleClass, Tooltip } from 'primevue';
 
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 
@@ -33,5 +33,6 @@ app.use(ToastService);
 app.use(ConfirmationService);
 
 app.directive('styleclass', StyleClass);
+app.directive('tooltip', Tooltip);
 
 app.mount('#app');
