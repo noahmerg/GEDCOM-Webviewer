@@ -12,7 +12,7 @@ import { StyleClass } from 'primevue';
 
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 
-import gedcomJsonDataFromFile from '/src/data/gedcom_data_new.json';
+import gedcomJsonDataFromFile from '/public/data/gedcom_data.json';
 
 const app = createApp(App);
 
