@@ -1,19 +1,57 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
+import { generateRoute } from '@/router/index.js';
+import { getFormattedDate } from '@/utils/date-utils.js';
+import { useBreadcrumbs } from '@/utils/breadcrumps.js';
+import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
+
+// --- PrimeVue Komponenten ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
+import InputText from 'primevue/inputtext';
+import IconField from 'primevue/iconfield';
+import InputIcon from 'primevue/inputicon';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
-import { getFormattedDate } from '@/utils/date-utils.js';
-import { generateRoute } from '@/router/index.js';
-import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 
+// --- Pinia Store & Breadcrumbs ---
 const gedcomStore = useGedcomStore();
-
-const notesList = computed(() => gedcomStore.allNotesArray).value;
-
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
+
+// --- Filter Logik ---
+const filters = ref();
+
+const initFilters = () => {
+    filters.value = {
+        global: { value: null, matchMode: FilterMatchMode.CONTAINS },
+        id: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.STARTS_WITH }] },
+        text: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.CONTAINS }] },
+        lastChangeForFilter: { operator: FilterOperator.AND, constraints: [{ value: null, matchMode: FilterMatchMode.DATE_IS }] }
+    };
+};
+initFilters();
+
+const clearFilter = () => {
+    initFilters();
+};
+
+// --- Datenaufbereitung ---
+
+const createDateObjectFromArray = (dateArray) => {
+    if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
+        return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
+    }
+    return null;
+};
+
+const notesList = computed(() => {
+    return gedcomStore.allNotesArray.value.map(note => ({
+        ...note,
+        lastChangeForFilter: createDateObjectFromArray(note.lastChange)
+    }));
+});
+
 </script>
 
 <template>
@@ -21,6 +59,9 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
         <AppBreadCrumb :model="breadcrumbs" />
         <DataTable
             :value="notesList"
+            v-model:filters="filters"
+            filterDisplay="menu"
+            :globalFilterFields="['id', 'text']"
             :paginator="true"
             :rows="15"
             :rowsPerPageOptions="[10, 15, 25, 50, 100]"
@@ -38,6 +79,15 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
             <template #header>
                 <div class="flex justify-between items-center">
                     <span class="text-lg font-medium">Notizen</span>
+                    <div class="flex gap-2">
+                        <Button type="button" icon="pi pi-filter-slash" label="Filter löschen" outlined @click="clearFilter()" />
+                        <IconField>
+                            <InputIcon>
+                                <i class="pi pi-search" />
+                            </InputIcon>
+                            <InputText v-model="filters['global'].value" placeholder="Globale Suche" />
+                        </IconField>
+                    </div>
                 </div>
             </template>
 
@@ -45,7 +95,7 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
                 <div class="text-center p-5">Keine Notizen gefunden.</div>
             </template>
 
-            <Column style="text-align: center; width: 1rem" bodyClass="text-center">
+            <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'note')" custom v-slot="{ navigate, href }">
                         <a :href="href">
@@ -55,14 +105,24 @@ const breadcrumbs = useBreadcrumbs().breadcrumbItems;
                 </template>
             </Column>
 
-            <!-- Spalten Definitionen -->
-            <Column field="id" header="ID" :sortable="true" style="min-width: 8rem; width: 10rem"></Column>
+            <Column field="id" header="ID" :sortable="true" style="min-width: 10rem">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
+                </template>
+            </Column>
 
-            <Column field="text" header="Text" style="min-width: 15rem"> </Column>
+            <Column field="text" header="Text" :sortable="true" style="min-width: 15rem">
+                <template #filter="{ filterModel }">
+                    <InputText v-model="filterModel.value" type="text" placeholder="Suche im Text..." />
+                </template>
+            </Column>
 
-            <Column field="lastChangeSort" header="Letzte Änderung" :sortable="true" style="min-width: 4rem; width: 4rem">
+            <Column field="lastChangeForFilter" header="Letzte Änderung" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
+                </template>
+                <template #filter="{ filterModel }">
+                    <DatePicker v-model="filterModel.value" dateFormat="dd.mm.yy" placeholder="dd.mm.jjjj" :show-clear="true" />
                 </template>
             </Column>
         </DataTable>
