@@ -1,4 +1,7 @@
 <script setup>
+// This component displays a list of all individuals and a detailed lineage view.
+// It features two data tables: one for the main list of individuals and another for displaying lineage information.
+
 import { computed, onMounted, ref, watch } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
@@ -6,7 +9,7 @@ import { getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import router, { generateRoute } from '@/router/index.js';
 
-// --- PrimeVue Komponenten ---
+// --- PrimeVue Components ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
@@ -20,9 +23,12 @@ import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 
 const gedcomStore = useGedcomStore();
 
-// --- Filter Logik ---
+// --- Filter Logic for the main individuals table ---
 const filters = ref();
 
+/**
+ * Initializes the filters for the data table.
+ */
 const initFilters = () => {
     filters.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -38,12 +44,20 @@ const initFilters = () => {
 
 initFilters();
 
+/**
+ * Clears all active filters.
+ */
 const clearFilter = () => {
     initFilters();
 };
 
-// --- Datenaufbereitung ---
+// --- Data Preparation ---
 
+/**
+ * Creates a JavaScript Date object from a GEDCOM date object.
+ * @param {object} gedcomDate - The GEDCOM date object.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObject = (gedcomDate) => {
     if (gedcomDate && gedcomDate.timeStamp && gedcomDate.timeStamp.length >= 3) {
         return new Date(gedcomDate.timeStamp[0], gedcomDate.timeStamp[1] - 1, gedcomDate.timeStamp[2]);
@@ -51,6 +65,11 @@ const createDateObject = (gedcomDate) => {
     return null;
 };
 
+/**
+ * Creates a JavaScript Date object from a date array.
+ * @param {Array} dateArray - The date array.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObjectFromArray = (dateArray) => {
     if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
         return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
@@ -58,7 +77,7 @@ const createDateObjectFromArray = (dateArray) => {
     return null;
 };
 
-
+// Computed property to get the list of individuals with processed data for display.
 const individualsList = computed(() => {
     return gedcomStore.allIndividualsArray.value.map((individual) => {
         const birthLocation = gedcomStore.getLocationById(individual.birthLocation);
@@ -76,8 +95,7 @@ const individualsList = computed(() => {
     });
 });
 
-
-// --- Restliche Logik ---
+// --- Lineage View Logic ---
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 const selectedIndividual = ref(null);
 const selectedLineageEntryDataTable = ref(null);
@@ -88,6 +106,8 @@ const viewModeOptions = ref([
     { label: 'Nachkommen', value: 'descendants' }
 ]);
 const selectedMode = ref('nameLine');
+
+// Computed property to get the lineage list based on the selected individual and mode.
 const lineageList = computed(() => {
     if (!selectedIndividual.value || !selectedMode.value) {
         return [];
@@ -106,56 +126,78 @@ const lineageList = computed(() => {
             return [];
     }
 });
+
+// Computed property for the header of the lineage table.
 const tableHeader = computed(() => {
     if (!selectedIndividual.value) {
         return 'Bitte eine Person auswählen';
     }
-    const modeLabel = viewModeOptions.value.find(opt => opt.value === selectedMode.value)?.label || '';
+    const modeLabel = viewModeOptions.value.find((opt) => opt.value === selectedMode.value)?.label || '';
     return `${modeLabel} für:`;
 });
+
+/**
+ * Formats the name of an individual.
+ * @param {object} individual - The individual object.
+ * @returns {string} The formatted name.
+ */
 function formatName(individual) {
     if (!individual || !individual.name) return 'N/A';
     if (typeof individual.name === 'string') {
         return individual.name.replace(/\//g, '');
     }
-    if (typeof individual.name === 'object' && individual.name !== null) {
+    if (typeof individual.name === 'object') {
         const given = individual.name.given || '';
         const surname = (individual.name.surname || '').toUpperCase();
         return `${given} ${surname}`.trim();
     }
     return 'Unbekannter Name';
 }
+
+/**
+ * Navigates to the detail page of an individual.
+ * @param {object} individual - The individual object.
+ */
 function viewIndividualDetails(individual) {
     router.push({ name: 'IndividualDetail', params: { id: individual.id } });
 }
+
 onMounted(() => {
     console.log('[IndividualList] Individuals List ready.');
 });
+
+// Watcher to synchronize the selection from the lineage table to the main table.
 watch(selectedLineageEntryDataTable, (newSelection) => {
     if (newSelection && newSelection.individual.id !== selectedIndividual.value?.id) {
         selectedIndividual.value = newSelection.individual;
     }
 });
+
+// Watcher to synchronize the selection from the main table to the lineage table.
 watch(selectedIndividual, (newIndividual) => {
     if (!newIndividual) {
         selectedLineageEntryDataTable.value = null;
         return;
     }
-    const correspondingEntry = lineageList.value.find(
-        (entry) => entry.individual.id === newIndividual.id
-    );
+    const correspondingEntry = lineageList.value.find((entry) => entry.individual.id === newIndividual.id);
     if (selectedIndividual.value?.individual?.id !== newIndividual.id) {
         selectedLineageEntryDataTable.value = correspondingEntry || null;
     }
 });
+
+/**
+ * Converts a number to a Roman numeral.
+ * @param {number} num - The number to convert.
+ * @returns {string|NaN} The Roman numeral or NaN.
+ */
 function romanize(num) {
     if (isNaN(num)) return NaN;
     let digits = String(+num).split(''),
         key = ['', 'C', 'CC', 'CCC', 'CD', 'D', 'DC', 'DCC', 'DCCC', 'CM', '', 'X', 'XX', 'XXX', 'XL', 'L', 'LX', 'LXX', 'LXXX', 'XC', '', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'],
         roman = '',
         i = 3;
-    while (i--) roman = (key[+digits.pop() + (i * 10)] || "") + roman;
-    return Array(+digits.join("") + 1).join("M") + roman;
+    while (i--) roman = (key[+digits.pop() + i * 10] || '') + roman;
+    return Array(+digits.join('') + 1).join('M') + roman;
 }
 </script>
 
@@ -163,6 +205,7 @@ function romanize(num) {
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs" />
 
+        <!-- Main individuals data table -->
         <DataTable
             :value="individualsList"
             v-model:filters="filters"
@@ -267,6 +310,7 @@ function romanize(num) {
 
         <Divider type="dotted" />
 
+        <!-- Lineage data table -->
         <DataTable
             :value="lineageList"
             v-model:selection="selectedLineageEntryDataTable"
@@ -288,38 +332,16 @@ function romanize(num) {
                 </div>
                 <div class="flex justify-start items-center gap-2">
                     <span class="text-lg font-light">{{ tableHeader }}</span>
-                    <Select
-                        v-model="selectedIndividual"
-                        :options="individualsList"
-                        optionLabel="formattedName"
-                        placeholder="Person auswählen"
-                        show-clear
-                        :filter="true"
-                        data-key="id"
-                    />
-                    <SelectButton
-                        v-model="selectedMode"
-                        :options="viewModeOptions"
-                        optionLabel="label"
-                        optionValue="value"
-                        :disabled="!selectedIndividual"
-                        :allow-empty="false"
-                    />
+                    <Select v-model="selectedIndividual" :options="individualsList" optionLabel="formattedName" placeholder="Person auswählen" show-clear :filter="true" data-key="id" />
+                    <SelectButton v-model="selectedMode" :options="viewModeOptions" optionLabel="label" optionValue="value" :disabled="!selectedIndividual" :allow-empty="false" />
                 </div>
             </template>
             <template #empty>
-                <div class="text-center p-5">
-                    Bitte wählen Sie oben eine Person und einen Anzeigemodus aus.
-                </div>
+                <div class="text-center p-5">Bitte wählen Sie oben eine Person und einen Anzeigemodus aus.</div>
             </template>
             <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
-                    <Button
-                        icon="pi pi-eye"
-                        class="p-button-rounded p-button-text p-button-sm mr-2"
-                        @click="viewIndividualDetails(data.individual)"
-                        v-tooltip.top="'Details anzeigen'"
-                    />
+                    <Button icon="pi pi-eye" class="p-button-rounded p-button-text p-button-sm mr-2" @click="viewIndividualDetails(data.individual)" v-tooltip.top="'Details anzeigen'" />
                 </template>
             </Column>
             <Column field="generation" header="Gen." style="width: 4rem">
@@ -351,11 +373,3 @@ function romanize(num) {
         </DataTable>
     </div>
 </template>
-
-<style scoped>
-:deep(.p-datatable-loading-overlay) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-</style>

@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of a repository.
+// It shows information about the repository and lists all sources found within it.
+
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import Divider from 'primevue/divider';
 import Tabs from 'primevue/tabs';
@@ -14,6 +17,8 @@ import { RouterLink } from 'vue-router';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Defines the component's props.
+// `repository`: The processed repository object to display.
 const props = defineProps({
     repository: {
         type: Object,
@@ -21,6 +26,7 @@ const props = defineProps({
     }
 });
 
+// Configuration for the detail fields to be displayed in the left column.
 const detailFields = [
     { label: 'Name', key: 'name' },
     { label: 'Adresse', key: 'address', type: 'multiline' },
@@ -61,6 +67,7 @@ const detailFields = [
                         <Tab value="3">Notizen</Tab>
                     </TabList>
 
+                    <!-- References (Sources) Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Referenzen zu diesem Repository</h3>
                         <div v-if="props.repository.sourcesInRepository?.length > 0">
@@ -73,7 +80,7 @@ const detailFields = [
                                     </h4>
 
                                     <div class="space-y-2">
-                                        <!-- Detail-Informationen -->
+                                        <!-- Detail Information -->
                                         <div class="text-sm text-gray-600 space-y-1">
                                             <div v-if="source.page"><strong>Seite:</strong> {{ source.page }}</div>
                                             <div v-if="source.textFromCitation"><strong>Zitat:</strong> {{ source.textFromCitation }}</div>
@@ -94,14 +101,17 @@ const detailFields = [
                         <p v-else class="text-gray-600">Keine Quellen in diesem Repository verzeichnet.</p>
                     </TabPanel>
 
+                    <!-- Media Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <MediaTab :media="repository.displayMedia" />
                     </TabPanel>
 
+                    <!-- Sources Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <SourcesTab :sources="repository.displaySources" />
                     </TabPanel>
 
+                    <!-- Notes Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <NotesTab :notes="repository.displayNotes" />
                     </TabPanel>
@@ -112,6 +122,7 @@ const detailFields = [
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;

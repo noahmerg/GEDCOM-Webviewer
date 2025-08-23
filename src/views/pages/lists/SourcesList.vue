@@ -1,4 +1,6 @@
 <script setup>
+// This component displays a list of all sources in a sortable and filterable table.
+
 import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateRoute } from '@/router/index.js';
@@ -6,7 +8,7 @@ import { getFormattedDate } from '@/utils/date-utils.js';
 import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 
-// --- PrimeVue Komponenten ---
+// --- PrimeVue Components ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
@@ -19,9 +21,12 @@ import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 const gedcomStore = useGedcomStore();
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-// --- Filter Logik ---
+// --- Filter Logic ---
 const filters = ref();
 
+/**
+ * Initializes the filters for the data table.
+ */
 const initFilters = () => {
     filters.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -35,13 +40,20 @@ const initFilters = () => {
 };
 initFilters();
 
+/**
+ * Clears all active filters.
+ */
 const clearFilter = () => {
     initFilters();
 };
 
+// --- Data Preparation ---
 
-// --- Datenaufbereitung ---
-
+/**
+ * Creates a JavaScript Date object from a date array.
+ * @param {Array} dateArray - The date array.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObjectFromArray = (dateArray) => {
     if (dateArray && Array.isArray(dateArray) && dateArray.length >= 3) {
         return new Date(dateArray[0], dateArray[1] - 1, dateArray[2]);
@@ -49,18 +61,18 @@ const createDateObjectFromArray = (dateArray) => {
     return null;
 };
 
+// Computed property to get the list of sources with processed data for display.
 const sourcesList = computed(() => {
-    return gedcomStore.allSourcesArray.value.map(source => {
+    return gedcomStore.allSourcesArray.value.map((source) => {
         const repository = source.repository ? gedcomStore.getRepositoryById(source.repository) : null;
 
         return {
             ...source,
-            repositoryName: repository ? repository.name : (source.repository || '-'),
+            repositoryName: repository ? repository.name : source.repository || '-',
             lastChangeForFilter: createDateObjectFromArray(source.lastChange)
         };
     });
 });
-
 </script>
 
 <template>
@@ -104,6 +116,7 @@ const sourcesList = computed(() => {
                 <div class="text-center p-5">Keine Quellen gefunden.</div>
             </template>
 
+            <!-- Action column with a button to view details -->
             <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'source')" custom v-slot="{ navigate, href }">
@@ -114,13 +127,15 @@ const sourcesList = computed(() => {
                 </template>
             </Column>
 
-            <Column field="id" header="ID" :sortable="true" style="min-width: 10rem" >
+            <!-- ID Column -->
+            <Column field="id" header="ID" :sortable="true" style="min-width: 10rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
                 </template>
             </Column>
 
-            <Column field="title" header="Titel" :sortable="true" style="min-width: 20rem" >
+            <!-- Title Column -->
+            <Column field="title" header="Titel" :sortable="true" style="min-width: 20rem">
                 <template #body="{ data }">
                     <div class="source-title">
                         {{ data.title || 'Kein Titel' }}
@@ -134,7 +149,8 @@ const sourcesList = computed(() => {
                 </template>
             </Column>
 
-            <Column field="author" header="Autor" :sortable="true" style="min-width: 15rem" >
+            <!-- Author Column -->
+            <Column field="author" header="Autor" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.author || '-' }}
                 </template>
@@ -143,7 +159,8 @@ const sourcesList = computed(() => {
                 </template>
             </Column>
 
-            <Column field="publication" header="Publikation" :sortable="true" style="min-width: 15rem" >
+            <!-- Publication Column -->
+            <Column field="publication" header="Publikation" :sortable="true" style="min-width: 15rem">
                 <template #body="{ data }">
                     {{ data.publication || '-' }}
                 </template>
@@ -152,6 +169,7 @@ const sourcesList = computed(() => {
                 </template>
             </Column>
 
+            <!-- Last Change Column -->
             <Column field="lastChangeForFilter" header="Letzte Änderung" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.lastChange) }}
@@ -161,7 +179,8 @@ const sourcesList = computed(() => {
                 </template>
             </Column>
 
-            <Column field="repositoryName" header="Repository" :sortable="true" style="min-width: 12rem" >
+            <!-- Repository Column -->
+            <Column field="repositoryName" header="Repository" :sortable="true" style="min-width: 12rem">
                 <template #body="{ data }">
                     {{ data.repositoryName }}
                 </template>
@@ -169,12 +188,12 @@ const sourcesList = computed(() => {
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche Repository..." />
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
 
 <style scoped>
+/* Scoped styles for the component */
 .source-title {
     font-weight: 500;
 }

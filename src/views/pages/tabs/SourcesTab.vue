@@ -1,8 +1,10 @@
-<!-- src/components/tabs/SourcesTab.vue -->
+<!-- This component is a reusable tab for displaying a list of source references. -->
 <script setup>
 import { RouterLink } from 'vue-router';
 import { generateRoute } from '@/router/index.js';
 
+// Defines the component's props.
+// `sources`: An array of source reference objects to display.
 defineProps({
     sources: {
         type: Array,
@@ -16,6 +18,7 @@ defineProps({
         <h3 class="mb-2">Quellen</h3>
         <div v-if="sources?.length > 0">
             <div class="space-y-4">
+                <!-- Loop through each source reference and display it in a card. -->
                 <div v-for="sourceRef in sources" :key="`${sourceRef.sourceId}-${sourceRef.page || 'no-page'}`" class="border rounded-lg p-4">
                     <h4 class="mb-2">
                         <RouterLink :to="generateRoute(sourceRef.sourceId, 'source')" class="font-medium link">
@@ -24,7 +27,7 @@ defineProps({
                     </h4>
 
                     <div class="space-y-2">
-                        <!-- Detail-Informationen -->
+                        <!-- Detail Information -->
                         <div class="text-sm text-gray-600 space-y-1">
                             <div v-if="sourceRef.page"><strong>Seite:</strong> {{ sourceRef.page }}</div>
                             <div v-if="sourceRef.textFromCitation"><strong>Zitat:</strong> {{ sourceRef.textFromCitation }}</div>
@@ -42,6 +45,7 @@ defineProps({
                 </div>
             </div>
         </div>
+        <!-- Show a message if there are no sources to display. -->
         <p v-else class="text-center p-4 text-gray-500">Keine Quellen erfasst.</p>
     </div>
 </template>

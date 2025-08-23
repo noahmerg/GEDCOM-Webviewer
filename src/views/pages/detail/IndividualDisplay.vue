@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of an individual.
+// It receives the processed individual data as a prop and renders it in a two-column layout with multiple tabs.
+
 import { computed, onMounted } from 'vue';
 import Image from 'primevue/image';
 import Divider from 'primevue/divider';
@@ -12,6 +15,8 @@ import PersonSummaryCard from '@/components/PersonSummaryCard.vue';
 import SpouseSummaryCard from '@/components/SpouseSummaryCard.vue';
 import FactsTab from '@/views/pages/tabs/FactsTab.vue';
 
+// Defines the component's props.
+// `person`: The processed person object to display.
 const props = defineProps({
     person: {
         type: Object,
@@ -21,8 +26,10 @@ const props = defineProps({
 
 const personData = computed(() => props.person);
 
+// Use the breadcrumbs composable to get the breadcrumb items.
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Configuration for the detail fields to be displayed in the left column.
 const detailFields = [
     {
         label: 'Geschlecht',
@@ -74,6 +81,7 @@ onMounted(async () => {
             <!-- Left Column: Person Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
                 <div class="flex flex-col gap-4 h-full">
+                    <!-- The primary image of the individual. -->
                     <Image v-if="personData.displayPrimaryImageUrl" :src="personData.displayPrimaryImageUrl" alt="Primäres Bild des Invidiums" imageClass="preview-image max-w-full mx-auto rounded-lg" preview />
                     <!-- Name and Alternative Names -->
                     <div class="flex flex-col text-center md:text-left mt-4">
@@ -88,6 +96,7 @@ onMounted(async () => {
                         </div>
                     </div>
 
+                    <!-- The detail fields component, which displays the configured fields. -->
                     <DetailFields :fields="detailFields" :data="personData" />
                 </div>
             </div>
@@ -95,7 +104,7 @@ onMounted(async () => {
             <!-- Vertical Divider (for medium screens and up) -->
             <Divider layout="vertical" class="hidden md:flex" />
 
-            <!-- Right Column-->
+            <!-- Right Column: Tabs with additional information -->
             <div class="flex-1">
                 <Tabs value="0" :scrollable="true">
                     <TabList>
@@ -106,24 +115,24 @@ onMounted(async () => {
                         <Tab value="4">Notizen</Tab>
                     </TabList>
 
-                    <!-- Familie & Beziehungen -->
+                    <!-- Family & Relationships Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <div class="flex flex-wrap -mx-2">
-                            <!--MUTTER-->
+                            <!-- Mother -->
                             <div class="w-full mb-4 md:w-1/2 px-2">
                                 <h3 class="mb-0">Mutter</h3>
                                 <PersonSummaryCard v-if="personData.motherObject" :person="personData.motherObject" />
                                 <p v-else class="text-gray-600">Keine Mutter verzeichnet.</p>
                             </div>
 
-                            <!--VATER-->
+                            <!-- Father -->
                             <div class="w-full mb-4 md:w-1/2 px-2">
                                 <h3 class="mb-0">Vater</h3>
                                 <PersonSummaryCard v-if="personData.fatherObject" :person="personData.fatherObject" />
                                 <p v-else class="text-gray-600">Kein Vater verzeichnet.</p>
                             </div>
 
-                            <!--GESCHWISTER-->
+                            <!-- Siblings -->
                             <div class="w-full mb-4 px-2">
                                 <h3 class="mb-2">Geschwister</h3>
                                 <div v-if="personData.siblingsObjects?.length > 0" class="flex flex-wrap -mx-2">
@@ -134,7 +143,7 @@ onMounted(async () => {
                                 <p v-else class="text-gray-600">Keine Geschwister verzeichnet.</p>
                             </div>
 
-                            <!--Ehepartner & Kinder-->
+                            <!-- Spouses & Families -->
                             <div class="w-full mb-4 px-2">
                                 <h3 class="mb-2">Ehepartner & Familien</h3>
                                 <div v-if="personData.spouseObjects?.length > 0" class="space-y-6">
@@ -143,11 +152,10 @@ onMounted(async () => {
                                 <p v-else class="text-gray-600">Keine Ehepartner verzeichnet.</p>
                             </div>
 
+                            <!-- Unassigned Children -->
                             <div v-if="personData.unassignedChildren?.length > 0" class="w-full px-2">
                                 <Divider v-if="personData.spouseObjects?.length > 0" class="my-4" />
-
                                 <h3 class="mb-2">Weitere Kinder</h3>
-
                                 <div class="flex flex-wrap -mx-2">
                                     <div v-for="child in personData.unassignedChildren" :key="child.id" class="w-full sm:w-1/2 px-2 mb-4 flex">
                                         <PersonSummaryCard :person="child" :show-gender="true" />
@@ -155,7 +163,7 @@ onMounted(async () => {
                                 </div>
                             </div>
 
-                            <!--Assoziationen-->
+                            <!-- Associations -->
                             <div class="w-full mb-4 px-2">
                                 <h3 class="mb-2">Assoziationen</h3>
                                 <div v-if="personData.associationsObjects?.length > 0">
@@ -169,22 +177,22 @@ onMounted(async () => {
                         </div>
                     </TabPanel>
 
-                    <!-- FAKTEN -->
+                    <!-- Facts Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <FactsTab :facts="personData.processedFacts" title="Fakten" empty-text="Keine Fakten für diese Person erfasst." />
                     </TabPanel>
 
-                    <!-- MEDIEN -->
+                    <!-- Media Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <MediaTab :media="personData.displayMedia" />
                     </TabPanel>
 
-                    <!-- Quellen -->
+                    <!-- Sources Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <SourcesTab :sources="personData.displaySources" />
                     </TabPanel>
 
-                    <!-- Notizen -->
+                    <!-- Notes Tab -->
                     <TabPanel value="4" class="pt-3 mt-2">
                         <NotesTab :notes="personData.displayNotes" />
                     </TabPanel>
@@ -195,6 +203,7 @@ onMounted(async () => {
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;

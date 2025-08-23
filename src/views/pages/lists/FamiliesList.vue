@@ -1,4 +1,6 @@
 <script setup>
+// This component displays a list of all families in a sortable and filterable table.
+
 import { computed, ref } from 'vue';
 import { useGedcomStore } from '@/utils/gedcom-store.js';
 import { generateRoute } from '@/router/index.js';
@@ -7,7 +9,7 @@ import { useBreadcrumbs } from '@/utils/breadcrumps.js';
 import { formatIndividualName } from '@/utils/name-utils.js';
 import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 
-// --- PrimeVue Komponenten ---
+// --- PrimeVue Components ---
 import DataTable from 'primevue/datatable';
 import Column from 'primevue/column';
 import Button from 'primevue/button';
@@ -20,9 +22,12 @@ import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 const gedcomStore = useGedcomStore();
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
-// --- Filter Logik ---
+// --- Filter Logic ---
 const filters = ref();
 
+/**
+ * Initializes the filters for the data table.
+ */
 const initFilters = () => {
     filters.value = {
         global: { value: null, matchMode: FilterMatchMode.CONTAINS },
@@ -36,12 +41,20 @@ const initFilters = () => {
 
 initFilters();
 
+/**
+ * Clears all active filters.
+ */
 const clearFilter = () => {
     initFilters();
 };
 
-// --- Datenaufbereitung ---
+// --- Data Preparation ---
 
+/**
+ * Creates a JavaScript Date object from a GEDCOM date object.
+ * @param {object} gedcomDate - The GEDCOM date object.
+ * @returns {Date|null} The created Date object or null.
+ */
 const createDateObject = (gedcomDate) => {
     if (gedcomDate && gedcomDate.timeStamp && gedcomDate.timeStamp.length >= 3) {
         return new Date(gedcomDate.timeStamp[0], gedcomDate.timeStamp[1] - 1, gedcomDate.timeStamp[2]);
@@ -49,6 +62,7 @@ const createDateObject = (gedcomDate) => {
     return null;
 };
 
+// Computed property to get the list of families with processed data for display.
 const familiesList = computed(() => {
     return gedcomStore.allFamiliesArray.value.map((family) => {
         const mariageLocation = gedcomStore.getLocationById(family.marriageLocation);
@@ -64,7 +78,6 @@ const familiesList = computed(() => {
         };
     });
 });
-
 </script>
 
 <template>
@@ -108,6 +121,7 @@ const familiesList = computed(() => {
                 <div class="text-center p-5">Keine Familien gefunden.</div>
             </template>
 
+            <!-- Action column with a button to view details -->
             <Column style="width: 4rem" bodyClass="text-center" :exportable="false">
                 <template #body="{ data }">
                     <RouterLink :to="generateRoute(data.id, 'family')" custom v-slot="{ navigate, href }">
@@ -118,24 +132,28 @@ const familiesList = computed(() => {
                 </template>
             </Column>
 
+            <!-- ID Column -->
             <Column field="id" header="ID" :sortable="true" style="min-width: 8rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche ID..." />
                 </template>
             </Column>
 
+            <!-- Husband Column -->
             <Column field="husband" header="Ehemann" :sortable="true" style="min-width: 12rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche Ehemann..." />
                 </template>
             </Column>
 
+            <!-- Wife Column -->
             <Column field="wife" header="Ehefrau" :sortable="true" style="min-width: 12rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche Ehefrau..." />
                 </template>
             </Column>
 
+            <!-- Marriage Date Column -->
             <Column field="marriageDateForFilter" header="Hochzeitsdatum" :sortable="true" dataType="date" style="min-width: 13rem">
                 <template #body="{ data }">
                     {{ getFormattedDate(data.marriageDate) }}
@@ -145,20 +163,12 @@ const familiesList = computed(() => {
                 </template>
             </Column>
 
+            <!-- Marriage Location Column -->
             <Column field="marriageLocation" header="Hochzeitsort" :sortable="true" style="min-width: 12rem">
                 <template #filter="{ filterModel }">
                     <InputText v-model="filterModel.value" type="text" placeholder="Suche Ort..." />
                 </template>
             </Column>
-
         </DataTable>
     </div>
 </template>
-
-<style scoped>
-:deep(.p-datatable-loading-overlay) {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-</style>

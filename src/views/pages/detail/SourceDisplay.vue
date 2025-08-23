@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of a source.
+// It shows the source's description, repository, and all references to it from other entities.
+
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
 import Divider from 'primevue/divider';
 import Tabs from 'primevue/tabs';
@@ -11,10 +14,12 @@ import { computed } from 'vue';
 import MediaTab from '@/views/pages/tabs/MediaTab.vue';
 import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
-import { getDisplayLabelForFact } from '../../../utils/tag-utils.js';
+import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
 
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Defines the component's props.
+// `source`: The processed source object to display.
 const props = defineProps({
     source: {
         type: Object,
@@ -24,18 +29,18 @@ const props = defineProps({
 
 const sourceData = computed(() => props.source);
 
+// Configuration for the detail fields to be displayed in the left column.
 const detailFields = [
     { label: 'Autor', key: 'author' },
     { label: 'Veröffentlichung', key: 'publication' }
-    // Repository wird jetzt prominent im "Beschreibung"-Tab angezeigt
 ];
 
-// Einfacherer Check, da wir jetzt ein einzelnes, flaches Array haben
+// Computed property to check if there are any references to this source.
 const hasReferences = computed(() => {
     return props.source.sourceReferences && props.source.sourceReferences.length > 0;
 });
 
-// Mapping für die Anzeige der Entitätstypen im UI
+// Labels for different entity types, used in the references tab.
 const entityTypeLabels = {
     individual: 'Person',
     family: 'Familie',
@@ -78,6 +83,7 @@ const entityTypeLabels = {
                         <Tab value="4">Notizen</Tab>
                     </TabList>
 
+                    <!-- Description Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Beschreibung</h3>
                         <div v-if="sourceData.text" class="mb-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
@@ -85,6 +91,7 @@ const entityTypeLabels = {
                         </div>
                         <p v-else class="text-gray-600">Keine Beschreibung verfügbar.</p>
 
+                        <!-- Associated Repository -->
                         <div v-if="sourceData.repositoryObject" class="mt-6">
                             <h4 class="font-medium mb-3">Zugehöriges Repository</h4>
                             <div class="border rounded-lg p-4">
@@ -107,10 +114,11 @@ const entityTypeLabels = {
                         </div>
                     </TabPanel>
 
+                    <!-- References Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <h3 class="mb-2">Referenzen</h3>
                         <div v-if="hasReferences" class="space-y-4">
-                            <!-- EINE EINZIGE SCHLEIFE für alle Referenzen! -->
+                            <!-- A single loop for all references -->
                             <div v-for="ref in sourceData.sourceReferences" :key="ref.id" class="p-4 border rounded-lg">
                                 <div class="flex justify-between items-start mb-2">
                                     <span class="font-medium">{{ getDisplayLabelForFact(ref) }}</span>
@@ -134,12 +142,15 @@ const entityTypeLabels = {
                         <p v-else class="text-gray-600">Diese Quelle wird nirgendwo referenziert.</p>
                     </TabPanel>
 
+                    <!-- Media Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <MediaTab :media="source.displayMedia" />
                     </TabPanel>
+                    <!-- Sources Tab -->
                     <TabPanel value="3" class="pt-3 mt-2">
                         <SourcesTab :sources="source.displaySources" />
                     </TabPanel>
+                    <!-- Notes Tab -->
                     <TabPanel value="4" class="pt-3 mt-2">
                         <NotesTab :notes="source.displayNotes" />
                     </TabPanel>
@@ -150,6 +161,7 @@ const entityTypeLabels = {
 </template>
 
 <style scoped lang="scss">
+// Scoped styles for the component.
 :deep(.compact-divider.p-divider.p-divider-horizontal) {
     margin-top: 0 !important;
     margin-bottom: 0 !important;

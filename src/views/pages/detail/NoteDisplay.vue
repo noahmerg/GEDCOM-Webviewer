@@ -1,4 +1,7 @@
 <script setup>
+// This component is responsible for displaying the details of a note.
+// It shows the note's text content and lists all references to this note from other entities.
+
 import { computed } from 'vue';
 import Divider from 'primevue/divider';
 import Tabs from 'primevue/tabs';
@@ -13,6 +16,8 @@ import SourcesTab from '@/views/pages/tabs/SourcesTab.vue';
 import NotesTab from '@/views/pages/tabs/NotesTab.vue';
 import { getDisplayLabelForFact } from '@/utils/tag-utils.js';
 
+// Defines the component's props.
+// `note`: The processed note object to display.
 const props = defineProps({
     note: {
         type: Object,
@@ -23,13 +28,15 @@ const props = defineProps({
 const noteData = computed(() => props.note);
 const breadcrumbs = useBreadcrumbs().breadcrumbItems;
 
+// Detail fields for the left column (currently empty).
 const detailFields = [];
 
+// Computed property to check if there are any references to this note.
 const hasAnyReferences = computed(() => {
     return noteData.value.noteReferences && noteData.value.noteReferences.length > 0;
 });
 
-// Mapping für die Anzeige der Entitätstypen, falls benötigt (aus SourceDisplay übernommen)
+// Labels for different entity types, used in the references tab.
 const entityTypeLabels = {
     individual: 'Person',
     family: 'Familie',
@@ -46,6 +53,7 @@ const entityTypeLabels = {
     <div class="card">
         <AppBreadCrumb :model="breadcrumbs" class="mb-6" />
         <div class="flex flex-col md:flex-row gap-6">
+            <!-- Left Column: Note Details -->
             <div class="w-full md:w-1/3 lg:w-1/4">
                 <div class="flex flex-col gap-4 h-full">
                     <div class="flex flex-col text-center md:text-left mt-4">
@@ -60,6 +68,7 @@ const entityTypeLabels = {
 
             <Divider layout="vertical" class="hidden md:flex" />
 
+            <!-- Right Column: Tabs with note content and other information -->
             <div class="flex-1">
                 <Tabs value="0">
                     <TabList>
@@ -70,6 +79,7 @@ const entityTypeLabels = {
                         <Tab value="4">Notizen</Tab>
                     </TabList>
 
+                    <!-- Note Content Tab -->
                     <TabPanel value="0" class="pt-3 mt-2">
                         <h3 class="mb-2">Notiz-Inhalt</h3>
                         <div class="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">
@@ -77,6 +87,7 @@ const entityTypeLabels = {
                         </div>
                     </TabPanel>
 
+                    <!-- References Tab -->
                     <TabPanel value="1" class="pt-3 mt-2">
                         <h3 class="mb-2">Wo diese Notiz referenziert wird</h3>
 
@@ -107,14 +118,17 @@ const entityTypeLabels = {
                         <p v-else class="text-gray-600">Diese Notiz wird nirgendwo referenziert.</p>
                     </TabPanel>
 
+                    <!-- Media Tab -->
                     <TabPanel value="2" class="pt-3 mt-2">
                         <MediaTab :media="noteData.displayMedia" />
                     </TabPanel>
 
+                    <!-- Sources Tab -->
                     <TabPanel class="pt-3 mt-2" value="3">
                         <SourcesTab :sources="noteData.displaySources" />
                     </TabPanel>
 
+                    <!-- Notes Tab -->
                     <TabPanel value="4" class="pt-3 mt-2">
                         <NotesTab :notes="noteData.displayNotes" />
                     </TabPanel>
