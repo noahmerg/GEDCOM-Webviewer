@@ -1,21 +1,44 @@
+<!--
+This Vue component displays a dashboard with various statistics derived from GEDCOM data.
+It uses PrimeVue components like Chart and DataTable to visualize the information.
+The script section calculates all the necessary data points, and the template section renders them.
+-->
 <script setup>
 import { computed, ref } from 'vue';
-import { useGedcomStore } from '@/utils/gedcom-store.js';
-import Chart from 'primevue/chart';
-import DataTable from 'primevue/datatable';
-import Column from 'primevue/column';
+import { useGedcomStore } from '@/utils/gedcom-store.js'; // Pinia store for GEDCOM data
+import Chart from 'primevue/chart'; // Chart component from PrimeVue
+import DataTable from 'primevue/datatable'; // DataTable component from PrimeVue
+import Column from 'primevue/column'; // Column component for DataTable
 
+// Initialize the GEDCOM store
 const gedcomStore = useGedcomStore();
 
+/**
+ * Helper function to extract the year from a date object.
+ * @param {object} dateObject - The date object from the store.
+ * @returns {number|null} The year or null if not available.
+ */
 const getYear = (dateObject) => {
     return dateObject?.timeStamp?.[0] || null;
 };
 
+/**
+ * Helper function to get the month index (0-11) from a date object.
+ * @param {object} dateObject - The date object from the store.
+ * @returns {number} The month index or -1 if not available.
+ */
 const getMonthIndex = (dateObject) => {
     const month = dateObject?.timeStamp?.[1];
     return month ? month - 1 : -1;
 };
 
+/**
+ * Calculates the age of a person.
+ * If the person is deceased, it calculates the age at death.
+ * If the person is alive, it calculates the current age.
+ * @param {object} person - The person object from the store.
+ * @returns {number|null} The calculated age or null if birth year is not available.
+ */
 const getAge = (person) => {
     const birthYear = getYear(person.birthDate);
     if (!birthYear) return null;
@@ -29,11 +52,16 @@ const getAge = (person) => {
     return new Date().getFullYear() - birthYear;
 };
 
+/**
+ * Computes the main statistics for the dashboard cards.
+ * This includes total individuals, total families, average life expectancy, and data quality.
+ */
 const stats = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return [];
     const individuals = gedcomStore.allIndividualsArray.value;
     const families = gedcomStore.allFamiliesArray.value;
 
+    // Calculate average life expectancy based on deceased individuals with known birth and death dates
     const deceasedWithAge = individuals
         .filter((p) => p.deathDate && p.birthDate)
         .map(getAge)
@@ -41,6 +69,7 @@ const stats = computed(() => {
 
     const avgLifeExpectancy = deceasedWithAge.length > 0 ? `${(deceasedWithAge.reduce((a, b) => a + b, 0) / deceasedWithAge.length).toFixed(1)} Jahre` : 'N/A';
 
+    // Calculate data quality based on the percentage of individuals with a birth date
     const withBirthDate = individuals.filter((p) => p.birthDate).length;
     const dataQuality = individuals.length > 0 ? `${((withBirthDate / individuals.length) * 100).toFixed(0)} %` : '0 %';
 
@@ -52,6 +81,10 @@ const stats = computed(() => {
     ];
 });
 
+/**
+ * Computes data for the summary table.
+ * This includes statistics about living/deceased individuals, marriage ages, and children per family, broken down by gender.
+ */
 const summaryTableData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return [];
     const individuals = gedcomStore.allIndividualsArray.value;
@@ -60,6 +93,7 @@ const summaryTableData = computed(() => {
     const men = individuals.filter((p) => p.male);
     const women = individuals.filter((p) => !p.male);
 
+    // Calculate living vs deceased counts
     const living = individuals.filter((p) => !p.deathDate).length;
     const deceased = individuals.length - living;
     const livingMen = men.filter((p) => !p.deathDate).length;
@@ -67,6 +101,7 @@ const summaryTableData = computed(() => {
     const livingWomen = women.filter((p) => !p.deathDate).length;
     const deceasedWomen = women.length - livingWomen;
 
+    // Calculate average marriage age
     let totalMarriageAge = 0,
         maleMarriageAge = 0,
         femaleMarriageAge = 0;
@@ -107,9 +142,11 @@ const summaryTableData = computed(() => {
         }
     });
 
+    // Calculate average number of children per family
     const totalChildren = families.reduce((sum, family) => sum + (family.children?.length || 0), 0);
     const avgChildren = families.length > 0 ? (totalChildren / families.length).toFixed(2) : '0.00';
 
+    // Calculate data quality for men and women
     const qualityMen = men.length > 0 ? `${((men.filter((p) => p.birthDate).length / men.length) * 100).toFixed(0)} %` : 'N/A';
     const qualityWomen = women.length > 0 ? `${((women.filter((p) => p.birthDate).length / women.length) * 100).toFixed(0)} %` : 'N/A';
 
@@ -126,6 +163,9 @@ const summaryTableData = computed(() => {
     ];
 });
 
+/**
+ * Computes the top 5 most common surnames.
+ */
 const surnames = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return [];
     const individuals = gedcomStore.allIndividualsArray.value;
@@ -145,13 +185,16 @@ const surnames = computed(() => {
         }));
 });
 
+/**
+ * Computes the top 5 most common given names for males and females.
+ */
 const givenNamesData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return { male: [], female: [] };
     const individuals = gedcomStore.allIndividualsArray.value;
     const maleNames = {},
         femaleNames = {};
     individuals.forEach((p) => {
-        const name = p.givenName?.split(',')[0].split(' ')[0]; // Nur der erste Vorname
+        const name = p.givenName?.split(',')[0].split(' ')[0]; // Only considers the first given name
         if (name) {
             if (p.male) maleNames[name] = (maleNames[name] || 0) + 1;
             else femaleNames[name] = (femaleNames[name] || 0) + 1;
@@ -168,6 +211,9 @@ const givenNamesData = computed(() => {
     };
 });
 
+/**
+ * Computes the top 5 most common birthplaces.
+ */
 const birthplacesData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return [];
     const individuals = gedcomStore.allIndividualsArray.value;
@@ -189,6 +235,9 @@ const birthplacesData = computed(() => {
         }));
 });
 
+/**
+ * Computes data for the gender distribution pie chart.
+ */
 const genderChartData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return { labels: [], datasets: [] };
     const individuals = gedcomStore.allIndividualsArray.value;
@@ -202,12 +251,17 @@ const genderChartData = computed(() => {
 });
 const genderChartOptions = ref({ responsive: true, plugins: { legend: { position: 'top' } } });
 
+/**
+ * Computes data for the events over time line chart.
+ * It groups births, marriages, and deaths by decade.
+ */
 const eventsOverTimeData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return { labels: [], datasets: [] };
     const births = {},
         marriages = {},
         deaths = {};
 
+    // Count births and deaths per decade
     gedcomStore.allIndividualsArray.value.forEach((p) => {
         const birthYear = getYear(p.birthDate);
         if (birthYear) {
@@ -220,6 +274,7 @@ const eventsOverTimeData = computed(() => {
             deaths[decade] = (deaths[decade] || 0) + 1;
         }
     });
+    // Count marriages per decade
     gedcomStore.allFamiliesArray.value.forEach((f) => {
         const marriageYear = getYear(f.marriageDate);
         if (marriageYear) {
@@ -228,6 +283,7 @@ const eventsOverTimeData = computed(() => {
         }
     });
 
+    // Get all unique decades and sort them
     const allDecades = [...new Set([...Object.keys(births), ...Object.keys(marriages), ...Object.keys(deaths)])].sort();
 
     return {
@@ -241,6 +297,10 @@ const eventsOverTimeData = computed(() => {
 });
 const lineChartOptions = ref({ responsive: true, plugins: { legend: { display: true, position: 'top' } }, scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } } });
 
+/**
+ * Computes data for the seasonal distribution bar chart.
+ * It counts births, marriages, and deaths for each month of the year.
+ */
 const seasonalDistributionData = computed(() => {
     if (!gedcomStore.isDataLoaded.value) return { labels: [], datasets: [] };
     const months = ['Jan', 'Feb', 'Mrz', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
@@ -248,14 +308,17 @@ const seasonalDistributionData = computed(() => {
     const marriageCounts = Array(12).fill(0);
     const deathCounts = Array(12).fill(0);
 
+    // Count births per month
     gedcomStore.allIndividualsArray.value.forEach((p) => {
         const monthIndex = getMonthIndex(p.birthDate);
         if (monthIndex !== -1) birthCounts[monthIndex]++;
     });
+    // Count marriages per month
     gedcomStore.allFamiliesArray.value.forEach((f) => {
         const monthIndex = getMonthIndex(f.marriageDate);
         if (monthIndex !== -1) marriageCounts[monthIndex]++;
     });
+    // Count deaths per month
     gedcomStore.allIndividualsArray.value.forEach((f) => {
         const monthIndex = getMonthIndex(f.deathDate);
         if (monthIndex !== -1) deathCounts[monthIndex]++;
@@ -274,6 +337,7 @@ const seasonalDistributionData = computed(() => {
 
 <template>
     <div>
+        <!-- Top section with main statistic cards -->
         <div class="grid grid-cols-12 gap-8 mb-8">
             <div v-for="stat in stats" :key="stat.title" class="col-span-12 md:col-span-6 xl:col-span-3">
                 <div class="card h-full">
@@ -291,8 +355,11 @@ const seasonalDistributionData = computed(() => {
             </div>
         </div>
 
+        <!-- Main content grid -->
         <div class="grid grid-cols-12 gap-8">
+            <!-- Left column with tables and lists -->
             <div class="col-span-12 xl:col-span-5 flex flex-col gap-8">
+                <!-- Statistical Summary Table -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6">Statistische Übersicht</div>
                     <DataTable :value="summaryTableData" class="p-datatable-sm" responsiveLayout="scroll">
@@ -303,6 +370,7 @@ const seasonalDistributionData = computed(() => {
                     </DataTable>
                 </div>
 
+                <!-- Most Common Surnames List -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6">Häufigste Nachnamen</div>
                     <ul class="list-none p-0 m-0">
@@ -313,6 +381,7 @@ const seasonalDistributionData = computed(() => {
                     </ul>
                 </div>
 
+                <!-- Most Common Given Names List -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6">Häufigste Vornamen</div>
                     <div class="grid grid-cols-2 gap-8">
@@ -337,6 +406,7 @@ const seasonalDistributionData = computed(() => {
                     </div>
                 </div>
 
+                <!-- Most Common Birthplaces List -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6">Häufigste Geburtsorte</div>
                     <ul class="list-none p-0 m-0">
@@ -348,17 +418,21 @@ const seasonalDistributionData = computed(() => {
                 </div>
             </div>
 
+            <!-- Right column with charts -->
             <div class="col-span-12 xl:col-span-7 flex flex-col gap-8">
+                <!-- Events Over Time Chart -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6 text-center">Ereignisse im Zeitverlauf</div>
                     <Chart type="line" :data="eventsOverTimeData" :options="lineChartOptions" />
                 </div>
+                <!-- Gender Distribution Chart -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6 text-center">Geschlechterverteilung</div>
                     <div class="flex justify-center">
                         <Chart type="pie" :data="genderChartData" :options="genderChartOptions" />
                     </div>
                 </div>
+                <!-- Seasonal Distribution Chart -->
                 <div class="card">
                     <div class="font-semibold text-xl mb-6 text-center">Saisonale Verteilung von Geburten, Heiraten und Toden</div>
                     <Chart type="bar" :data="seasonalDistributionData" />
