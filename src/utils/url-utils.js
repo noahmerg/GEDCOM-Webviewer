@@ -8,5 +8,5 @@ export function generateFullUrl(relativePath) {
     if (!relativePath) return null;
     // Ensure the path does not start with a leading slash to prevent double slashes.
     const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
-    return `/data/${path}`;
+    return `./data/${path}`;
 }

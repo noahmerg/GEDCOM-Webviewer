@@ -18,6 +18,7 @@ import IconField from 'primevue/iconfield';
 import InputIcon from 'primevue/inputicon';
 import Select from 'primevue/select';
 import AppBreadCrumb from '@/components/AppBreadCrumb.vue';
+import { generateFullUrl } from '@/utils/url-utils.js';
 
 // --- Pinia Store & Breadcrumbs ---
 const gedcomStore = useGedcomStore();
@@ -84,16 +85,6 @@ function getMediaTypeLabel(mediaType) {
     return types[mediaType] || mediaType || 'Unbekannt';
 }
 
-/**
- * Gets the full path for an image.
- * @param {string} relativePath - The relative path of the image.
- * @returns {string} The full image path.
- */
-function getImagePath(relativePath) {
-    if (!relativePath) return '/placeholder-image.png';
-    const path = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
-    return `/data${path}`;
-}
 
 /**
  * Checks if a media object is an image file.
@@ -164,7 +155,7 @@ function isImageFile(media) {
             <Column header="Vorschau" style="width: 100px" bodyClass="text-center">
                 <template #body="{ data }">
                     <div v-if="isImageFile(data)" class="media-preview">
-                        <Image :src="getImagePath(data.relativePath)" :alt="data.title || 'Bild'" imageClass="preview-image" preview />
+                        <Image :src="generateFullUrl(data.relativePath)" :alt="data.title || 'Bild'" imageClass="preview-image" preview />
                     </div>
                     <div v-else class="media-icon">
                         <i class="pi pi-file" style="font-size: 2rem"></i>

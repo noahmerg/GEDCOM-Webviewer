@@ -4,6 +4,7 @@ import { PrimeVueResolver } from '@primevue/auto-import-resolver';
 import vue from '@vitejs/plugin-vue';
 import Components from 'unplugin-vue-components/vite';
 import { defineConfig } from 'vite';
+import { viteSingleFile } from 'vite-plugin-singlefile';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -36,7 +37,7 @@ export default defineConfig({
     },
     // only import important dependencies and not literally every import
     optimizeDeps: {
-        noDiscovery: true
+        noDiscovery: true,
     },
     plugins: [
         // vite plugin to resolve vue components
@@ -44,6 +45,12 @@ export default defineConfig({
         // gives every component access to PrimeVue Component so they dont have to be imported
         Components({
             resolvers: [PrimeVueResolver()]
+        }),
+        viteSingleFile({
+            inlinePattern: [
+                '**/*', // Match all files
+                '!data/gedcom_data.json', // But exclude gedcom_data.json
+            ]
         })
     ],
     resolve: {

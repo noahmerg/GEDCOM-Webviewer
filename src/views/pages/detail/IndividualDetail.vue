@@ -21,17 +21,6 @@ const MALE_TEXT = 'männlich';
 const FEMALE_TEXT = 'weiblich';
 const UNKNOWN_TEXT = 'nicht spezifiziert';
 
-/**
- * Generates the full path for an image.
- * @param {string} relativePath - The relative path of the image.
- * @returns {string|null} The full image path or null.
- */
-function generateImagePath(relativePath) {
-    if (!relativePath) return null;
-    const path = relativePath.startsWith('/') ? relativePath.substring(1) : relativePath;
-    return `/data/${path}`;
-}
-
 // --- Data Processing Pipeline ---
 
 /**
@@ -46,7 +35,7 @@ function processImageUrl(rawPerson, processedPerson) {
     }
     const mediaObject = gedcomStore.getMediaById(rawPerson.primaryImage);
     if (mediaObject && mediaObject.relativePath) {
-        processedPerson.displayPrimaryImageUrl = generateImagePath(mediaObject.relativePath);
+        processedPerson.displayPrimaryImageUrl = generateFullUrl(mediaObject.relativePath);
     } else {
         processedPerson.displayPrimaryImageUrl = null;
     }

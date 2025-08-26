@@ -12,7 +12,7 @@ const { toggleMenu, toggleDarkMode, isDarkTheme } = useLayout();
                 <i class="pi pi-bars"></i>
             </button>
             <router-link to="/" class="layout-topbar-logo">
-                <Image src="/images/gedcom-viewer-logo.svg" alt="GEDCOM Viewer Logo" width="45" />
+                <Image src="./images/gedcom-viewer-logo.svg" alt="GEDCOM Viewer Logo" width="45" />
                 <span>GEDCOM Webviewer</span>
             </router-link>
         </div>
